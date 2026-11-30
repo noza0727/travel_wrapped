@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><meta name="design_doc_mode" content="canvas"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet"><style>body{margin:0;background:#F3EDE3}a{color:#2F86F6}a:hover{color:#1F6FD6}</style></helmet>
+<div style="padding:56px 64px 90px;font-family:Nunito,system-ui,sans-serif;color:#23201C">
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:44px">
+    <div style="font-size:42px;font-weight:900;letter-spacing:-.5px">Trip Map — friendlier redesign ✈️</div>
+    <div style="font-size:19px;font-weight:700;color:#7A716A">8 screens, all tappable. Sample trip: 🇹🇭 Thailand → 🇲🇾 Malaysia → 🇮🇩 Bali.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,406px);gap:56px 48px">
+    <div style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:baseline;gap:10px"><span style="padding:4px 9px;border-radius:8px;background:#23201C;color:#fff;font-size:13px;font-weight:900">01</span><span style="font-size:20px;font-weight:900">Welcome</span></div><dc-import name="TripMapApp" start="welcome" hint-size="406px,860px"></dc-import></div>
+    <div style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:baseline;gap:10px"><span style="padding:4px 9px;border-radius:8px;background:#23201C;color:#fff;font-size:13px;font-weight:900">02</span><span style="font-size:20px;font-weight:900">Permission</span></div><dc-import name="TripMapApp" start="permission" hint-size="406px,860px"></dc-import></div>
+    <div style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:baseline;gap:10px"><span style="padding:4px 9px;border-radius:8px;background:#23201C;color:#fff;font-size:13px;font-weight:900">03</span><span style="font-size:20px;font-weight:900">Loading</span></div><dc-import name="TripMapApp" start="loading" hint-size="406px,860px"></dc-import></div>
+    <div style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:baseline;gap:10px"><span style="padding:4px 9px;border-radius:8px;background:#23201C;color:#fff;font-size:13px;font-weight:900">04</span><span style="font-size:20px;font-weight:900">Home</span><span style="font-size:15px;font-weight:700;color:#7A716A">tap a card</span></div><dc-import name="TripMapApp" start="home" hint-size="406px,860px"></dc-import></div>
+    <div style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:baseline;gap:10px"><span style="padding:4px 9px;border-radius:8px;background:#23201C;color:#fff;font-size:13px;font-weight:900">05</span><span style="font-size:20px;font-weight:900">Map</span><span style="font-size:15px;font-weight:700;color:#7A716A">drag map &amp; sheet</span></div><dc-import name="TripMapApp" start="map" hint-size="406px,860px"></dc-import></div>
+    <div style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:baseline;gap:10px"><span style="padding:4px 9px;border-radius:8px;background:#23201C;color:#fff;font-size:13px;font-weight:900">06</span><span style="font-size:20px;font-weight:900">Recap</span><span style="font-size:15px;font-weight:700;color:#7A716A">tap to skip</span></div><dc-import name="TripMapApp" start="stats" hint-size="406px,860px"></dc-import></div>
+    <div style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:baseline;gap:10px"><span style="padding:4px 9px;border-radius:8px;background:#23201C;color:#fff;font-size:13px;font-weight:900">07</span><span style="font-size:20px;font-weight:900">Days</span></div><dc-import name="TripMapApp" start="timeline" hint-size="406px,860px"></dc-import></div>
+    <div style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:baseline;gap:10px"><span style="padding:4px 9px;border-radius:8px;background:#23201C;color:#fff;font-size:13px;font-weight:900">08</span><span style="font-size:20px;font-weight:900">Missing spot</span></div><dc-import name="TripMapApp" start="missing" hint-size="406px,860px"></dc-import></div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>
