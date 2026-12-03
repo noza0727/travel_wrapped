@@ -1,8 +1,15 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../presentation/features/welcome/pages/welcome_page.dart';
-import 'app_routes.dart';
+import 'package:travel_wrapped/core/di/injection.dart';
+import 'package:travel_wrapped/core/router/app_routes.dart';
+import 'package:travel_wrapped/presentation/features/loading/bloc/loading_cubit.dart';
+import 'package:travel_wrapped/presentation/features/loading/pages/loading_page.dart';
+import 'package:travel_wrapped/presentation/features/permission/bloc/permission_cubit.dart';
+import 'package:travel_wrapped/presentation/features/permission/pages/permission_page.dart';
+import 'package:travel_wrapped/presentation/features/welcome/pages/welcome_page.dart';
+import 'package:travel_wrapped/presentation/features/your_countries/bloc/your_countries_cubit.dart';
+import 'package:travel_wrapped/presentation/features/your_countries/pages/your_countries_page.dart';
 
 /// App-wide [GoRouter].
 final appRouter = GoRouter(
@@ -12,6 +19,27 @@ final appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.welcome,
       builder: (context, state) => const WelcomePage(),
+    ),
+    GoRoute(
+      path: AppRoutes.permission,
+      builder: (context, state) => BlocProvider(
+        create: (_) => getIt<PermissionCubit>(),
+        child: const PermissionPage(),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.loading,
+      builder: (context, state) => BlocProvider(
+        create: (_) => getIt<LoadingCubit>()..start(),
+        child: const LoadingPage(),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.yourCountries,
+      builder: (context, state) => BlocProvider(
+        create: (_) => getIt<YourCountriesCubit>()..load(),
+        child: const YourCountriesPage(),
+      ),
     ),
   ],
 );

@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/constants/app_colors.dart';
-import '../../core/constants/app_sizes.dart';
-import '../../core/theme/app_shadows.dart';
+import 'package:travel_wrapped/core/constants/app_colors.dart';
+import 'package:travel_wrapped/core/constants/app_sizes.dart';
+import 'package:travel_wrapped/core/theme/app_shadows.dart';
 
 /// Big yellow pill button with a 3D edge that sinks when pressed.
 class AppPrimaryButton extends StatefulWidget {
@@ -30,7 +30,7 @@ class _AppPrimaryButtonState extends State<AppPrimaryButton> {
 
   @override
   Widget build(BuildContext context) {
-    const sink =AppSizes.buttonDepth - AppSizes.buttonDepthPressed;
+    const sink = AppSizes.buttonDepth - AppSizes.buttonDepthPressed;
     return Semantics(
       button: true,
       enabled: _enabled,
@@ -55,9 +55,8 @@ class _AppPrimaryButtonState extends State<AppPrimaryButton> {
           ),
           child: Text(
             widget.label,
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  color: AppColors.onPrimary,
-                ),
+            style: Theme.of(context).textTheme.labelLarge
+                ?.copyWith(color: AppColors.onPrimary),
           ),
         ),
       ),

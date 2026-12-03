@@ -2,12 +2,12 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/constants/app_images.dart';
-import '../../../../core/constants/app_sizes.dart';
-import '../../../../core/constants/app_strings.dart';
-import '../../../../core/theme/app_shadows.dart';
-import '../../../common/flag_badge.dart';
-import '../../../common/photo_card.dart';
+import 'package:travel_wrapped/core/constants/app_images.dart';
+import 'package:travel_wrapped/core/constants/app_sizes.dart';
+import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/theme/app_shadows.dart';
+import 'package:travel_wrapped/presentation/common/flag_badge.dart';
+import 'package:travel_wrapped/presentation/common/photo_card.dart';
 
 /// Three tilted trip photos with flag badges and a map pin.
 ///
@@ -74,9 +74,8 @@ class WelcomeCollage extends StatelessWidget {
       angle: AppSizes.welcomePinAngle * math.pi / 180,
       child: Text(
         AppStrings.pinEmoji,
-        style: Theme.of(context).textTheme.displayLarge?.copyWith(
-              fontSize: AppSizes.welcomePinSize,
-            ),
+        style: Theme.of(context).textTheme.displayLarge
+            ?.copyWith(fontSize: AppSizes.welcomePinSize),
       ),
     );
   }

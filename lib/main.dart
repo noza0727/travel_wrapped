@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'core/constants/app_strings.dart';
-import 'core/di/injection.dart';
-import 'core/router/app_router.dart';
-import 'core/theme/app_theme.dart';
+import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/di/injection.dart';
+import 'package:travel_wrapped/core/router/app_router.dart';
+import 'package:travel_wrapped/core/theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

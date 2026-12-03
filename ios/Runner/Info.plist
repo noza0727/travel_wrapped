@@ -68,5 +68,7 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Travel Wrapped reads where and when your photos were taken to build your travel map. Your photos stay on your phone.</string>
 </dict>
 </plist>

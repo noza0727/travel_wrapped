@@ -2,9 +2,9 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/constants/app_colors.dart';
-import '../../core/constants/app_sizes.dart';
-import '../../core/theme/app_shadows.dart';
+import 'package:travel_wrapped/core/constants/app_colors.dart';
+import 'package:travel_wrapped/core/constants/app_sizes.dart';
+import 'package:travel_wrapped/core/theme/app_shadows.dart';
 
 /// Which corner of a [PhotoCard] a badge hangs off.
 enum PhotoCorner { topLeft, topRight, bottomLeft, bottomRight }
@@ -68,6 +68,7 @@ class PhotoCard extends StatelessWidget {
           child: Image(
             image: image,
             fit: BoxFit.cover,
+            gaplessPlayback: true,
             errorBuilder: (_, __, ___) => const SizedBox.expand(),
           ),
         ),
@@ -77,9 +78,11 @@ class PhotoCard extends StatelessWidget {
 
   Widget _buildBadge(Widget child) {
     const offset = -AppSizes.badgeOverhang;
-    final isTop = badgeCorner == PhotoCorner.topLeft ||
+    final isTop =
+        badgeCorner == PhotoCorner.topLeft ||
         badgeCorner == PhotoCorner.topRight;
-    final isLeft = badgeCorner == PhotoCorner.topLeft ||
+    final isLeft =
+        badgeCorner == PhotoCorner.topLeft ||
         badgeCorner == PhotoCorner.bottomLeft;
     return Positioned(
       top: isTop ? offset : null,

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/constants/app_sizes.dart';
+import 'package:travel_wrapped/core/constants/app_sizes.dart';
 
 /// Standard centered loading spinner.
 class AppLoadingIndicator extends StatelessWidget {

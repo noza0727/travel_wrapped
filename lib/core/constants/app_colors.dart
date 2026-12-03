@@ -43,9 +43,11 @@ class AppColors {
 
   // Shadows (warm brown and black at fixed opacities)
   static const shadowWarm12 = Color(0x1F503210);
+  static const shadowWarm16 = Color(0x29503210);
   static const shadowWarm18 = Color(0x2E503210);
   static const shadowWarm20 = Color(0x33503210);
   static const shadowWarm24 = Color(0x3D503210);
   static const shadowBlack15 = Color(0x26000000);
   static const shadowPrimaryGlow = Color(0x66FFBE28);
+  static const shadowBlueGlow = Color(0x662F86F6);
 }

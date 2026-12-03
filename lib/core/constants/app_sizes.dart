@@ -66,11 +66,22 @@ class AppSizes {
   static const shadowLgBlur = 30.0;
   static const shadowXlY = 18.0;
   static const shadowXlBlur = 36.0;
+  static const shadowXxlBlur = 40.0;
+  static const shadowChipY = 6.0;
+  static const shadowChipBlur = 16.0;
+  static const shadowSoftY = 10.0;
+  static const shadowSoftBlur = 24.0;
+  static const badgeGlowBlur = 18.0;
   static const glowY = 12.0;
   static const glowBlur = 26.0;
 
   // Motion (milliseconds)
   static const pressDurationMs = 90;
+  static const popInDurationMs = 450;
+
+  // Pop-in entrance for chips (start offset and scale).
+  static const popInOffset = 14.0;
+  static const popInScale = 0.85;
 
   // Welcome screen — collage drawn on a 390pt-wide design canvas.
   // Photo sizes include the white border; angles are in degrees.
@@ -102,4 +113,50 @@ class AppSizes {
   static const welcomePinTop = 258.0;
   static const welcomePinSize = 44.0;
   static const welcomePinAngle = 12.0;
+
+  // Permission screen — same 390pt-wide design canvas as Welcome.
+  static const permissionCanvasHeight = 380.0;
+  static const permissionPhotoTop = 48.0;
+  static const permissionPhotoWidth = 266.0;
+  static const permissionPhotoHeight = 316.0;
+  static const permissionPhotoAngle = -3.0;
+  static const permissionPhotoBorder = 8.0;
+  static const permissionPhotoRadius = 34.0;
+  static const permissionPlaceLeft = 36.0;
+  static const permissionPlaceTop = 96.0;
+  static const permissionPlaceAngle = -6.0;
+  static const permissionDateRight = 34.0;
+  static const permissionDateTop = 300.0;
+  static const permissionDateAngle = 5.0;
+  static const privacyNotePaddingH = 18.0;
+
+  // Loading screen — same 390pt-wide design canvas as Welcome.
+  static const loadingGlowSize = 520.0;
+  static const loadingGlowTop = -60.0;
+  static const loadingCanvasHeight = 366.0;
+  static const loadingStackTop = 78.0;
+  static const loadingStackWidth = 220.0;
+  static const loadingStackHeight = 270.0;
+  static const loadingBackShift = 24.0;
+  static const loadingBackLeftAngle = -9.0;
+  static const loadingBackRightAngle = 8.0;
+  static const loadingPhotoBorder = 7.0;
+  static const loadingPhotoRadius = 30.0;
+  static const loadingWobbleAngle = 4.0;
+  static const loadingWobbleMs = 1900;
+  static const loadingStockSwaps = 8;
+  static const loadingBadgeSize = 62.0;
+  static const loadingBadgeRight = -18.0;
+  static const loadingBadgeBottom = -14.0;
+  static const loadingChipPaddingH = 20.0;
+  static const loadingChipPaddingV = 11.0;
+  static const loadingMaxChips = 3;
+
+  // Your countries list (rows follow the design's Map sheet place rows).
+  static const choiceThumb = 64.0;
+  static const choiceRowPadding = 10.0;
+  static const choiceToggle = 34.0;
+  static const choiceHiddenOpacity = 0.45;
+  static const hintPaddingH = 10.0;
+  static const hintPaddingV = 4.0;
 }

@@ -4,4 +4,7 @@ class AppRoutes {
 
   static const welcome = '/';
   static const permission = '/permission';
+  static const loading = '/loading';
+  static const yourCountries = '/countries';
+  static const home = '/home';
 }

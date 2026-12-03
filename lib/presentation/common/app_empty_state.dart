@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/constants/app_colors.dart';
-import '../../core/constants/app_sizes.dart';
-import '../../core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/constants/app_colors.dart';
+import 'package:travel_wrapped/core/constants/app_sizes.dart';
+import 'package:travel_wrapped/core/constants/app_strings.dart';
 
 /// Standard empty state: a friendly emoji and a short message.
 class AppEmptyState extends StatelessWidget {

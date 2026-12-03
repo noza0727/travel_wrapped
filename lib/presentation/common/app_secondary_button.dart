@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/constants/app_colors.dart';
-import '../../core/constants/app_sizes.dart';
+import 'package:travel_wrapped/core/constants/app_colors.dart';
+import 'package:travel_wrapped/core/constants/app_sizes.dart';
 
 /// White outlined pill button, shown next to [AppPrimaryButton].
 class AppSecondaryButton extends StatelessWidget {

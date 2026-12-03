@@ -1,0 +1,92 @@
+import 'dart:typed_data';
+
+import 'package:fpdart/fpdart.dart';
+import 'package:travel_wrapped/core/errors/failures.dart';
+import 'package:travel_wrapped/domain/entities/country.dart';
+import 'package:travel_wrapped/domain/entities/geo_point.dart';
+import 'package:travel_wrapped/domain/entities/library_scan.dart';
+import 'package:travel_wrapped/domain/entities/photo_access.dart';
+import 'package:travel_wrapped/domain/entities/photo_batch.dart';
+import 'package:travel_wrapped/domain/entities/trip_preferences.dart';
+import 'package:travel_wrapped/domain/repositories/country_repository.dart';
+import 'package:travel_wrapped/domain/repositories/photo_repository.dart';
+import 'package:travel_wrapped/domain/repositories/preferences_repository.dart';
+import 'package:travel_wrapped/domain/repositories/scan_repository.dart';
+
+/// In-memory [PhotoRepository] for tests.
+class FakePhotoRepository implements PhotoRepository {
+  FakePhotoRepository({
+    this.access = const Right(PhotoAccess.granted),
+    this.batches = const [],
+  });
+
+  final Either<Failure, PhotoAccess> access;
+  final List<Either<Failure, PhotoBatch>> batches;
+
+  @override
+  Future<Either<Failure, PhotoAccess>> requestAccess() async => access;
+
+  @override
+  Future<Either<Failure, Unit>> openSettings() async => const Right(unit);
+
+  @override
+  Stream<Either<Failure, PhotoBatch>> readLibrary() =>
+      Stream.fromIterable(batches);
+
+  @override
+  Future<Either<Failure, Uint8List>> thumbnail(String photoId) async =>
+      Right(Uint8List(0));
+}
+
+/// [CountryRepository] that answers from a fixed latitude → country table.
+class FakeCountryRepository implements CountryRepository {
+  FakeCountryRepository(this.byLatitude, {this.failure});
+
+  final Map<double, Country> byLatitude;
+  final Failure? failure;
+
+  @override
+  Future<Either<Failure, List<Country?>>> locate(List<GeoPoint> points) async {
+    final f = failure;
+    if (f != null) return Left(f);
+    return Right([for (final p in points) byLatitude[p.latitude]]);
+  }
+}
+
+/// [ScanRepository] that remembers the last saved scan.
+class FakeScanRepository implements ScanRepository {
+  LibraryScan? saved;
+
+  @override
+  Future<Either<Failure, Unit>> save(LibraryScan scan) async {
+    saved = scan;
+    return const Right(unit);
+  }
+
+  @override
+  Future<Either<Failure, LibraryScan>> latest() async {
+    final s = saved;
+    return s == null ? const Left(CacheFailure('none')) : Right(s);
+  }
+}
+
+/// [PreferencesRepository] kept in memory; can be told to fail saving.
+class FakePreferencesRepository implements PreferencesRepository {
+  FakePreferencesRepository({this.failSave = false});
+
+  bool failSave;
+  TripPreferences stored = const TripPreferences();
+
+  @override
+  Future<Either<Failure, TripPreferences>> tripPreferences() async =>
+      Right(stored);
+
+  @override
+  Future<Either<Failure, Unit>> saveTripPreferences(
+    TripPreferences preferences,
+  ) async {
+    if (failSave) return const Left(CacheFailure('disk full'));
+    stored = preferences;
+    return const Right(unit);
+  }
+}

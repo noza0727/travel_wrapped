@@ -2,14 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/constants/app_colors.dart';
-import '../../../../core/constants/app_sizes.dart';
-import '../../../../core/constants/app_strings.dart';
-import '../../../../core/router/app_routes.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../../../common/app_primary_button.dart';
-import '../../../common/decor_circle.dart';
-import '../widgets/welcome_collage.dart';
+import 'package:travel_wrapped/core/constants/app_colors.dart';
+import 'package:travel_wrapped/core/constants/app_sizes.dart';
+import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/router/app_routes.dart';
+import 'package:travel_wrapped/core/theme/app_theme.dart';
+import 'package:travel_wrapped/presentation/common/app_primary_button.dart';
+import 'package:travel_wrapped/presentation/common/decor_circle.dart';
+import 'package:travel_wrapped/presentation/features/welcome/widgets/welcome_collage.dart';
 
 /// First screen: photo collage, headline and the "Choose photos" button.
 class WelcomePage extends StatelessWidget {
@@ -61,9 +61,7 @@ class WelcomePage extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSizes.titleGutter,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: AppSizes.titleGutter),
           child: Text(
             AppStrings.welcomeTitle,
             style: Theme.of(context).textTheme.displayMedium,

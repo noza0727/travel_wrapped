@@ -81,11 +81,13 @@ Layer rule: Presentation → Domain ← Data. `domain/` imports nothing from `da
 - Store references to gallery photos (asset IDs), never copies of the images.
 - All photo access goes through one `PhotoRepository` interface, so a cloud source can be added later.
 - Ask for photo permission only after an explanation screen, never on app start.
+- The detected home location never leaves the device and never appears on the Share card (not even the city).
 
 ## Code quality
 
 - `fvm flutter analyze` must pass with zero warnings before finishing any task
 - `snake_case.dart` files, `PascalCase` classes
+- Imports use full package paths (`package:travel_wrapped/...`), never relative `../` paths. Enforced by the `always_use_package_imports` lint. (`part` directives stay relative.)
 - Max 300 lines per file, max 80 lines per `build()` method
 - No commented-out code
 - One-line doc comment on every public class and method in `domain/`

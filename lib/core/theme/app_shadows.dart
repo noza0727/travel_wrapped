@@ -1,7 +1,7 @@
 import 'package:flutter/painting.dart';
 
-import '../constants/app_colors.dart';
-import '../constants/app_sizes.dart';
+import 'package:travel_wrapped/core/constants/app_colors.dart';
+import 'package:travel_wrapped/core/constants/app_sizes.dart';
 
 /// Soft warm shadows used by cards, pills, badges and buttons.
 class AppShadows {
@@ -40,6 +40,42 @@ class AppShadows {
       color: AppColors.shadowWarm24,
       offset: Offset(0, AppSizes.shadowXlY),
       blurRadius: AppSizes.shadowXlBlur,
+    ),
+  ];
+
+  /// Large hero photo (Permission screen).
+  static const photoHero = [
+    BoxShadow(
+      color: AppColors.shadowWarm20,
+      offset: Offset(0, AppSizes.shadowXlY),
+      blurRadius: AppSizes.shadowXxlBlur,
+    ),
+  ];
+
+  /// Photos stacked behind the main one.
+  static const photoSoft = [
+    BoxShadow(
+      color: AppColors.shadowWarm16,
+      offset: Offset(0, AppSizes.shadowSoftY),
+      blurRadius: AppSizes.shadowSoftBlur,
+    ),
+  ];
+
+  /// Small white chips ("🇮🇩 Indonesia found!").
+  static const chip = [
+    BoxShadow(
+      color: AppColors.shadowWarm12,
+      offset: Offset(0, AppSizes.shadowChipY),
+      blurRadius: AppSizes.shadowChipBlur,
+    ),
+  ];
+
+  /// Blue round badge with a glow.
+  static const blueBadge = [
+    BoxShadow(
+      color: AppColors.shadowBlueGlow,
+      offset: Offset(0, AppSizes.shadowMdY),
+      blurRadius: AppSizes.badgeGlowBlur,
     ),
   ];
 
