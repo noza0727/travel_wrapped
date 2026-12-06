@@ -50,5 +50,6 @@ app.*.map.json
 CLAUDE.local.md
 
 # FVM (local SDK symlink)
-.fvm/flutter_sdk
-.fvm/versions
+
+# FVM Version Cache
+.fvm/
