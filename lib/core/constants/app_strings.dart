@@ -46,14 +46,53 @@ class AppStrings {
   static String visitMeta(int days, int photos, {bool domestic = false}) =>
       '${_count(days, 'day')} · ${_count(photos, 'photo')}'
       '${domestic ? ' · $awayFromHome' : ''}';
-  static String _count(int n, String noun) =>
-      '${_grouped(n)} $noun${n == 1 ? '' : 's'}';
+  static String _count(int n, String noun, {String? plural}) =>
+      '${_grouped(n)} ${n == 1 ? noun : plural ?? '${noun}s'}';
 
   /// 14210 → "14,210".
   static String _grouped(int n) => n.toString().replaceAllMapped(
     RegExp(r'\B(?=(\d{3})+(?!\d))'),
     (_) => ',',
   );
+
+  // Home
+  static const homeGreeting = 'Hey there 👋';
+  static const watchRecap = '✨ Watch my trip recap';
+  static const homeEmpty =
+      'No trips to show yet. Include a country to see it here.';
+  static const chooseCountries = 'Choose countries';
+  static String homeTitle(int countries) =>
+      "You've been to ${_count(countries, 'country', plural: 'countries')} 🌍";
+  static String tripDays(int days) => '☀️ ${_count(days, 'day')}';
+  static String tripPhotos(int photos) => '📸 ${_count(photos, 'photo')}';
+
+  /// "Mar 1 – 7, 2026", "Feb 27 – Mar 3, 2026" or
+  /// "Dec 28, 2025 – Jan 3, 2026"; a single day is "Mar 1, 2026".
+  static String dateRange(DateTime from, DateTime to) {
+    final start = '${_months[from.month - 1]} ${from.day}';
+    if (from.year != to.year) {
+      return '$start, ${from.year} – ${_months[to.month - 1]} ${to.day}, '
+          '${to.year}';
+    }
+    if (from.month != to.month) {
+      return '$start – ${_months[to.month - 1]} ${to.day}, ${to.year}';
+    }
+    if (from.day != to.day) return '$start – ${to.day}, ${to.year}';
+    return '$start, ${to.year}';
+  }
+
+  static const _months = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', //
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+  ];
+
+  // Bottom tabs
+  static const tabTrips = 'Trips';
+  static const tabMap = 'Map';
+  static const tabDays = 'Days';
+  static const tabTripsEmoji = '🌍';
+  static const tabMapEmoji = '🗺️';
+  static const tabDaysEmoji = '📸';
 
   // Common states
   static const errorTitle = 'Oops, something went wrong';

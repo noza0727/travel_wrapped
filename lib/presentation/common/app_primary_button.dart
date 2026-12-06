@@ -42,9 +42,14 @@ class _AppPrimaryButtonState extends State<AppPrimaryButton> {
         onTap: widget.onPressed,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: AppSizes.pressDurationMs),
-          height: AppSizes.buttonHeight,
+          // Grows taller instead of cutting the label with large text.
+          constraints: const BoxConstraints(minHeight: AppSizes.buttonHeight),
           width: double.infinity,
           alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSizes.xl,
+            vertical: AppSizes.sm,
+          ),
           transform: Matrix4.translationValues(0, _pressed ? sink : 0, 0),
           decoration: BoxDecoration(
             color: AppColors.primary,
@@ -55,6 +60,7 @@ class _AppPrimaryButtonState extends State<AppPrimaryButton> {
           ),
           child: Text(
             widget.label,
+            textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.labelLarge
                 ?.copyWith(color: AppColors.onPrimary),
           ),

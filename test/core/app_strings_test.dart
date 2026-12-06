@@ -14,4 +14,30 @@ void main() {
       '🇺🇿 Uzbekistan · 1,234,567 photos',
     );
   });
+
+  test('home title and trip pills', () {
+    expect(AppStrings.homeTitle(1), "You've been to 1 country 🌍");
+    expect(AppStrings.homeTitle(3), "You've been to 3 countries 🌍");
+    expect(AppStrings.tripDays(1), '☀️ 1 day');
+    expect(AppStrings.tripPhotos(402), '📸 402 photos');
+  });
+
+  test('date ranges collapse shared month and year', () {
+    expect(
+      AppStrings.dateRange(DateTime(2026, 3), DateTime(2026, 3, 1, 20)),
+      'Mar 1, 2026',
+    );
+    expect(
+      AppStrings.dateRange(DateTime(2026, 3), DateTime(2026, 3, 7)),
+      'Mar 1 – 7, 2026',
+    );
+    expect(
+      AppStrings.dateRange(DateTime(2026, 2, 27), DateTime(2026, 3, 3)),
+      'Feb 27 – Mar 3, 2026',
+    );
+    expect(
+      AppStrings.dateRange(DateTime(2025, 12, 28), DateTime(2026, 1, 3)),
+      'Dec 28, 2025 – Jan 3, 2026',
+    );
+  });
 }

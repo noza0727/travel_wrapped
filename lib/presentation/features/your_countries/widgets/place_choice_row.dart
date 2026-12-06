@@ -95,7 +95,12 @@ class PlaceChoiceRow extends StatelessWidget {
         color: AppColors.photoPlaceholder,
         child: bytes == null
             ? null
-            : Image.memory(bytes, fit: BoxFit.cover, gaplessPlayback: true),
+            : Image.memory(
+                bytes,
+                fit: BoxFit.cover,
+                gaplessPlayback: true,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
       ),
     );
   }

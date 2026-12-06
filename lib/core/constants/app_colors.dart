@@ -15,6 +15,17 @@ class AppColors {
   static const highlight = Color(0xFFFFF6DE);
   static const photoPlaceholder = Color(0xFFDDDDDD);
 
+  /// Near-opaque white for pills that sit on photos.
+  static const surfaceOnPhoto = Color(0xF0FFFFFF);
+
+  /// Background of the selected tab in the bottom tab bar.
+  static const tabSelected = Color(0xFFFFF1C2);
+
+  // Photo scrims (dark gradient that keeps white text readable).
+  static const scrimTop = Color(0x73000000);
+  static const scrimBottom = Color(0x66000000);
+  static const scrimClear = Color(0x00000000);
+
   // Dark mode surfaces (the design's device frame tone).
   static const backgroundDark = Color(0xFF1D1B19);
   static const surfaceDark = Color(0xFF2A2724);
@@ -47,6 +58,7 @@ class AppColors {
   static const shadowWarm18 = Color(0x2E503210);
   static const shadowWarm20 = Color(0x33503210);
   static const shadowWarm24 = Color(0x3D503210);
+  static const shadowBrown18 = Color(0x2E3C280A);
   static const shadowBlack15 = Color(0x26000000);
   static const shadowPrimaryGlow = Color(0x66FFBE28);
   static const shadowBlueGlow = Color(0x662F86F6);

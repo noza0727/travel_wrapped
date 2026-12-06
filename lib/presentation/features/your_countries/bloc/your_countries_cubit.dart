@@ -99,8 +99,5 @@ class YourCountriesCubit extends Cubit<YourCountriesState> {
 
   /// Longest stays first, like the design's trip list.
   static List<CountryVisit> _sorted(List<CountryVisit> visits) =>
-      [...visits]..sort((a, b) {
-        final byDays = b.dayCount.compareTo(a.dayCount);
-        return byDays != 0 ? byDays : b.photoCount.compareTo(a.photoCount);
-      });
+      [...visits]..sort(CountryVisit.byLongestStay);
 }

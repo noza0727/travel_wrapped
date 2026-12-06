@@ -80,36 +80,35 @@ class _LoadingBody extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(
-          child: Column(
-            children: [
-              const SizedBox(height: AppSizes.welcomeCanvasTop),
-              Flexible(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.topCenter,
-                  child: LoadingPhotoStack(
-                    spotlight: found.isEmpty ? null : found.last.thumbnail,
-                    done: done,
-                  ),
-                ),
-              ),
-              const SizedBox(height: AppSizes.xl),
-              Text(
-                done ? AppStrings.loadingDoneTitle : AppStrings.loadingTitle,
-                style: textTheme.headlineLarge,
-              ),
-              const SizedBox(height: AppSizes.xs),
-              Text(
-                AppStrings.photoCount(photoCount),
-                style: textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondary,
-                ),
-              ),
-              const SizedBox(height: AppSizes.xxl),
-              FoundCountryChips(found: found),
-            ],
+        const SizedBox(height: AppSizes.welcomeCanvasTop),
+        Flexible(
+          flex: AppSizes.loadingStackFlex,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.topCenter,
+            child: LoadingPhotoStack(
+              spotlight: found.isEmpty ? null : found.last.thumbnail,
+              done: done,
+            ),
           ),
+        ),
+        const SizedBox(height: AppSizes.xl),
+        Text(
+          done ? AppStrings.loadingDoneTitle : AppStrings.loadingTitle,
+          textAlign: TextAlign.center,
+          style: textTheme.headlineLarge,
+        ),
+        const SizedBox(height: AppSizes.xs),
+        Text(
+          AppStrings.photoCount(photoCount),
+          textAlign: TextAlign.center,
+          style: textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
+        ),
+        const SizedBox(height: AppSizes.xxl),
+        // Takes the rest of the height and scrolls when chips don't fit.
+        Expanded(
+          flex: AppSizes.loadingChipsFlex,
+          child: FoundCountryChips(found: found),
         ),
         _buildCta(context),
       ],

@@ -150,7 +150,11 @@ class AppSizes {
   static const loadingBadgeBottom = -14.0;
   static const loadingChipPaddingH = 20.0;
   static const loadingChipPaddingV = 11.0;
-  static const loadingMaxChips = 3;
+
+  /// Height split between the photo stack and the chip list (2 : 1), so the
+  /// stack keeps its design size on a 390×844 phone and shrinks on smaller.
+  static const loadingStackFlex = 2;
+  static const loadingChipsFlex = 1;
 
   // Your countries list (rows follow the design's Map sheet place rows).
   static const choiceThumb = 64.0;
@@ -159,4 +163,39 @@ class AppSizes {
   static const choiceHiddenOpacity = 0.45;
   static const hintPaddingH = 10.0;
   static const hintPaddingV = 4.0;
+
+  // Home — country trip cards.
+  static const homeTopPadding = 20.0;
+  static const homeTitleTop = 4.0;
+  static const homeListBottom = 200.0;
+  static const tripCardHeight = 410.0;
+  static const tripCardGap = 18.0;
+  static const tripCardHeaderInset = 18.0;
+  static const tripCardFooterInset = 16.0;
+  static const tripCardSubtitleTop = 3.0;
+  static const tripPillPaddingH = 14.0;
+  static const tripPillPaddingV = 9.0;
+  static const tripPlayButton = 48.0;
+  static const tripPressedScale = 0.98;
+
+  /// Where the photo scrim turns clear, then dark again (0–1 of the height).
+  static const tripScrimClearFrom = 0.34;
+  static const tripScrimClearTo = 0.62;
+
+  // Recap button floating above the tab bar.
+  static const recapButtonBottom = 112.0;
+
+  // Bottom tab bar (Trips / Map / Days).
+  static const tabBarHeight = 70.0;
+  static const tabBarBottom = 26.0;
+  static const tabBarPadding = 7.0;
+  static const tabBarGap = 6.0;
+  static const tabRadius = 28.0;
+  static const tabEmoji = 22.0;
+  static const tabInactiveOpacity = 0.65;
+  static const tabInactiveSaturation = 0.3;
+  static const tabSwitchMs = 200;
+
+  /// Largest text scale inside the fixed-height tab bar.
+  static const tabBarMaxTextScale = 1.2;
 }

@@ -99,4 +99,22 @@ class AppShadows {
       offset: Offset(0, AppSizes.buttonDepthPressed),
     ),
   ];
+
+  /// Big country trip cards on Home.
+  static const tripCard = [
+    BoxShadow(
+      color: AppColors.shadowWarm18,
+      offset: Offset(0, AppSizes.shadowLgY),
+      blurRadius: AppSizes.shadowLgBlur,
+    ),
+  ];
+
+  /// Floating bottom tab bar.
+  static const tabBar = [
+    BoxShadow(
+      color: AppColors.shadowBrown18,
+      offset: Offset(0, AppSizes.shadowSoftY),
+      blurRadius: AppSizes.shadowLgBlur,
+    ),
+  ];
 }

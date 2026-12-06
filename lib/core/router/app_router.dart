@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:travel_wrapped/core/di/injection.dart';
 import 'package:travel_wrapped/core/router/app_routes.dart';
+import 'package:travel_wrapped/presentation/features/home/bloc/home_cubit.dart';
+import 'package:travel_wrapped/presentation/features/home/pages/home_page.dart';
 import 'package:travel_wrapped/presentation/features/loading/bloc/loading_cubit.dart';
 import 'package:travel_wrapped/presentation/features/loading/pages/loading_page.dart';
 import 'package:travel_wrapped/presentation/features/permission/bloc/permission_cubit.dart';
@@ -39,6 +41,13 @@ final appRouter = GoRouter(
       builder: (context, state) => BlocProvider(
         create: (_) => getIt<YourCountriesCubit>()..load(),
         child: const YourCountriesPage(),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.home,
+      builder: (context, state) => BlocProvider(
+        create: (_) => getIt<HomeCubit>()..load(),
+        child: const HomePage(),
       ),
     ),
   ],

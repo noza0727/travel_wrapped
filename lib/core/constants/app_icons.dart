@@ -5,4 +5,5 @@ class AppIcons {
   AppIcons._();
 
   static const check = Icons.check_rounded;
+  static const play = Icons.play_arrow_rounded;
 }

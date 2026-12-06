@@ -32,6 +32,12 @@ class CountryVisit extends Equatable {
   bool get looksLikeLayover =>
       dayCount <= layoverMaxDays && photoCount <= layoverMaxPhotos;
 
+  /// Sort order for trip lists: most days first, then most photos.
+  static int byLongestStay(CountryVisit a, CountryVisit b) {
+    final byDays = b.dayCount.compareTo(a.dayCount);
+    return byDays != 0 ? byDays : b.photoCount.compareTo(a.photoCount);
+  }
+
   @override
   List<Object?> get props => [
     country,

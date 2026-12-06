@@ -16,6 +16,7 @@ class AppPill extends StatelessWidget {
       horizontal: AppSizes.pillPaddingH,
       vertical: AppSizes.pillPaddingV,
     ),
+    this.compact = false,
   });
 
   final String label;
@@ -24,8 +25,12 @@ class AppPill extends StatelessWidget {
   final List<BoxShadow> shadows;
   final EdgeInsetsGeometry padding;
 
+  /// Smaller text, for pills sitting on photo cards.
+  final bool compact;
+
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
     return Container(
       padding: padding,
       decoration: BoxDecoration(
@@ -35,7 +40,7 @@ class AppPill extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: Theme.of(context).textTheme.titleMedium
+        style: (compact ? textTheme.titleSmall : textTheme.titleMedium)
             ?.copyWith(color: textColor),
       ),
     );

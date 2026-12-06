@@ -5,7 +5,6 @@ import 'package:travel_wrapped/core/theme/app_shadows.dart';
 import 'package:travel_wrapped/presentation/common/app_pill.dart';
 import 'package:travel_wrapped/presentation/features/loading/bloc/loading_state.dart';
 
-/// "🇮🇩 Indonesia found!" chips; the newest few, each popping in.
 class FoundCountryChips extends StatelessWidget {
   const FoundCountryChips({super.key, required this.found});
 
@@ -13,30 +12,36 @@ class FoundCountryChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final visible = found.length <= AppSizes.loadingMaxChips
-        ? found
-        : found.sublist(found.length - AppSizes.loadingMaxChips);
-    return Column(
-      children: [
-        for (final item in visible)
-          Padding(
-            key: ValueKey(item.country.code),
-            padding: const EdgeInsets.only(bottom: AppSizes.md),
-            child: _PopIn(
-              child: AppPill(
-                label: AppStrings.countryFound(
-                  item.country.flag,
-                  item.country.name,
-                ),
-                shadows: AppShadows.chip,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSizes.loadingChipPaddingH,
-                  vertical: AppSizes.loadingChipPaddingV,
+    // A plain scroll view (not a lazy list) builds every chip once, so chips
+    // scrolled back into view don't replay their pop-in.
+    return Align(
+      alignment: Alignment.topCenter,
+      child: SingleChildScrollView(
+        reverse: true,
+        padding: const EdgeInsets.symmetric(horizontal: AppSizes.screenGutter),
+        child: Column(
+          children: [
+            for (final item in found)
+              Padding(
+                key: ValueKey(item.country.code),
+                padding: const EdgeInsets.only(bottom: AppSizes.md),
+                child: _PopIn(
+                  child: AppPill(
+                    label: AppStrings.countryFound(
+                      item.country.flag,
+                      item.country.name,
+                    ),
+                    shadows: AppShadows.chip,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSizes.loadingChipPaddingH,
+                      vertical: AppSizes.loadingChipPaddingV,
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ),
-      ],
+          ],
+        ),
+      ),
     );
   }
 }

@@ -16,10 +16,12 @@ import 'package:travel_wrapped/domain/repositories/scan_repository.dart';
 import 'package:travel_wrapped/domain/usecases/get_latest_scan.dart';
 import 'package:travel_wrapped/domain/usecases/get_photo_thumbnail.dart';
 import 'package:travel_wrapped/domain/usecases/get_trip_preferences.dart';
+import 'package:travel_wrapped/domain/usecases/get_trips.dart';
 import 'package:travel_wrapped/domain/usecases/open_photo_settings.dart';
 import 'package:travel_wrapped/domain/usecases/request_photo_access.dart';
 import 'package:travel_wrapped/domain/usecases/save_trip_preferences.dart';
 import 'package:travel_wrapped/domain/usecases/scan_photo_library.dart';
+import 'package:travel_wrapped/presentation/features/home/bloc/home_cubit.dart';
 import 'package:travel_wrapped/presentation/features/loading/bloc/loading_cubit.dart';
 import 'package:travel_wrapped/presentation/features/permission/bloc/permission_cubit.dart';
 import 'package:travel_wrapped/presentation/features/your_countries/bloc/your_countries_cubit.dart';
@@ -77,7 +79,8 @@ void _registerUseCases() {
     ..registerFactory(() => GetPhotoThumbnailUseCase(getIt()))
     ..registerFactory(() => GetLatestScanUseCase(getIt()))
     ..registerFactory(() => GetTripPreferencesUseCase(getIt()))
-    ..registerFactory(() => SaveTripPreferencesUseCase(getIt()));
+    ..registerFactory(() => SaveTripPreferencesUseCase(getIt()))
+    ..registerFactory(() => GetTripsUseCase(getIt(), getIt()));
 }
 
 void _registerBlocs() {
@@ -86,5 +89,6 @@ void _registerBlocs() {
     ..registerFactory(() => LoadingCubit(getIt(), getIt()))
     ..registerFactory(
       () => YourCountriesCubit(getIt(), getIt(), getIt(), getIt()),
-    );
+    )
+    ..registerFactory(() => HomeCubit(getIt(), getIt()));
 }
