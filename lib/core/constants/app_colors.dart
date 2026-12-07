@@ -26,6 +26,15 @@ class AppColors {
   static const scrimBottom = Color(0x66000000);
   static const scrimClear = Color(0x00000000);
 
+  // Country story (full-screen photos on black).
+  static const storyBackground = Color(0xFF000000);
+  static const storyScrim = Color(0x80000000);
+  static const storyTrack = Color(0x66FFFFFF);
+  static const storyCloseBackground = Color(0x40000000);
+
+  /// Darkens the blurred screen behind a photo peek.
+  static const previewDim = Color(0x59000000);
+
   // Dark mode surfaces (the design's device frame tone).
   static const backgroundDark = Color(0xFF1D1B19);
   static const surfaceDark = Color(0xFF2A2724);

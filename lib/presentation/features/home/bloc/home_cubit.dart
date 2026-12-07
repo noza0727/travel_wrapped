@@ -28,8 +28,32 @@ class HomeCubit extends Cubit<HomeState> {
     );
   }
 
+  /// Reloads trips without a loading spinner, keeping covers already shown.
+  Future<void> refresh() async {
+    final result = await _getTrips(const NoParams());
+    if (isClosed) return;
+    final current = state;
+    final covers = current is HomeLoaded ? current.covers : const {};
+    await result.fold(
+      (failure) async => emit(HomeState.error(failure.message)),
+      (trips) async {
+        emit(HomeState.loaded(trips: trips, covers: {...covers}));
+        await _loadCovers(trips);
+      },
+    );
+  }
+
+  /// Loads cover thumbnails that aren't shown yet.
   Future<void> _loadCovers(List<CountryVisit> trips) async {
-    final ids = [for (final t in trips) t.coverPhotoId];
+    final have = switch (state) {
+      HomeLoaded(:final covers) => covers.keys.toSet(),
+      _ => const <String>{},
+    };
+    final ids = [
+      for (final t in trips)
+        if (!have.contains(t.coverPhotoId)) t.coverPhotoId,
+    ];
+    if (ids.isEmpty) return;
     final results = await Future.wait(
       ids.map((id) => _thumbnail(PhotoIdParams(id))),
     );
@@ -39,6 +63,8 @@ class HomeCubit extends Cubit<HomeState> {
         if (results[i].toNullable() case final Uint8List bytes) ids[i]: bytes,
     };
     final latest = state;
-    if (latest is HomeLoaded) emit(latest.copyWith(covers: covers));
+    if (latest is HomeLoaded) {
+      emit(latest.copyWith(covers: {...latest.covers, ...covers}));
+    }
   }
 }

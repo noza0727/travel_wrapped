@@ -17,6 +17,7 @@ class CountryTripCard extends StatefulWidget {
     required this.trip,
     required this.cover,
     this.onTap,
+    this.onLongPress,
   });
 
   final CountryVisit trip;
@@ -24,6 +25,7 @@ class CountryTripCard extends StatefulWidget {
   /// Cover photo bytes, or `null` while it loads.
   final Uint8List? cover;
   final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
 
   @override
   State<CountryTripCard> createState() => _CountryTripCardState();
@@ -47,6 +49,12 @@ class _CountryTripCardState extends State<CountryTripCard> {
         onTapUp: (_) => _setPressed(false),
         onTapCancel: () => _setPressed(false),
         onTap: widget.onTap,
+        onLongPress: widget.onLongPress == null
+            ? null
+            : () {
+                _setPressed(false);
+                widget.onLongPress!();
+              },
         child: AnimatedScale(
           scale: _pressed ? AppSizes.tripPressedScale : 1,
           duration: const Duration(milliseconds: AppSizes.pressDurationMs),

@@ -81,6 +81,34 @@ class AppStrings {
     return '$start, ${to.year}';
   }
 
+  // Country story
+  static const storyClose = 'Close';
+  static String storyPlace(String place) => '📍 $place';
+
+  /// "Wed, Mar 12".
+  static String storyDate(DateTime d) =>
+      '${_weekdays[d.weekday - 1]}, ${_months[d.month - 1]} ${d.day}';
+
+  // Edit story
+  static const editStory = 'Edit story';
+  static const back = 'Back';
+  static const coverTitle = 'Cover 🖼️';
+  static const changeCover = 'Change cover';
+  static const storyPhotosTitle = 'Story photos 📸';
+  static String storyPhotoCount(int n, int max) => '$n of $max';
+  static const editStoryHint = 'Tap a photo to swap it, or ✕ to take it out.';
+  static const addPhoto = 'Add photo';
+  static const removePhoto = 'Remove photo';
+  static const resetStory = 'Reset to automatic';
+  static const pickCover = 'Pick a cover';
+  static const pickPhoto = 'Pick a photo';
+  static const pickerHint = 'Hold a photo to see it bigger.';
+  static const usePhoto = 'Use this photo 👍';
+  static const currentCover = 'Your cover now';
+  static const alreadyInStory = 'Already in your story';
+
+  static const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
   static const _months = [
     'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', //
     'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',

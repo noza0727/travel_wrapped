@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:fpdart/fpdart.dart';
@@ -7,11 +8,13 @@ import 'package:travel_wrapped/domain/entities/geo_point.dart';
 import 'package:travel_wrapped/domain/entities/library_scan.dart';
 import 'package:travel_wrapped/domain/entities/photo_access.dart';
 import 'package:travel_wrapped/domain/entities/photo_batch.dart';
+import 'package:travel_wrapped/domain/entities/story_edits.dart';
 import 'package:travel_wrapped/domain/entities/trip_preferences.dart';
 import 'package:travel_wrapped/domain/repositories/country_repository.dart';
 import 'package:travel_wrapped/domain/repositories/photo_repository.dart';
 import 'package:travel_wrapped/domain/repositories/preferences_repository.dart';
 import 'package:travel_wrapped/domain/repositories/scan_repository.dart';
+import 'package:travel_wrapped/domain/repositories/story_edits_repository.dart';
 
 /// In-memory [PhotoRepository] for tests.
 class FakePhotoRepository implements PhotoRepository {
@@ -35,6 +38,10 @@ class FakePhotoRepository implements PhotoRepository {
 
   @override
   Future<Either<Failure, Uint8List>> thumbnail(String photoId) async =>
+      Right(Uint8List(0));
+
+  @override
+  Future<Either<Failure, Uint8List>> screenPhoto(String photoId) async =>
       Right(Uint8List(0));
 }
 
@@ -89,4 +96,44 @@ class FakePreferencesRepository implements PreferencesRepository {
     stored = preferences;
     return const Right(unit);
   }
+}
+
+/// [StoryEditsRepository] kept in memory; can be told to fail saving.
+class FakeStoryEditsRepository implements StoryEditsRepository {
+  FakeStoryEditsRepository({this.failSave = false});
+
+  bool failSave;
+  final Map<String, StoryEdits> stored = {};
+
+  @override
+  Future<Either<Failure, Map<String, StoryEdits>>> all() async =>
+      Right({...stored});
+
+  @override
+  Future<Either<Failure, Unit>> save(String code, StoryEdits edits) async {
+    if (failSave) return const Left(CacheFailure('disk full'));
+    if (edits.isEmpty) {
+      stored.remove(code);
+    } else {
+      stored[code] = edits;
+    }
+    return const Right(unit);
+  }
+}
+
+/// Photo source whose screen-sized images arrive only when the test says,
+/// like slow iCloud downloads. Previews arrive at once.
+class SlowPhotos extends FakePhotoRepository {
+  final requested = <String>[];
+  final _pending = <String, Completer<Either<Failure, Uint8List>>>{};
+
+  @override
+  Future<Either<Failure, Uint8List>> screenPhoto(String photoId) {
+    requested.add(photoId);
+    return (_pending[photoId] = Completer()).future;
+  }
+
+  void arrive(String id) => _pending.remove(id)!.complete(Right(Uint8List(1)));
+  void fail(String id) =>
+      _pending.remove(id)!.complete(const Left(PhotoLibraryFailure('gone')));
 }
