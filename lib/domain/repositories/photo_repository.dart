@@ -18,4 +18,7 @@ abstract class PhotoRepository {
 
   /// Loads a small on-device thumbnail for the photo with [photoId].
   Future<Either<Failure, Uint8List>> thumbnail(String photoId);
+
+  /// Loads a screen-sized on-device image of the photo with [photoId].
+  Future<Either<Failure, Uint8List>> screenPhoto(String photoId);
 }

@@ -7,4 +7,10 @@ class AppRoutes {
   static const loading = '/loading';
   static const yourCountries = '/countries';
   static const home = '/home';
+  static const countryStory = '/story/:code';
+
+  static const editStory = '/story/:code/edit';
+
+  static String countryStoryPath(String code) => '/story/$code';
+  static String editStoryPath(String code) => '/story/$code/edit';
 }
