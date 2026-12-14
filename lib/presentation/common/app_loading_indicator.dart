@@ -4,14 +4,21 @@ import 'package:travel_wrapped/core/constants/app_sizes.dart';
 
 /// Standard centered loading spinner.
 class AppLoadingIndicator extends StatelessWidget {
-  const AppLoadingIndicator({super.key});
+  const AppLoadingIndicator({super.key, this.color});
+
+  /// Spinner color; the theme's primary color when `null`, e.g. white on
+  /// photos.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: SizedBox.square(
         dimension: AppSizes.iconLg,
-        child: CircularProgressIndicator(strokeWidth: AppSizes.progressStroke),
+        child: CircularProgressIndicator(
+          strokeWidth: AppSizes.progressStroke,
+          color: color,
+        ),
       ),
     );
   }

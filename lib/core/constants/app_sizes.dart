@@ -198,4 +198,65 @@ class AppSizes {
 
   /// Largest text scale inside the fixed-height tab bar.
   static const tabBarMaxTextScale = 1.2;
+
+  // Country story — full-screen photos, one after another.
+  static const storyMomentMs = 3200;
+
+  /// Taps on the left part of the screen (0–1 of the width) go back.
+  static const storyBackTapFraction = 0.3;
+  static const storyProgressTop = 12.0;
+  static const storyProgressInset = 12.0;
+  static const storyProgressHeight = 4.0;
+  static const storyProgressGap = 4.0;
+  static const storyHeaderTop = 18.0;
+  static const storyHeaderInset = 14.0;
+  static const storyHeaderGap = 10.0;
+  static const storyCaptionLeft = 18.0;
+  static const storyCaptionBottom = 52.0;
+  static const storyDatePaddingH = 6.0;
+
+  /// Where the story scrim turns clear, then dark again (0–1 of the height).
+  static const storyScrimClearFrom = 0.26;
+  static const storyScrimClearTo = 0.7;
+
+  // Edit story — cover, story photos and the photo picker.
+  static const editCoverHeight = 220.0;
+  static const editGridColumns = 3;
+  static const editThumbRadius = 16.0;
+  static const editRemoveBadge = 28.0;
+  static const editRemoveIcon = 18.0;
+  static const editRemoveInset = 6.0;
+  static const editSelectedBorder = 3.0;
+  static const pickerTakenOpacity = 0.35;
+
+  /// Picker sheet height as a share of the screen.
+  static const pickerHeightFraction = 0.85;
+  static const sheetHandleWidth = 44.0;
+  static const sheetHandleHeight = 5.0;
+
+  // Pull the story down to close it.
+  /// Pulled further than this share of the screen height closes it…
+  static const storyDismissFraction = 0.2;
+
+  /// …and so does a downward flick faster than this (px/s).
+  static const storyDismissVelocity = 800.0;
+
+  /// Size of the story when pulled all the way down.
+  static const storyDragMinScale = 0.85;
+  static const storySnapBackMs = 200;
+
+  /// Fade between Home and the story when it opens and closes.
+  static const storyFadeMs = 220;
+
+  // Photo peek (hold a photo in the picker): pops out over a blur.
+  static const previewPopMs = 280;
+  static const previewCloseMs = 180;
+
+  /// The card grows from this size with a slight overshoot.
+  static const previewStartScale = 0.85;
+  static const previewBlurSigma = 20.0;
+
+  /// Most of the screen height the photo card may take.
+  static const previewMaxHeightFraction = 0.62;
+  static const previewPlaceholderSize = 240.0;
 }

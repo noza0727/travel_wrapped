@@ -23,6 +23,9 @@ abstract class PhotoLibraryDataSource {
 
   /// JPEG thumbnail bytes. Throws [PhotoLibraryException] if unavailable.
   Future<Uint8List> thumbnail(String photoId);
+
+  /// Screen-sized JPEG bytes. Throws [PhotoLibraryException] if unavailable.
+  Future<Uint8List> screenPhoto(String photoId);
 }
 
 /// [PhotoLibraryDataSource] backed by the `photo_manager` plugin.
@@ -39,6 +42,13 @@ class PhotoLibraryDataSourceImpl implements PhotoLibraryDataSource {
 
   static const _pageSize = 200;
   static const _thumbnailSize = ThumbnailSize(480, 600);
+
+  /// Fills a 3x-density phone screen without decoding the full original.
+  static const _screenSize = ThumbnailSize(1290, 2796);
+
+  /// JPEG quality: looks the same on a phone as 100, at a fraction of the
+  /// bytes to encode, pass to Dart and decode.
+  static const _jpegQuality = 85;
 
   @override
   Future<PhotoAccess> requestAccess() => _guard(() async {
@@ -82,12 +92,22 @@ class PhotoLibraryDataSourceImpl implements PhotoLibraryDataSource {
   }
 
   @override
-  Future<Uint8List> thumbnail(String photoId) => _guard(() async {
-    final asset = await AssetEntity.fromId(photoId);
-    final bytes = await asset?.thumbnailDataWithSize(_thumbnailSize);
-    if (bytes == null) throw const PhotoLibraryException('No thumbnail');
-    return bytes;
-  });
+  Future<Uint8List> thumbnail(String photoId) =>
+      _image(photoId, _thumbnailSize);
+
+  @override
+  Future<Uint8List> screenPhoto(String photoId) => _image(photoId, _screenSize);
+
+  Future<Uint8List> _image(String photoId, ThumbnailSize size) =>
+      _guard(() async {
+        final asset = await AssetEntity.fromId(photoId);
+        final bytes = await asset?.thumbnailDataWithSize(
+          size,
+          quality: _jpegQuality,
+        );
+        if (bytes == null) throw const PhotoLibraryException('No image');
+        return bytes;
+      });
 
   Future<LibraryPhotoModel> _toModel(AssetEntity asset) async {
     var latLng = asset.latLng;

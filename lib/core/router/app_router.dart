@@ -1,8 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:travel_wrapped/core/constants/app_sizes.dart';
 import 'package:travel_wrapped/core/di/injection.dart';
 import 'package:travel_wrapped/core/router/app_routes.dart';
+import 'package:travel_wrapped/presentation/features/country_story/bloc/country_story_cubit.dart';
+import 'package:travel_wrapped/presentation/features/country_story/pages/country_story_page.dart';
+import 'package:travel_wrapped/presentation/features/edit_story/bloc/edit_story_cubit.dart';
+import 'package:travel_wrapped/presentation/features/edit_story/pages/edit_story_page.dart';
 import 'package:travel_wrapped/presentation/features/home/bloc/home_cubit.dart';
 import 'package:travel_wrapped/presentation/features/home/pages/home_page.dart';
 import 'package:travel_wrapped/presentation/features/loading/bloc/loading_cubit.dart';
@@ -49,6 +55,39 @@ final appRouter = GoRouter(
         create: (_) => getIt<HomeCubit>()..load(),
         child: const HomePage(),
       ),
+    ),
+    GoRoute(
+      path: AppRoutes.countryStory,
+      // See-through and faded so Home shows when the story is pulled down.
+      pageBuilder: (context, state) {
+        final code = state.pathParameters['code']!;
+        return CustomTransitionPage(
+          key: state.pageKey,
+          opaque: false,
+          transitionDuration: const Duration(
+            milliseconds: AppSizes.storyFadeMs,
+          ),
+          reverseTransitionDuration: const Duration(
+            milliseconds: AppSizes.storyFadeMs,
+          ),
+          transitionsBuilder: (_, animation, _, child) =>
+              FadeTransition(opacity: animation, child: child),
+          child: BlocProvider(
+            create: (_) => getIt<CountryStoryCubit>()..load(code),
+            child: CountryStoryPage(code: code),
+          ),
+        );
+      },
+    ),
+    GoRoute(
+      path: AppRoutes.editStory,
+      builder: (context, state) {
+        final code = state.pathParameters['code']!;
+        return BlocProvider(
+          create: (_) => getIt<EditStoryCubit>()..load(code),
+          child: EditStoryPage(code: code),
+        );
+      },
     ),
   ],
 );

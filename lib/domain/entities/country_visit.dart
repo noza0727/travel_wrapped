@@ -32,6 +32,16 @@ class CountryVisit extends Equatable {
   bool get looksLikeLayover =>
       dayCount <= layoverMaxDays && photoCount <= layoverMaxPhotos;
 
+  /// Returns a copy with [id] as the cover photo.
+  CountryVisit withCover(String id) => CountryVisit(
+    country: country,
+    photoCount: photoCount,
+    dayCount: dayCount,
+    firstTakenAt: firstTakenAt,
+    lastTakenAt: lastTakenAt,
+    coverPhotoId: id,
+  );
+
   /// Sort order for trip lists: most days first, then most photos.
   static int byLongestStay(CountryVisit a, CountryVisit b) {
     final byDays = b.dayCount.compareTo(a.dayCount);

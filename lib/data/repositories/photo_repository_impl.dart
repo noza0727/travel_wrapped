@@ -46,6 +46,10 @@ class PhotoRepositoryImpl implements PhotoRepository {
   Future<Either<Failure, Uint8List>> thumbnail(String photoId) =>
       _guard(() => _library.thumbnail(photoId));
 
+  @override
+  Future<Either<Failure, Uint8List>> screenPhoto(String photoId) =>
+      _guard(() => _library.screenPhoto(photoId));
+
   static Future<Either<Failure, T>> _guard<T>(Future<T> Function() run) async {
     try {
       return Right(await run());

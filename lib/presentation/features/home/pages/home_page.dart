@@ -68,7 +68,7 @@ class _TripsBody extends StatelessWidget {
             AppSizes.xl,
             AppSizes.homeListBottom + insets.bottom,
           ),
-          children: [..._buildHeader(context), ..._buildCards()],
+          children: [..._buildHeader(context), ..._buildCards(context)],
         ),
         Positioned(
           left: AppSizes.xl,
@@ -103,16 +103,27 @@ class _TripsBody extends StatelessWidget {
     ];
   }
 
-  List<Widget> _buildCards() => [
+  List<Widget> _buildCards(BuildContext context) => [
     for (final (i, trip) in trips.indexed) ...[
       if (i > 0) const SizedBox(height: AppSizes.tripCardGap),
       CountryTripCard(
         key: ValueKey(trip.country.code),
         trip: trip,
         cover: covers[trip.coverPhotoId],
+        onTap: () =>
+            _open(context, AppRoutes.countryStoryPath(trip.country.code)),
+        onLongPress: () =>
+            _open(context, AppRoutes.editStoryPath(trip.country.code)),
       ),
     ],
   ];
+}
+
+/// Opens [path] on top of Home, then refreshes in case a cover changed.
+Future<void> _open(BuildContext context, String path) async {
+  final cubit = context.read<HomeCubit>();
+  await context.push(path);
+  if (!cubit.isClosed) await cubit.refresh();
 }
 
 /// Shown when every country is hidden: send the user back to pick some.

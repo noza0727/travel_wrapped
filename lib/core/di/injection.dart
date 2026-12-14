@@ -9,18 +9,26 @@ import 'package:travel_wrapped/data/repositories/country_repository_impl.dart';
 import 'package:travel_wrapped/data/repositories/photo_repository_impl.dart';
 import 'package:travel_wrapped/data/repositories/preferences_repository_impl.dart';
 import 'package:travel_wrapped/data/repositories/scan_repository_impl.dart';
+import 'package:travel_wrapped/data/repositories/story_edits_repository_impl.dart';
 import 'package:travel_wrapped/domain/repositories/country_repository.dart';
 import 'package:travel_wrapped/domain/repositories/photo_repository.dart';
 import 'package:travel_wrapped/domain/repositories/preferences_repository.dart';
 import 'package:travel_wrapped/domain/repositories/scan_repository.dart';
+import 'package:travel_wrapped/domain/repositories/story_edits_repository.dart';
+import 'package:travel_wrapped/domain/usecases/get_country_album.dart';
+import 'package:travel_wrapped/domain/usecases/get_country_story.dart';
 import 'package:travel_wrapped/domain/usecases/get_latest_scan.dart';
 import 'package:travel_wrapped/domain/usecases/get_photo_thumbnail.dart';
+import 'package:travel_wrapped/domain/usecases/get_screen_photo.dart';
 import 'package:travel_wrapped/domain/usecases/get_trip_preferences.dart';
 import 'package:travel_wrapped/domain/usecases/get_trips.dart';
 import 'package:travel_wrapped/domain/usecases/open_photo_settings.dart';
 import 'package:travel_wrapped/domain/usecases/request_photo_access.dart';
+import 'package:travel_wrapped/domain/usecases/save_story_edits.dart';
 import 'package:travel_wrapped/domain/usecases/save_trip_preferences.dart';
 import 'package:travel_wrapped/domain/usecases/scan_photo_library.dart';
+import 'package:travel_wrapped/presentation/features/country_story/bloc/country_story_cubit.dart';
+import 'package:travel_wrapped/presentation/features/edit_story/bloc/edit_story_cubit.dart';
 import 'package:travel_wrapped/presentation/features/home/bloc/home_cubit.dart';
 import 'package:travel_wrapped/presentation/features/loading/bloc/loading_cubit.dart';
 import 'package:travel_wrapped/presentation/features/permission/bloc/permission_cubit.dart';
@@ -68,6 +76,9 @@ void _registerRepositories() {
     ..registerLazySingleton<ScanRepository>(() => ScanRepositoryImpl(getIt()))
     ..registerLazySingleton<PreferencesRepository>(
       () => PreferencesRepositoryImpl(getIt()),
+    )
+    ..registerLazySingleton<StoryEditsRepository>(
+      () => StoryEditsRepositoryImpl(getIt()),
     );
 }
 
@@ -80,7 +91,11 @@ void _registerUseCases() {
     ..registerFactory(() => GetLatestScanUseCase(getIt()))
     ..registerFactory(() => GetTripPreferencesUseCase(getIt()))
     ..registerFactory(() => SaveTripPreferencesUseCase(getIt()))
-    ..registerFactory(() => GetTripsUseCase(getIt(), getIt()));
+    ..registerFactory(() => GetTripsUseCase(getIt(), getIt(), getIt()))
+    ..registerFactory(() => GetScreenPhotoUseCase(getIt()))
+    ..registerFactory(() => GetCountryAlbumUseCase(getIt(), getIt()))
+    ..registerFactory(() => GetCountryStoryUseCase(getIt()))
+    ..registerFactory(() => SaveStoryEditsUseCase(getIt()));
 }
 
 void _registerBlocs() {
@@ -90,5 +105,7 @@ void _registerBlocs() {
     ..registerFactory(
       () => YourCountriesCubit(getIt(), getIt(), getIt(), getIt()),
     )
-    ..registerFactory(() => HomeCubit(getIt(), getIt()));
+    ..registerFactory(() => HomeCubit(getIt(), getIt()))
+    ..registerFactory(() => CountryStoryCubit(getIt(), getIt(), getIt()))
+    ..registerFactory(() => EditStoryCubit(getIt(), getIt(), getIt(), getIt()));
 }
