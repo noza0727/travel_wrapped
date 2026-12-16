@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:travel_wrapped/data/models/country_model.dart';
+import 'package:travel_wrapped/data/models/country_outline_model.dart';
 
 /// Offline country borders with point-in-polygon lookup.
 ///
@@ -26,6 +27,12 @@ class CountryShapes {
   static const coastToleranceDeg = 0.5;
 
   final List<_Shape> _shapes;
+
+  /// Every country's borders, for drawing maps.
+  List<CountryOutlineModel> get outlines => [
+    for (final s in _shapes)
+      CountryOutlineModel(country: s.country, box: s.box, polygons: s.polygons),
+  ];
 
   /// Country containing [lat]/[lon], or the nearest one within
   /// [coastToleranceDeg]; `null` in open sea.

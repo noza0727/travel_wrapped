@@ -15,6 +15,10 @@ _TripPreferencesModel _$TripPreferencesModelFromJson(
         (k, e) => MapEntry(k, e as bool),
       ) ??
       const <String, bool>{},
+  confirmedHome: json['confirmedHome'] == null
+      ? null
+      : GeoPointModel.fromJson(json['confirmedHome'] as Map<String, dynamic>),
+  homeRejected: json['homeRejected'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$TripPreferencesModelToJson(
@@ -22,4 +26,6 @@ Map<String, dynamic> _$TripPreferencesModelToJson(
 ) => <String, dynamic>{
   'includeHome': instance.includeHome,
   'countryChoices': instance.countryChoices,
+  'confirmedHome': instance.confirmedHome,
+  'homeRejected': instance.homeRejected,
 };

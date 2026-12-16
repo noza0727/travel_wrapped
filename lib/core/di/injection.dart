@@ -15,7 +15,11 @@ import 'package:travel_wrapped/domain/repositories/photo_repository.dart';
 import 'package:travel_wrapped/domain/repositories/preferences_repository.dart';
 import 'package:travel_wrapped/domain/repositories/scan_repository.dart';
 import 'package:travel_wrapped/domain/repositories/story_edits_repository.dart';
+import 'package:travel_wrapped/domain/usecases/build_journeys.dart';
+import 'package:travel_wrapped/domain/usecases/choose_home.dart';
+import 'package:travel_wrapped/domain/usecases/find_country.dart';
 import 'package:travel_wrapped/domain/usecases/get_country_album.dart';
+import 'package:travel_wrapped/domain/usecases/get_country_outlines.dart';
 import 'package:travel_wrapped/domain/usecases/get_country_story.dart';
 import 'package:travel_wrapped/domain/usecases/get_latest_scan.dart';
 import 'package:travel_wrapped/domain/usecases/get_photo_thumbnail.dart';
@@ -32,7 +36,14 @@ import 'package:travel_wrapped/presentation/features/edit_story/bloc/edit_story_
 import 'package:travel_wrapped/presentation/features/home/bloc/home_cubit.dart';
 import 'package:travel_wrapped/presentation/features/loading/bloc/loading_cubit.dart';
 import 'package:travel_wrapped/presentation/features/permission/bloc/permission_cubit.dart';
+import 'package:travel_wrapped/presentation/features/pick_home/bloc/pick_home_cubit.dart';
+import 'package:travel_wrapped/presentation/features/trip_map/bloc/trip_map_cubit.dart';
 import 'package:travel_wrapped/presentation/features/your_countries/bloc/your_countries_cubit.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:travel_wrapped/data/datasources/place_name_data_source.dart';
+import 'package:travel_wrapped/data/repositories/place_name_repository_impl.dart';
+import 'package:travel_wrapped/domain/repositories/place_name_repository.dart';
+import 'package:travel_wrapped/domain/usecases/get_place_names.dart';
 
 /// Global service locator.
 final getIt = GetIt.instance;
@@ -64,6 +75,13 @@ void _registerDataSources() {
     ..registerLazySingleton<ScanCacheDataSource>(ScanMemoryDataSource.new)
     ..registerLazySingleton<PreferencesDataSource>(
       () => SharedPreferencesDataSource(getIt()),
+    )
+    // Temporary on-device place names; see docs/backend-migration.md.
+    ..registerLazySingleton<PlaceNameDataSource>(
+      () => GeocodingPlaceNameDataSource(Geocoding()),
+    )
+    ..registerLazySingleton<PlaceNameCacheDataSource>(
+      () => SharedPreferencesPlaceNameCache(getIt()),
     );
 }
 
@@ -79,6 +97,9 @@ void _registerRepositories() {
     )
     ..registerLazySingleton<StoryEditsRepository>(
       () => StoryEditsRepositoryImpl(getIt()),
+    )
+    ..registerLazySingleton<PlaceNameRepository>(
+      () => PlaceNameRepositoryImpl(getIt(), getIt()),
     );
 }
 
@@ -86,16 +107,23 @@ void _registerUseCases() {
   getIt
     ..registerFactory(() => RequestPhotoAccessUseCase(getIt()))
     ..registerFactory(() => OpenPhotoSettingsUseCase(getIt()))
-    ..registerFactory(() => ScanPhotoLibraryUseCase(getIt(), getIt(), getIt()))
+    ..registerFactory(
+      () => ScanPhotoLibraryUseCase(getIt(), getIt(), getIt(), getIt()),
+    )
     ..registerFactory(() => GetPhotoThumbnailUseCase(getIt()))
+    ..registerFactory(() => GetPlaceNamesUseCase(getIt(), getIt()))
     ..registerFactory(() => GetLatestScanUseCase(getIt()))
     ..registerFactory(() => GetTripPreferencesUseCase(getIt()))
     ..registerFactory(() => SaveTripPreferencesUseCase(getIt()))
     ..registerFactory(() => GetTripsUseCase(getIt(), getIt(), getIt()))
+    ..registerFactory(() => BuildJourneysUseCase(getIt(), getIt()))
     ..registerFactory(() => GetScreenPhotoUseCase(getIt()))
     ..registerFactory(() => GetCountryAlbumUseCase(getIt(), getIt()))
     ..registerFactory(() => GetCountryStoryUseCase(getIt()))
-    ..registerFactory(() => SaveStoryEditsUseCase(getIt()));
+    ..registerFactory(() => SaveStoryEditsUseCase(getIt()))
+    ..registerFactory(() => ChooseHomeUseCase(getIt(), getIt(), getIt()))
+    ..registerFactory(() => GetCountryOutlinesUseCase(getIt()))
+    ..registerFactory(() => FindCountryUseCase(getIt()));
 }
 
 void _registerBlocs() {
@@ -103,9 +131,20 @@ void _registerBlocs() {
     ..registerFactory(() => PermissionCubit(getIt(), getIt()))
     ..registerFactory(() => LoadingCubit(getIt(), getIt()))
     ..registerFactory(
-      () => YourCountriesCubit(getIt(), getIt(), getIt(), getIt()),
+      () => YourCountriesCubit(
+        getIt(),
+        getIt(),
+        getIt(),
+        getIt(),
+        getIt(),
+        getIt(),
+      ),
     )
+    ..registerFactory(() => PickHomeCubit(getIt(), getIt(), getIt(), getIt()))
     ..registerFactory(() => HomeCubit(getIt(), getIt()))
+    ..registerFactory(
+      () => TripMapCubit(getIt(), getIt(), getIt(), getIt(), getIt()),
+    )
     ..registerFactory(() => CountryStoryCubit(getIt(), getIt(), getIt()))
     ..registerFactory(() => EditStoryCubit(getIt(), getIt(), getIt(), getIt()));
 }

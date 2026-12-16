@@ -5,12 +5,16 @@ import 'package:travel_wrapped/core/constants/app_assets.dart';
 import 'package:travel_wrapped/core/errors/exceptions.dart';
 import 'package:travel_wrapped/data/datasources/country_shapes.dart';
 import 'package:travel_wrapped/data/models/country_model.dart';
+import 'package:travel_wrapped/data/models/country_outline_model.dart';
 
 /// Looks up countries from coordinates using bundled borders. No network.
 abstract class CountryBordersDataSource {
   /// Country for each `(lat, lon)` pair, or `null` in open sea.
   /// Throws [GeoDataException] if the borders cannot be loaded.
   Future<List<CountryModel?>> locate(List<(double, double)> points);
+
+  /// Every country's borders. Throws [GeoDataException] if they can't load.
+  Future<List<CountryOutlineModel>> outlines();
 }
 
 /// [CountryBordersDataSource] backed by `assets/geo/countries.json`.
@@ -33,6 +37,10 @@ class CountryBordersDataSourceImpl implements CountryBordersDataSource {
         _cache.putIfAbsent(_cellKey(lat, lon), () => shapes.locate(lat, lon)),
     ];
   }
+
+  @override
+  Future<List<CountryOutlineModel>> outlines() async =>
+      (await (_shapes ??= _load())).outlines;
 
   Future<CountryShapes> _load() async {
     try {

@@ -6,6 +6,9 @@ import 'package:travel_wrapped/domain/entities/geo_point.dart';
 import 'package:travel_wrapped/domain/entities/home_area.dart';
 import 'package:travel_wrapped/domain/entities/located_photo.dart';
 
+/// A home the user confirmed, with the country it lies in.
+typedef ConfirmedHome = ({GeoPoint center, Country country});
+
 /// Finds the user's home and groups the other photos into country visits.
 ///
 /// Home is the ~10 km grid cell with photos on the most distinct days,
@@ -30,13 +33,22 @@ class TripAnalysis {
   /// Adds one located photo.
   void add(LocatedPhoto photo) {
     _photos.add(photo);
-    _cells.putIfAbsent(_cellKey(photo.location), _Cell.new).add(photo);
+    _cells.putIfAbsent(cellKey(photo.location), _Cell.new).add(photo);
   }
 
-  /// Detects home and groups the remaining photos by country.
-  ({HomeArea? home, List<CountryVisit> visits}) summarize() {
-    final homeCell = _bestHomeCell();
-    final center = homeCell?.center;
+  /// Finds home and groups the remaining photos by country.
+  ///
+  /// A [confirmedHome] from the user is used as is and detection is
+  /// skipped. With [homeRejected] there is no home at all.
+  ({HomeArea? home, List<CountryVisit> visits}) summarize({
+    ConfirmedHome? confirmedHome,
+    bool homeRejected = false,
+  }) {
+    final homeCell = confirmedHome != null || homeRejected
+        ? null
+        : _bestHomeCell();
+    final center = confirmedHome?.center ?? homeCell?.center;
+    final homeCountry = confirmedHome?.country ?? homeCell?.country;
     final visits = <String, _VisitTally>{};
     var homeCount = 0;
     String? homeCover;
@@ -49,13 +61,13 @@ class TripAnalysis {
       }
       visits.putIfAbsent(p.country.code, () => _VisitTally(p)).add(p);
     }
-    final home = homeCell == null
+    final home = center == null || homeCountry == null
         ? null
         : HomeArea(
-            center: center!,
-            country: homeCell.country,
+            center: center,
+            country: homeCountry,
             photoCount: homeCount,
-            coverPhotoId: homeCover!,
+            coverPhotoId: homeCover,
           );
     return (home: home, visits: [for (final v in visits.values) v.build()]);
   }
@@ -69,11 +81,17 @@ class TripAnalysis {
     return best;
   }
 
-  static int _cellKey(GeoPoint p) {
+  /// Key of the [cellsPerDegree] grid cell that contains [p].
+  static int cellKey(GeoPoint p) {
     final row = ((p.latitude + 90) * cellsPerDegree).floor();
     final col = ((p.longitude + 180) * cellsPerDegree).floor();
     return row * 360 * cellsPerDegree + col;
   }
+
+  /// Calendar day number of [t] since the epoch, ignoring the time of day.
+  static int dayOf(DateTime t) =>
+      DateTime.utc(t.year, t.month, t.day).millisecondsSinceEpoch ~/
+      Duration.millisecondsPerDay;
 
   /// Great-circle distance between two points, in kilometres.
   static double distanceKm(GeoPoint a, GeoPoint b) {
@@ -90,11 +108,6 @@ class TripAnalysis {
   }
 }
 
-/// Day number since the epoch, ignoring the time of day.
-int _dayOf(DateTime t) =>
-    DateTime.utc(t.year, t.month, t.day).millisecondsSinceEpoch ~/
-    Duration.millisecondsPerDay;
-
 class _Cell {
   final days = <int>{};
   late Country country;
@@ -102,7 +115,7 @@ class _Cell {
 
   void add(LocatedPhoto p) {
     if (_count == 0) country = p.country;
-    days.add(_dayOf(p.takenAt));
+    days.add(TripAnalysis.dayOf(p.takenAt));
     _latSum += p.location.latitude;
     _lonSum += p.location.longitude;
     _count++;
@@ -131,7 +144,7 @@ class _VisitTally {
 
   void add(LocatedPhoto p) {
     count++;
-    days.add(_dayOf(p.takenAt));
+    days.add(TripAnalysis.dayOf(p.takenAt));
     if (p.takenAt.isBefore(firstAt)) firstAt = p.takenAt;
     if (p.takenAt.isAfter(lastAt)) lastAt = p.takenAt;
   }

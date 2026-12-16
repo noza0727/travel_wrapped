@@ -28,6 +28,7 @@ stats ("Wrapped"), and writes a short story per country in date order.
 | Map | flutter_map with OpenStreetMap tiles |
 | Local storage | not chosen yet — ask before adding |
 | Backend (later phase) | Supabase + Python FastAPI — do not write network code until asked |
+| Place names (temporary) | `geocoding` package on device; moves to the backend later |
 
 ## Packages
 
@@ -82,6 +83,17 @@ Layer rule: Presentation → Domain ← Data. `domain/` imports nothing from `da
 - All photo access goes through one `PhotoRepository` interface, so a cloud source can be added later.
 - Ask for photo permission only after an explanation screen, never on app start.
 - The detected home location never leaves the device and never appears on the Share card (not even the city).
+
+## Backend later (temporary on-device stand-ins)
+
+The backend comes later. Until then some things that belong on a server live on the phone.
+Every one of them is listed in `docs/backend-migration.md`.
+
+- Whenever you add on-device storage, a cache, or a device-side stand-in for a server feature
+  (e.g. on-device geocoding), add or update its entry in `docs/backend-migration.md` in the same change.
+- Put such code behind a repository / data source, so moving it to the backend means swapping one data source.
+- When the backend work starts, go through that file first.
+- The privacy rules above still apply: photos and anything about home never go to the backend.
 
 ## Code quality
 

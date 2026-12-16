@@ -56,6 +56,52 @@ class AppColors {
   static const coralTint = Color(0xFFFFE1DC);
   static const mapWater = Color(0xFFB5D0EC);
 
+  // Map land (the design's Map tab)
+  static const mapLand = Color(0xFFFFFDF8);
+  static const mapBorder = Color(0xFFE6DDCF);
+  static const mapVisited = Color(0xFFFFF0C2);
+  static const mapVisitedBorder = Color(0xFFEBC97A);
+
+  /// Dot that marks home on the user's own confirm screens only.
+  static const homeDot = coral;
+
+  /// Trip colors by time, oldest → newest (the Map tab's time ramp).
+  static const journeyRamp = [
+    Color(0xFFF2B300),
+    Color(0xFFFF9A2E),
+    Color(0xFFFF6F5E),
+    Color(0xFFE8578A),
+    Color(0xFFB45FC4),
+    Color(0xFF7A6CE8),
+    Color(0xFF2F86F6),
+    Color(0xFF1B5DB5),
+  ];
+
+  /// Pale tint of each [journeyRamp] color; a trip's first leg starts
+  /// near it.
+  static const journeyRampTint = [
+    Color(0xFFFFE7A0),
+    Color(0xFFFFD3A6),
+    Color(0xFFFFC7BE),
+    Color(0xFFF7BDD2),
+    Color(0xFFE3C4EC),
+    Color(0xFFCEC8F7),
+    Color(0xFFB9D7FC),
+    Color(0xFFA9C3E9),
+  ];
+
+  /// White beads, rings and chevrons on trip routes.
+  static const routeWhite = surface;
+
+  /// Soft shadow under flight ribbons (brown at 28%).
+  static const routeShadow = Color(0x473C280A);
+
+  /// Shadow under stop bubbles (brown at 30%).
+  static const stopShadow = Color(0x4D3C280A);
+
+  /// Shadow under photo pins (black at 30%).
+  static const pinShadow = Color(0x4D000000);
+
   // Borders
   static const border = Color(0xFFEAE2D5);
   static const borderLight = Color(0xFFEFE8DC);

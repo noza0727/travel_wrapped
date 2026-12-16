@@ -1,13 +1,15 @@
 import 'dart:typed_data';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:travel_wrapped/domain/entities/country_outline.dart';
 import 'package:travel_wrapped/domain/entities/country_visit.dart';
 import 'package:travel_wrapped/domain/entities/home_area.dart';
 import 'package:travel_wrapped/domain/entities/trip_preferences.dart';
 
 part 'your_countries_state.freezed.dart';
 
-/// State of the "Your countries" include/hide list.
+/// State of the "Your countries" screen: the home question and the
+/// include/hide list.
 @freezed
 sealed class YourCountriesState with _$YourCountriesState {
   const factory YourCountriesState.initial() = YourCountriesInitial;
@@ -19,6 +21,12 @@ sealed class YourCountriesState with _$YourCountriesState {
 
     /// Thumbnail bytes by gallery photo ID; filled in after the list shows.
     required Map<String, Uint8List> thumbnails,
+
+    /// Country borders for the small map around home; empty until loaded.
+    @Default(<CountryOutline>[]) List<CountryOutline> outlines,
+
+    /// Whether a home choice is being saved.
+    @Default(false) bool savingHome,
 
     /// One-off message for a snackbar, e.g. when saving failed.
     String? notice,

@@ -46,6 +46,7 @@ void main() {
       ),
       countries,
       scans,
+      FakePreferencesRepository(),
     );
 
     final results = await useCase(const NoParams()).toList();
@@ -73,6 +74,7 @@ void main() {
       FakePhotoRepository(batches: [const Left(PhotoLibraryFailure('nope'))]),
       countries,
       FakeScanRepository(),
+      FakePreferencesRepository(),
     );
 
     final results = await useCase(const NoParams()).toList();
@@ -93,6 +95,7 @@ void main() {
       ),
       FakeCountryRepository({}, failure: const GeoDataFailure('broken')),
       FakeScanRepository(),
+      FakePreferencesRepository(),
     );
 
     final results = await useCase(const NoParams()).toList();

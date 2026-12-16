@@ -6,7 +6,9 @@ class AppRoutes {
   static const permission = '/permission';
   static const loading = '/loading';
   static const yourCountries = '/countries';
+  static const pickHome = '/countries/home';
   static const home = '/home';
+  static const map = '/map';
   static const countryStory = '/story/:code';
 
   static const editStory = '/story/:code/edit';

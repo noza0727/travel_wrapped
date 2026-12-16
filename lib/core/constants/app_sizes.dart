@@ -164,6 +164,27 @@ class AppSizes {
   static const hintPaddingH = 10.0;
   static const hintPaddingV = 4.0;
 
+  // Confirm-home card on Your countries.
+  static const homeCardPadding = 16.0;
+  static const homeCardMediaHeight = 120.0;
+  static const homeCardPhoto = 120.0;
+
+  /// Zoom of the small map around home (≈ a few hundred km across).
+  static const homeMapZoom = 5.0;
+
+  /// Countries this many degrees around home are drawn on the small map.
+  static const homeMapSpanDeg = 20.0;
+  static const homeDotRadius = 7.0;
+  static const homeDotRing = 3.0;
+  static const mapBorderWidth = 0.6;
+
+  // Pick home on the map.
+  static const pickHomeZoom = 5.0;
+  static const pickHomeWorldZoom = 2.0;
+  static const pickHomeMinZoom = 1.5;
+  static const pickHomeMaxZoom = 12.0;
+  static const pickHomePanelPadding = 20.0;
+
   // Home — country trip cards.
   static const homeTopPadding = 20.0;
   static const homeTitleTop = 4.0;

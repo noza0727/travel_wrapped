@@ -6,6 +6,8 @@ import 'package:travel_wrapped/domain/entities/geo_point.dart';
 import 'package:travel_wrapped/domain/entities/home_area.dart';
 import 'package:travel_wrapped/domain/entities/library_scan.dart';
 import 'package:travel_wrapped/domain/entities/trip_preferences.dart';
+import 'package:travel_wrapped/domain/usecases/choose_home.dart';
+import 'package:travel_wrapped/domain/usecases/get_country_outlines.dart';
 import 'package:travel_wrapped/domain/usecases/get_latest_scan.dart';
 import 'package:travel_wrapped/domain/usecases/get_photo_thumbnail.dart';
 import 'package:travel_wrapped/domain/usecases/get_trip_preferences.dart';
@@ -51,6 +53,14 @@ Future<(YourCountriesCubit, FakePreferencesRepository)> _loaded({
     GetTripPreferencesUseCase(prefs),
     SaveTripPreferencesUseCase(prefs),
     GetPhotoThumbnailUseCase(photos),
+    ChooseHomeUseCase(
+      prefs,
+      scans,
+      FakeCountryRepository({
+        41.3: const Country(code: 'UZ', name: 'Uzbekistan'),
+      }),
+    ),
+    GetCountryOutlinesUseCase(FakeCountryRepository(const {})),
   );
   await cubit.load();
   return (cubit, prefs);
@@ -93,13 +103,40 @@ void main() {
     await cubit.close();
   });
 
+  test('"Yes, that\'s home" remembers the detected home', () async {
+    final (cubit, prefs) = await _loaded();
+
+    await cubit.confirmHome();
+
+    final state = cubit.state as YourCountriesLoaded;
+    expect(prefs.stored.confirmedHome, const GeoPoint(41.3, 69.3));
+    expect(state.preferences.confirmedHome, const GeoPoint(41.3, 69.3));
+    expect(state.home?.country.code, 'UZ');
+    expect(state.savingHome, isFalse);
+    await cubit.close();
+  });
+
+  test('"I don\'t live in these photos" leaves no home', () async {
+    final (cubit, prefs) = await _loaded();
+
+    await cubit.chooseNoHome();
+
+    final state = cubit.state as YourCountriesLoaded;
+    expect(prefs.stored.homeRejected, isTrue);
+    expect(state.home, isNull);
+    await cubit.close();
+  });
+
   test('no scan yet → error', () async {
     final prefs = FakePreferencesRepository();
+    final scans = FakeScanRepository();
     final cubit = YourCountriesCubit(
-      GetLatestScanUseCase(FakeScanRepository()),
+      GetLatestScanUseCase(scans),
       GetTripPreferencesUseCase(prefs),
       SaveTripPreferencesUseCase(prefs),
       GetPhotoThumbnailUseCase(FakePhotoRepository()),
+      ChooseHomeUseCase(prefs, scans, FakeCountryRepository(const {})),
+      GetCountryOutlinesUseCase(FakeCountryRepository(const {})),
     );
 
     await cubit.load();

@@ -21,8 +21,9 @@ abstract class PhotoLibraryDataSource {
   /// Throws [PhotoLibraryException].
   Stream<PhotoPage> readLibrary();
 
-  /// JPEG thumbnail bytes. Throws [PhotoLibraryException] if unavailable.
-  Future<Uint8List> thumbnail(String photoId);
+  /// JPEG thumbnail bytes; [small] for map pins. Throws
+  /// [PhotoLibraryException] if unavailable.
+  Future<Uint8List> thumbnail(String photoId, {bool small = false});
 
   /// Screen-sized JPEG bytes. Throws [PhotoLibraryException] if unavailable.
   Future<Uint8List> screenPhoto(String photoId);
@@ -42,6 +43,9 @@ class PhotoLibraryDataSourceImpl implements PhotoLibraryDataSource {
 
   static const _pageSize = 200;
   static const _thumbnailSize = ThumbnailSize(480, 600);
+
+  /// Map pins are ~38 px; 120 px stays sharp at 3x density.
+  static const _smallThumbnailSize = ThumbnailSize.square(120);
 
   /// Fills a 3x-density phone screen without decoding the full original.
   static const _screenSize = ThumbnailSize(1290, 2796);
@@ -92,8 +96,8 @@ class PhotoLibraryDataSourceImpl implements PhotoLibraryDataSource {
   }
 
   @override
-  Future<Uint8List> thumbnail(String photoId) =>
-      _image(photoId, _thumbnailSize);
+  Future<Uint8List> thumbnail(String photoId, {bool small = false}) =>
+      _image(photoId, small ? _smallThumbnailSize : _thumbnailSize);
 
   @override
   Future<Uint8List> screenPhoto(String photoId) => _image(photoId, _screenSize);

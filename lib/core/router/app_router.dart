@@ -14,7 +14,11 @@ import 'package:travel_wrapped/presentation/features/home/pages/home_page.dart';
 import 'package:travel_wrapped/presentation/features/loading/bloc/loading_cubit.dart';
 import 'package:travel_wrapped/presentation/features/loading/pages/loading_page.dart';
 import 'package:travel_wrapped/presentation/features/permission/bloc/permission_cubit.dart';
+import 'package:travel_wrapped/presentation/features/pick_home/bloc/pick_home_cubit.dart';
+import 'package:travel_wrapped/presentation/features/pick_home/pages/pick_home_page.dart';
 import 'package:travel_wrapped/presentation/features/permission/pages/permission_page.dart';
+import 'package:travel_wrapped/presentation/features/trip_map/bloc/trip_map_cubit.dart';
+import 'package:travel_wrapped/presentation/features/trip_map/pages/trip_map_page.dart';
 import 'package:travel_wrapped/presentation/features/welcome/pages/welcome_page.dart';
 import 'package:travel_wrapped/presentation/features/your_countries/bloc/your_countries_cubit.dart';
 import 'package:travel_wrapped/presentation/features/your_countries/pages/your_countries_page.dart';
@@ -50,10 +54,31 @@ final appRouter = GoRouter(
       ),
     ),
     GoRoute(
-      path: AppRoutes.home,
+      path: AppRoutes.pickHome,
       builder: (context, state) => BlocProvider(
-        create: (_) => getIt<HomeCubit>()..load(),
-        child: const HomePage(),
+        create: (_) => getIt<PickHomeCubit>()..load(),
+        child: const PickHomePage(),
+      ),
+    ),
+    // Tabs switch in place, without a slide.
+    GoRoute(
+      path: AppRoutes.home,
+      pageBuilder: (context, state) => NoTransitionPage(
+        key: state.pageKey,
+        child: BlocProvider(
+          create: (_) => getIt<HomeCubit>()..load(),
+          child: const HomePage(),
+        ),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.map,
+      pageBuilder: (context, state) => NoTransitionPage(
+        key: state.pageKey,
+        child: BlocProvider(
+          create: (_) => getIt<TripMapCubit>()..load(),
+          child: const TripMapPage(),
+        ),
       ),
     ),
     GoRoute(

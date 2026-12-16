@@ -43,8 +43,10 @@ class PhotoRepositoryImpl implements PhotoRepository {
   }
 
   @override
-  Future<Either<Failure, Uint8List>> thumbnail(String photoId) =>
-      _guard(() => _library.thumbnail(photoId));
+  Future<Either<Failure, Uint8List>> thumbnail(
+    String photoId, {
+    bool small = false,
+  }) => _guard(() => _library.thumbnail(photoId, small: small));
 
   @override
   Future<Either<Failure, Uint8List>> screenPhoto(String photoId) =>
