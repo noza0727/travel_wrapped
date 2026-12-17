@@ -3,7 +3,7 @@
 The working screens are in the app design: `design/Travel photos to map redesign/TripMapApp.dc.html`,
 screens `routes` (all trips) and `routeTrip` (one trip), shown as 09 and 10 on `Trip Map Screens.dc.html`.
 The "Trip route map (Map tab)" block in its script has the drawing rules: the color ramp, the projection,
-flight ribbons vs road beads, the first leg from home, stop sizes, pin stacking and display-only merging.
+flight ribbons vs solid ground lines with an arrow, the first leg from home, stop sizes, pin stacking and display-only merging.
 
 The PNGs here show the same design as pictures:
 
