@@ -13,9 +13,11 @@ import 'package:travel_wrapped/domain/usecases/choose_home.dart';
 import 'package:travel_wrapped/domain/usecases/find_country.dart';
 import 'package:travel_wrapped/domain/usecases/get_country_album.dart';
 import 'package:travel_wrapped/domain/usecases/get_country_outlines.dart';
+import 'package:travel_wrapped/domain/usecases/get_map_details.dart';
 import 'package:travel_wrapped/domain/usecases/get_country_story.dart';
 import 'package:travel_wrapped/domain/usecases/get_latest_scan.dart';
 import 'package:travel_wrapped/domain/usecases/get_photo_thumbnail.dart';
+import 'package:travel_wrapped/domain/usecases/get_pin_photos.dart';
 import 'package:travel_wrapped/domain/usecases/get_place_names.dart';
 import 'package:travel_wrapped/domain/usecases/get_screen_photo.dart';
 import 'package:travel_wrapped/domain/usecases/get_trip_preferences.dart';
@@ -38,6 +40,7 @@ import 'package:travel_wrapped/presentation/features/permission/pages/permission
 import 'package:travel_wrapped/presentation/features/pick_home/bloc/pick_home_cubit.dart';
 import 'package:travel_wrapped/presentation/features/pick_home/pages/pick_home_page.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/bloc/trip_map_cubit.dart';
+import 'package:travel_wrapped/presentation/features/trip_map/bloc/trip_map_state.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/pages/trip_map_page.dart';
 import 'package:travel_wrapped/presentation/features/welcome/pages/welcome_page.dart';
 import 'package:travel_wrapped/presentation/features/your_countries/bloc/your_countries_cubit.dart';
@@ -125,7 +128,7 @@ Widget _yourCountries({
   );
 }
 
-Widget _tripMap({bool empty = false}) {
+Widget _tripMap({bool empty = false, bool focused = false}) {
   final scans = FakeScanRepository()
     ..saved = empty
         ? const LibraryScan(
@@ -144,10 +147,26 @@ Widget _tripMap({bool empty = false}) {
       BuildJourneysUseCase(scans, prefs),
       GetTripsUseCase(scans, prefs, FakeStoryEditsRepository()),
       GetCountryOutlinesUseCase(FakeCountryRepository(const {})),
+      GetMapDetailsUseCase(FakeMapDetailsRepository()),
       GetPhotoThumbnailUseCase(FakePhotoRepository()),
       GetPlaceNamesUseCase(FakePlaceNameRepository(), FakeScanRepository()),
-    )..load(),
-    child: const TripMapPage(),
+      GetPinPhotosUseCase(FakePinPhotoRepository()),
+    ),
+    // Loads, then puts the newest trip in focus.
+    child: Builder(
+      builder: (context) {
+        final cubit = context.read<TripMapCubit>();
+        if (cubit.state is TripMapInitial) {
+          cubit.load().then((_) {
+            final state = cubit.state;
+            if (focused && state is TripMapLoaded) {
+              cubit.select(state.journeys.firstOrNull?.id);
+            }
+          });
+        }
+        return const TripMapPage();
+      },
+    ),
   );
 }
 
@@ -232,6 +251,7 @@ final Map<String, Widget Function()> _screens = {
   ),
   'Map – trips': _tripMap,
   'Map – no trips': () => _tripMap(empty: true),
+  'Map – one trip': () => _tripMap(focused: true),
   'Country story': () => BlocProvider(
     create: (_) => CountryStoryCubit(
       GetCountryStoryUseCase(_album()),

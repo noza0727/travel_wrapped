@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:travel_wrapped/core/config/trip_rules.dart';
 import 'package:travel_wrapped/core/errors/failures.dart';
 import 'package:travel_wrapped/domain/entities/country_album.dart';
-import 'package:travel_wrapped/domain/entities/home_area.dart';
 import 'package:travel_wrapped/domain/entities/library_scan.dart';
 import 'package:travel_wrapped/domain/entities/story_edits.dart';
 import 'package:travel_wrapped/domain/entities/story_moment.dart';
@@ -80,7 +80,7 @@ class GetCountryAlbumUseCase
         if (p.country.code == code &&
             (home == null ||
                 TripAnalysis.distanceKm(home.center, p.location) >
-                    HomeArea.radiusKm))
+                    TripRules.current.homeRadiusKm))
           StoryMoment(photoId: p.id, takenAt: p.takenAt, location: p.location),
     ]..sort(_byDate);
   }

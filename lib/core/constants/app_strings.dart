@@ -179,6 +179,61 @@ class AppStrings {
   /// Accessibility label of a trip's photo pin.
   static String tripPhoto(String place) => 'Photo from $place';
 
+  // Map tab, one trip in focus
+  static const allTrips = 'All trips';
+  static const yourPlaces = 'Your places 📍';
+  static const closeTrip = 'Close trip';
+  static const photoUnavailable = "This photo isn't on your phone anymore.";
+
+  /// Accessibility label of a place's photo preview.
+  static String seeAllPhotos(String place) => 'See all photos from $place';
+
+  /// "Mar 1–4 · 12 photos", under a place's name in its gallery.
+  static String galleryMeta(DateTime from, DateTime to, int photos) =>
+      '${shortDateRange(from, to)} · ${_count(photos, 'photo')}';
+
+  /// Accessibility label of one of a place's photos.
+  static String placePhoto(String place, int n) => 'Photo $n from $place';
+
+  // Map pin photo, chosen in a place's gallery
+  static const usePinPhoto = 'Use as pin photo';
+  static const useAutomaticPin = 'Pick automatically';
+  static const pinPhotoMenuTitle = 'Map pin photo';
+  static const pinPhotoHint = 'Long-press a photo to show it on the map.';
+  static const pinPhotoSet = 'Pin photo updated';
+  static const pinPhotoAutomatic = 'Pin photo picked automatically';
+  static const onTheMap = 'On the map';
+  static const pinPhotoBadge = 'shown on the map';
+  static const pinPhotoSaveFailed = "Couldn't save the pin photo.";
+
+  /// Accessibility label of the round photo beside a place's name.
+  static String pinPhotoOf(String place) => 'Map pin photo for $place';
+  static const kmUnit = 'km';
+
+  /// "Thailand · Mar 2025".
+  static String tripPill(String title, DateTime start) =>
+      '$title · ${monthYear(start)}';
+
+  /// "Mar 1 – 20, 2025 · 20 days".
+  static String tripDates(DateTime from, DateTime to, int days) =>
+      '${dateRange(from, to)} · ${_count(days, 'day')}';
+
+  /// "Mar 1", "Mar 1–4" or "Feb 27 – Mar 3".
+  static String shortDateRange(DateTime from, DateTime to) {
+    final start = '${_months[from.month - 1]} ${from.day}';
+    if (from.month != to.month || from.year != to.year) {
+      return '$start – ${_months[to.month - 1]} ${to.day}';
+    }
+    return from.day == to.day ? start : '$start–${to.day}';
+  }
+
+  /// Tile labels under a number: "countries", "place".
+  static String countriesLabel(int n) => n == 1 ? 'country' : 'countries';
+  static String placesLabel(int n) => n == 1 ? 'place' : 'places';
+
+  /// "1,234": a number on a stat tile.
+  static String grouped(int n) => _grouped(n);
+
   // Common states
   static const errorTitle = 'Oops, something went wrong';
   static const retry = 'Try again';

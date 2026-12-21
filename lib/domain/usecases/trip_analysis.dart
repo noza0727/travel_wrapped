@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:travel_wrapped/core/config/trip_rules.dart';
 import 'package:travel_wrapped/domain/entities/country.dart';
 import 'package:travel_wrapped/domain/entities/country_visit.dart';
 import 'package:travel_wrapped/domain/entities/geo_point.dart';
@@ -12,17 +13,11 @@ typedef ConfirmedHome = ({GeoPoint center, Country country});
 /// Finds the user's home and groups the other photos into country visits.
 ///
 /// Home is the ~10 km grid cell with photos on the most distinct days,
-/// as long as those days span at least [minHomeSpanDays] — so a long
+/// as long as those days span at least [TripRules.minHomeSpanDays] — so a long
 /// holiday is never mistaken for home. Photos are added incrementally.
 class TripAnalysis {
   /// Grid resolution for home detection: 0.1° ≈ 11 km.
   static const cellsPerDegree = 10;
-
-  /// A home needs photos on at least this many different days…
-  static const minHomeDays = 10;
-
-  /// …spread over at least this many days from first to last.
-  static const minHomeSpanDays = 60;
 
   final _photos = <LocatedPhoto>[];
   final _cells = <int, _Cell>{};
@@ -54,7 +49,7 @@ class TripAnalysis {
     String? homeCover;
     for (final p in _photos) {
       if (center != null &&
-          distanceKm(center, p.location) <= HomeArea.radiusKm) {
+          distanceKm(center, p.location) <= TripRules.current.homeRadiusKm) {
         homeCount++;
         homeCover ??= p.id;
         continue;
@@ -124,9 +119,9 @@ class _Cell {
   GeoPoint get center => GeoPoint(_latSum / _count, _lonSum / _count);
 
   bool get couldBeHome =>
-      days.length >= TripAnalysis.minHomeDays &&
+      days.length >= TripRules.current.minHomeDays &&
       days.reduce(math.max) - days.reduce(math.min) >=
-          TripAnalysis.minHomeSpanDays;
+          TripRules.current.minHomeSpanDays;
 }
 
 class _VisitTally {

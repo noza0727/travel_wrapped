@@ -3,11 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
-import 'package:travel_wrapped/core/constants/app_icons.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
-import 'package:travel_wrapped/core/theme/app_shadows.dart';
 import 'package:travel_wrapped/core/theme/app_theme.dart';
+import 'package:travel_wrapped/presentation/common/app_back_button.dart';
 import 'package:travel_wrapped/presentation/common/app_error_widget.dart';
 import 'package:travel_wrapped/presentation/common/app_loading_indicator.dart';
 import 'package:travel_wrapped/presentation/features/pick_home/bloc/pick_home_cubit.dart';
@@ -49,7 +47,7 @@ class PickHomePage extends StatelessWidget {
                 child: SafeArea(
                   child: Padding(
                     padding: EdgeInsets.all(AppSizes.lg),
-                    child: _BackButton(),
+                    child: AppBackButton(),
                   ),
                 ),
               ),
@@ -87,33 +85,4 @@ class PickHomePage extends StatelessWidget {
           ],
         ),
       };
-}
-
-class _BackButton extends StatelessWidget {
-  const _BackButton();
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: AppStrings.back,
-      child: GestureDetector(
-        onTap: () => context.pop(),
-        child: Container(
-          width: AppSizes.flagBadgeMd,
-          height: AppSizes.flagBadgeMd,
-          decoration: const BoxDecoration(
-            color: AppColors.surface,
-            shape: BoxShape.circle,
-            boxShadow: AppShadows.badge,
-          ),
-          child: const Icon(
-            AppIcons.back,
-            size: AppSizes.iconMd,
-            color: AppColors.textPrimary,
-          ),
-        ),
-      ),
-    );
-  }
 }

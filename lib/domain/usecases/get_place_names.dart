@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:travel_wrapped/core/config/trip_rules.dart';
 import 'package:travel_wrapped/core/errors/failures.dart';
 import 'package:travel_wrapped/domain/entities/geo_point.dart';
-import 'package:travel_wrapped/domain/entities/home_area.dart';
 import 'package:travel_wrapped/domain/repositories/place_name_repository.dart';
 import 'package:travel_wrapped/domain/repositories/scan_repository.dart';
 import 'package:travel_wrapped/domain/usecases/trip_analysis.dart';
@@ -26,7 +26,7 @@ class GetPlaceNamesUseCase
     final away = [
       for (final p in params.points)
         if (home == null ||
-            TripAnalysis.distanceKm(home, p) > HomeArea.radiusKm)
+            TripAnalysis.distanceKm(home, p) > TripRules.current.homeRadiusKm)
           p,
     ];
     if (away.isEmpty) return const Right({});

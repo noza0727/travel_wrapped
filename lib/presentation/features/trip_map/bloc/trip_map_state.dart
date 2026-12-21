@@ -4,6 +4,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:travel_wrapped/domain/entities/country_outline.dart';
 import 'package:travel_wrapped/domain/entities/geo_point.dart';
 import 'package:travel_wrapped/domain/entities/journey.dart';
+import 'package:travel_wrapped/domain/entities/journey_stop.dart';
+import 'package:travel_wrapped/domain/entities/map_details.dart';
 
 part 'trip_map_state.freezed.dart';
 
@@ -24,10 +26,17 @@ sealed class TripMapState with _$TripMapState {
 
     /// Countries the user kept (home excluded), filled on the map.
     required Set<String> visitedCodes,
+
+    /// Names, rivers and lakes drawn on the base map.
+    @Default(MapDetails.empty) MapDetails details,
     @Default(JourneySort.newest) JourneySort sort,
 
     /// The journey in focus; `null` shows all trips.
     String? selectedId,
+
+    /// The place picked in the trip in focus, as an index into its
+    /// [Journey.places]; its pin and row are highlighted.
+    int? placeIndex,
 
     /// Small pin thumbnails by gallery photo ID, loaded as pins show.
     @Default({}) Map<String, Uint8List> thumbnails,
@@ -45,6 +54,16 @@ extension TripMapLoadedX on TripMapLoaded {
 
   /// Total length of all trips.
   double get totalKm => journeys.fold(0, (n, j) => n + j.distanceKm);
+
+  /// The journey in focus, if any.
+  Journey? get selected =>
+      journeys.where((j) => j.id == selectedId).firstOrNull;
+
+  /// The picked place of the journey in focus, if any.
+  JourneyStop? get place {
+    final places = selected?.places, i = placeIndex;
+    return places == null || i == null || i >= places.length ? null : places[i];
+  }
 
   /// [journeys] in the chosen [sort] order.
   List<Journey> get sorted => switch (sort) {

@@ -8,7 +8,7 @@ List<JourneyStop> _stops(List<LocatedPhoto> photos) {
     final last = tallies.lastOrNull;
     if (last != null &&
         TripAnalysis.distanceKm(last.center, point.center) <=
-            BuildJourneysUseCase.stopJoinKm) {
+            TripRules.current.newPlaceKm) {
       last.add(point);
     } else {
       tallies.add(_StopTally(point));
@@ -32,7 +32,7 @@ List<_DayPoint> _dayPoints(List<LocatedPhoto> photos) {
 }
 
 /// Splits a day by time into two parts more than
-/// [BuildJourneysUseCase.travelSplitKm] apart. Of all such splits, it takes
+/// [TripRules.daySplitKm] apart. Of all such splits, it takes
 /// the one with the longest pause between photos: the flight or the drive.
 List<_DayPoint> _splitDay(List<LocatedPhoto> day) {
   Duration? longestPause;
@@ -42,7 +42,7 @@ List<_DayPoint> _splitDay(List<LocatedPhoto> day) {
       _median(day.sublist(0, k)),
       _median(day.sublist(k)),
     );
-    if (km <= BuildJourneysUseCase.travelSplitKm) continue;
+    if (km <= TripRules.current.daySplitKm) continue;
     final pause = day[k].takenAt.difference(day[k - 1].takenAt);
     if (longestPause == null || pause > longestPause) {
       longestPause = pause;
@@ -113,6 +113,7 @@ class _StopTally {
       dayCount: byDay.length,
       photoCount: photos.length,
       coverPhotoId: busiest.first.id,
+      photoIds: [for (final p in photos) p.id],
     );
   }
 }

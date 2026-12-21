@@ -20,6 +20,13 @@ abstract class PreferencesDataSource {
 
   /// Saves cover and story choices. Throws [CacheException] on failure.
   Future<void> writeStoryEdits(Map<String, StoryEditsModel> edits);
+
+  /// Gallery asset IDs of photos chosen for map pins, oldest choice first
+  /// (empty if none). Throws [CacheException] if they can't be read.
+  Future<List<String>> readPinPhotos();
+
+  /// Saves the pin photo choices. Throws [CacheException] on failure.
+  Future<void> writePinPhotos(List<String> ids);
 }
 
 /// [PreferencesDataSource] backed by `shared_preferences`.
@@ -30,6 +37,7 @@ class SharedPreferencesDataSource implements PreferencesDataSource {
 
   static const _tripPreferencesKey = 'trip_preferences_v1';
   static const _storyEditsKey = 'story_edits_v1';
+  static const _pinPhotosKey = 'pin_photos_v1';
 
   @override
   Future<TripPreferencesModel?> readTripPreferences() async {
@@ -74,6 +82,24 @@ class SharedPreferencesDataSource implements PreferencesDataSource {
         _storyEditsKey,
         jsonEncode(edits.map((code, m) => MapEntry(code, m.toJson()))),
       );
+    } on Object catch (e) {
+      throw CacheException(e.toString());
+    }
+  }
+
+  @override
+  Future<List<String>> readPinPhotos() async {
+    try {
+      return await _prefs.getStringList(_pinPhotosKey) ?? const [];
+    } on Object catch (e) {
+      throw CacheException(e.toString());
+    }
+  }
+
+  @override
+  Future<void> writePinPhotos(List<String> ids) async {
+    try {
+      await _prefs.setStringList(_pinPhotosKey, ids);
     } on Object catch (e) {
       throw CacheException(e.toString());
     }

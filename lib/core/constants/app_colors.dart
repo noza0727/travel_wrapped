@@ -62,6 +62,14 @@ class AppColors {
   static const mapVisited = Color(0xFFFFF0C2);
   static const mapVisitedBorder = Color(0xFFEBC97A);
 
+  // Map details: quiet atlas colors under the trips
+  static const mapRiver = Color(0xFFA6C8EA);
+  static const mapLabelCountry = Color(0xFFA89C8E);
+  static const mapLabelVisited = Color(0xFF7A6230);
+  static const mapLabelCity = Color(0xFF6F665D);
+  static const mapCityDot = Color(0xFF8F857B);
+  static const mapLabelWater = Color(0xFF5B8CC2);
+
   /// Dot that marks home on the user's own confirm screens only.
   static const homeDot = coral;
 
@@ -90,7 +98,7 @@ class AppColors {
     Color(0xFFA9C3E9),
   ];
 
-  /// White beads, rings and chevrons on trip routes.
+  /// White road edges, rings and chevrons on trip routes.
   static const routeWhite = surface;
 
   /// Soft shadow under flight ribbons (brown at 28%).

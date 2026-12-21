@@ -1,10 +1,10 @@
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/map_sizes.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/widgets/journey_palette.dart';
+import 'package:travel_wrapped/presentation/features/trip_map/widgets/leg_gradient.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/widgets/route_curve.dart';
 
 /// One journey projected to screen, ready to paint.
@@ -17,6 +17,8 @@ class ScreenRoute {
     required this.stopDays,
     required this.layovers,
     required this.colors,
+    this.dim = false,
+    this.trim = 0,
   });
 
   /// The departure start (when [hasDeparture]) followed by every stop.
@@ -32,9 +34,25 @@ class ScreenRoute {
   final List<int> stopDays;
   final List<bool> layovers;
   final JourneyColors colors;
+
+  /// Drawn faded under the others, while another trip is in focus.
+  final bool dim;
+
+  /// Radius of the photo pin over each place (0 for no pins): legs run
+  /// into the pins, and a road leg's arrow ends at the photo's edge.
+  final double trim;
+
+  /// Radius of the photo over point [i]: [trim] at places, 0 at home and
+  /// layovers (no pin there).
+  double trimAt(int i) {
+    final stop = hasDeparture ? i - 1 : i;
+    if (stop < 0 || layovers[stop]) return 0;
+    return trim;
+  }
 }
 
-/// Paints every route's legs, then every route's stops on top.
+/// Paints faded routes (trips out of focus) first, then every other
+/// route's legs, then their stops on top.
 class RoutesPainter extends CustomPainter {
   /// Creates the painter; [scale] grows lines and stops with zoom.
   RoutesPainter(this.routes, this.scale);
@@ -53,10 +71,45 @@ class RoutesPainter extends CustomPainter {
     final screen = Offset.zero & size;
     _visible = screen.inflate(MapSizes.offscreenMargin);
     canvas.clipRect(screen);
-    final repeats = <(int, int, int, int), int>{};
+    // Trips out of focus keep their look, faded as one layer under the
+    // trip in focus.
+    final faded = [
+      for (final r in routes)
+        if (r.dim) r,
+    ];
+    if (faded.isNotEmpty) {
+      canvas.saveLayer(
+        screen,
+        Paint()
+          ..color = AppColors.routeWhite.withValues(
+            alpha: MapSizes.fadedOpacity,
+          ),
+      );
+      _paintRoutes(canvas, faded);
+      canvas.restore();
+    }
+    _paintRoutes(canvas, [
+      for (final r in routes)
+        if (!r.dim) r,
+    ]);
+  }
+
+  /// Legs of [routes], then their stops on top.
+  void _paintRoutes(Canvas canvas, List<ScreenRoute> routes) {
+    final lanes = <(int, int, int, int), int>{};
     for (final route in routes) {
-      for (var j = 0; j + 1 < route.points.length; j++) {
-        _paintLeg(canvas, route, j, repeats);
+      final curves = RouteCurve.legs(route.points, route.flights, lanes: lanes);
+      for (final (j, curve) in curves.indexed) {
+        if (!_visible.overlaps(curve.bounds)) continue;
+        final gradient = LegGradient(route, j);
+        if (route.flights[j]) {
+          _paintRibbon(canvas, curve, gradient);
+        } else {
+          // The arrow ends just short of what covers the next point: its
+          // photo in an open trip, else its stop dot.
+          final end = _endRadius(route, j + 1) + MapSizes.arrowGap * scale;
+          _paintRoad(canvas, curve, gradient, end);
+        }
       }
     }
     for (final route in routes) {
@@ -64,32 +117,7 @@ class RoutesPainter extends CustomPainter {
     }
   }
 
-  void _paintLeg(
-    Canvas canvas,
-    ScreenRoute route,
-    int j,
-    Map<(int, int, int, int), int> repeats,
-  ) {
-    final p = route.points[j], q = route.points[j + 1];
-    int snap(double v) => (v / MapSizes.repeatSnap).round();
-    final key = (snap(p.dx), snap(p.dy), snap(q.dx), snap(q.dy));
-    final repeat = repeats[key] ?? 0;
-    repeats[key] = repeat + 1;
-    final flight = route.flights[j];
-    final bend =
-        (flight ? MapSizes.flightCurve : MapSizes.roadCurve) +
-        MapSizes.repeatCurve * repeat;
-    final curve = RouteCurve(p, q, bend);
-    if (!_visible.overlaps(curve.bounds)) return;
-    final gradient = _LegGradient(route, j);
-    if (flight) {
-      _paintRibbon(canvas, curve, gradient);
-    } else {
-      _paintBeads(canvas, curve, gradient);
-    }
-  }
-
-  void _paintRibbon(Canvas canvas, RouteCurve curve, _LegGradient gradient) {
+  void _paintRibbon(Canvas canvas, RouteCurve curve, LegGradient gradient) {
     final ribbon = curve.ribbon(
       MapSizes.flightWidthStart * scale,
       MapSizes.flightWidthEnd * scale,
@@ -98,6 +126,8 @@ class RoutesPainter extends CustomPainter {
     // A blur renders the whole path offscreen; on a very long leg that
     // texture is bigger than the GPU allows, so those get a plain shadow.
     final soft = bounds.longestSide <= MapSizes.maxBlurredRibbon;
+    final size = MapSizes.chevronSize * scale;
+    const chevronAt = MapSizes.chevronAt;
     canvas
       ..drawPath(
         ribbon.shift(Offset(0, MapSizes.ribbonShadowY * scale)),
@@ -112,31 +142,50 @@ class RoutesPainter extends CustomPainter {
       )
       ..drawPath(ribbon, Paint()..shader = gradient.shader(curve))
       ..drawPath(
-        curve.chevron(MapSizes.chevronAt, MapSizes.chevronSize * scale),
+        curve.chevron(chevronAt, size),
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = MapSizes.chevronStroke
           ..strokeCap = StrokeCap.round
           ..strokeJoin = StrokeJoin.round
           ..color = AppColors.routeWhite.withValues(
-            alpha: gradient.at(MapSizes.chevronAt).a,
+            alpha: gradient.at(chevronAt).a,
           ),
       );
   }
 
-  void _paintBeads(Canvas canvas, RouteCurve curve, _LegGradient gradient) {
-    final ts = curve.evenly(MapSizes.roadDotGap * scale);
-    final under = Paint(), bead = Paint();
-    for (final t in ts) {
-      final color = gradient.at(t);
-      final p = curve.at(t);
-      if (!_visible.contains(p)) continue;
-      under.color = AppColors.routeWhite.withValues(alpha: color.a);
-      bead.color = color;
-      canvas
-        ..drawCircle(p, MapSizes.roadDotUnder / 2 * scale, under)
-        ..drawCircle(p, MapSizes.roadDot / 2 * scale, bead);
-    }
+  /// A road leg: a curved arrow growing from thin to thick, its head's
+  /// tip [end] short of the next point, over a soft shadow. Too short
+  /// for a head, it is drawn as a plain tapering ribbon.
+  void _paintRoad(
+    Canvas canvas,
+    RouteCurve curve,
+    LegGradient gradient,
+    double end,
+  ) {
+    final start = MapSizes.roadWidthStart * scale;
+    final width = MapSizes.roadWidthEnd * scale;
+    final shape =
+        curve.arrow(
+          startWidth: start,
+          endWidth: width,
+          end: end,
+          headLength: MapSizes.roadHeadLength * scale,
+          headWidth: MapSizes.roadHeadWidth * scale,
+          notch: MapSizes.roadHeadNotch * scale,
+        ) ??
+        curve.ribbon(start, width);
+    canvas
+      ..drawPath(
+        shape.shift(Offset(0, MapSizes.ribbonShadowY * scale)),
+        Paint()
+          ..shader = gradient.shader(curve, AppColors.routeShadow)
+          ..maskFilter = MaskFilter.blur(
+            BlurStyle.normal,
+            MapSizes.ribbonShadowBlur * scale,
+          ),
+      )
+      ..drawPath(shape, Paint()..shader = gradient.shader(curve));
   }
 
   void _paintStops(Canvas canvas, ScreenRoute route) {
@@ -157,10 +206,7 @@ class RoutesPainter extends CustomPainter {
         );
         continue;
       }
-      final days = math.min(route.stopDays[j - first], MapSizes.stopMaxDays);
-      final r =
-          (MapSizes.stopRadius + MapSizes.stopRadiusPerDay * days) * scale +
-          (j == last ? MapSizes.lastStopExtra * scale : 0);
+      final r = _stopRadius(route, j);
       canvas
         ..drawCircle(
           p + Offset(0, MapSizes.stopShadowY * scale),
@@ -184,50 +230,27 @@ class RoutesPainter extends CustomPainter {
     }
   }
 
+  /// Radius of the dot drawn at point [i] (not called for home).
+  double _stopRadius(ScreenRoute route, int i) {
+    final stop = route.hasDeparture ? i - 1 : i;
+    if (route.layovers[stop]) return MapSizes.layoverDot * scale;
+    final days = math.min(route.stopDays[stop], MapSizes.stopMaxDays);
+    final last = i == route.points.length - 1;
+    return (MapSizes.stopRadius +
+            MapSizes.stopRadiusPerDay * days +
+            (last ? MapSizes.lastStopExtra : 0)) *
+        scale;
+  }
+
+  /// What covers point [i]: its photo pin in an open trip, else its dot;
+  /// nothing at home.
+  double _endRadius(ScreenRoute route, int i) {
+    if (route.hasDeparture && i == 0) return 0;
+    final photo = route.trimAt(i);
+    return photo > 0 ? photo : _stopRadius(route, i);
+  }
+
   @override
   bool shouldRepaint(RoutesPainter old) =>
       old.routes != routes || old.scale != scale;
-}
-
-/// Colors along one leg: tint → color across the journey, and for the
-/// departure leg a fade in from fully transparent at home.
-class _LegGradient {
-  _LegGradient(ScreenRoute route, int j) {
-    final legs = route.points.length - 1;
-    final c1 = JourneyPalette.along(route.colors, j / legs);
-    final c2 = JourneyPalette.along(route.colors, (j + 1) / legs);
-    if (route.hasDeparture && j == 0) {
-      colors = [
-        c1.withValues(alpha: 0),
-        c1.withValues(alpha: MapSizes.departureOpacity),
-        c2,
-      ];
-      stops = const [0, MapSizes.departureFadeTo, 1];
-    } else {
-      colors = [c1, Color.lerp(c1, c2, MapSizes.legGradientMiddle)!, c2];
-      stops = const [0, MapSizes.legGradientMiddle, 1];
-    }
-  }
-
-  late final List<Color> colors;
-  late final List<double> stops;
-
-  /// Color at [t] along the leg.
-  Color at(double t) {
-    for (var i = 1; i < stops.length; i++) {
-      if (t <= stops[i]) {
-        final f = (t - stops[i - 1]) / (stops[i] - stops[i - 1]);
-        return Color.lerp(colors[i - 1], colors[i], f)!;
-      }
-    }
-    return colors.last;
-  }
-
-  /// Linear shader from the leg's start to its end; with [tint], the same
-  /// fade in [tint] (used for the shadow).
-  Shader shader(RouteCurve curve, [Color? tint]) =>
-      ui.Gradient.linear(curve.from, curve.to, [
-        for (final c in colors)
-          tint == null ? c : tint.withValues(alpha: tint.a * c.a),
-      ], stops);
 }

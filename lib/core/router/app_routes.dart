@@ -9,6 +9,8 @@ class AppRoutes {
   static const pickHome = '/countries/home';
   static const home = '/home';
   static const map = '/map';
+  static const photos = '/photos';
+  static const gallery = '/gallery';
   static const countryStory = '/story/:code';
 
   static const editStory = '/story/:code/edit';

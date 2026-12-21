@@ -42,11 +42,38 @@ class Journey extends Equatable {
   final String title;
 
   /// Stops that are real visits, not layovers; a journey made only of
-  /// layovers counts all of them.
-  int get placeCount {
-    final real = stops.where((s) => !s.looksLikeLayover).length;
-    return real == 0 ? stops.length : real;
+  /// layovers keeps all of them.
+  List<JourneyStop> get places {
+    final real = [
+      for (final s in stops)
+        if (!s.looksLikeLayover) s,
+    ];
+    return real.isEmpty ? stops : real;
   }
+
+  /// A copy with [stops] in place of this journey's stops.
+  Journey withStops(List<JourneyStop> stops) => Journey(
+    id: id,
+    startedAt: startedAt,
+    endedAt: endedAt,
+    stops: stops,
+    legs: legs,
+    distanceKm: distanceKm,
+    countries: countries,
+    title: title,
+  );
+
+  /// Number of [places].
+  int get placeCount => places.length;
+
+  /// Calendar days from the first photo to the last, both included.
+  int get dayCount =>
+      DateTime.utc(endedAt.year, endedAt.month, endedAt.day)
+          .difference(
+            DateTime.utc(startedAt.year, startedAt.month, startedAt.day),
+          )
+          .inDays +
+      1;
 
   /// Builds a title from [countries], following the rules on [title].
   static String titleFor(List<Country> countries) {

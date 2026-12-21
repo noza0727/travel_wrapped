@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:fpdart/fpdart.dart';
+import 'package:travel_wrapped/core/config/trip_rules.dart';
 import 'package:travel_wrapped/core/errors/failures.dart';
 import 'package:travel_wrapped/domain/entities/country.dart';
 import 'package:travel_wrapped/domain/entities/geo_point.dart';
@@ -22,32 +23,6 @@ part 'build_journeys_stops.dart';
 class BuildJourneysUseCase implements UseCase<List<Journey>, NoParams> {
   /// Creates the use case.
   const BuildJourneysUseCase(this._scans, this._preferences);
-
-  /// Away photos this many days apart (and far apart) start a new journey.
-  static const newTripGapDays = 10;
-
-  /// Photos closer than this stay in one journey across a [newTripGapDays]
-  /// gap, e.g. a quiet week during a long stay.
-  static const sameAreaKm = 100.0;
-
-  /// Away photos this many days apart always start a new journey.
-  static const sameAreaGapDays = 30;
-
-  /// A grid cell with photos on this many different days…
-  static const livedInMinDays = 30;
-
-  /// …spread over at least this many days is a place the user lived.
-  /// Its photos end journeys like home photos and are never stops.
-  static const livedInMinSpanDays = 180;
-
-  /// A day whose photos form two groups this far apart is split in two.
-  static const travelSplitKm = 50.0;
-
-  /// A day point this close to the current stop's center joins that stop.
-  static const stopJoinKm = 15.0;
-
-  /// Legs longer than this are flights; shorter ones are road.
-  static const flightMinKm = 700.0;
 
   final ScanRepository _scans;
   final PreferencesRepository _preferences;
@@ -75,7 +50,7 @@ class BuildJourneysUseCase implements UseCase<List<Journey>, NoParams> {
     bool settled(LocatedPhoto p) =>
         (home != null &&
             TripAnalysis.distanceKm(home.center, p.location) <=
-                HomeArea.radiusKm) ||
+                TripRules.current.homeRadiusKm) ||
         livedIn.contains(TripAnalysis.cellKey(p.location));
 
     final groups = <List<LocatedPhoto>>[];
@@ -98,9 +73,11 @@ class BuildJourneysUseCase implements UseCase<List<Journey>, NoParams> {
   static bool _breaksJourney(LocatedPhoto previous, LocatedPhoto next) {
     final gapDays =
         TripAnalysis.dayOf(next.takenAt) - TripAnalysis.dayOf(previous.takenAt);
-    if (gapDays >= sameAreaGapDays) return true;
-    return gapDays >= newTripGapDays &&
-        TripAnalysis.distanceKm(previous.location, next.location) > sameAreaKm;
+    final rules = TripRules.current;
+    if (gapDays >= rules.sameAreaGapDays) return true;
+    return gapDays >= rules.newTripGapDays &&
+        TripAnalysis.distanceKm(previous.location, next.location) >
+            rules.sameAreaKm;
   }
 
   static Set<int> _livedInCells(List<LocatedPhoto> photos) {
@@ -112,8 +89,9 @@ class BuildJourneysUseCase implements UseCase<List<Journey>, NoParams> {
     }
     return {
       for (final MapEntry(key: cell, value: d) in days.entries)
-        if (d.length >= livedInMinDays &&
-            d.reduce(math.max) - d.reduce(math.min) >= livedInMinSpanDays)
+        if (d.length >= TripRules.current.livedInMinDays &&
+            d.reduce(math.max) - d.reduce(math.min) >=
+                TripRules.current.livedInMinSpanDays)
           cell,
     };
   }
@@ -156,7 +134,7 @@ class BuildJourneysUseCase implements UseCase<List<Journey>, NoParams> {
       from: from,
       to: to,
       distanceKm: km,
-      kind: km > flightMinKm ? LegKind.flight : LegKind.road,
+      kind: km > TripRules.current.flightMinKm ? LegKind.flight : LegKind.road,
       isDeparture: isDeparture,
     );
   }

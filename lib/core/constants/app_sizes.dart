@@ -38,11 +38,9 @@ class AppSizes {
   static const badgeOverhang = 10.0;
 
   // Flag badges (white circle with a flag emoji)
-  static const flagBadgeSm = 32.0;
   static const flagBadgeMd = 42.0;
   static const flagBadgeLg = 46.0;
   static const flagBadgeXl = 52.0;
-  static const flagEmojiSm = 18.0;
   static const flagEmojiMd = 24.0;
   static const flagEmojiLg = 26.0;
   static const flagEmojiXl = 30.0;
@@ -232,9 +230,11 @@ class AppSizes {
   static const storyHeaderTop = 18.0;
   static const storyHeaderInset = 14.0;
   static const storyHeaderGap = 10.0;
+
+  /// A full-screen photo can be pinched up to this zoom.
+  static const photoZoomMax = 4.0;
   static const storyCaptionLeft = 18.0;
   static const storyCaptionBottom = 52.0;
-  static const storyDatePaddingH = 6.0;
 
   /// Where the story scrim turns clear, then dark again (0–1 of the height).
   static const storyScrimClearFrom = 0.26;
@@ -244,6 +244,10 @@ class AppSizes {
   static const editCoverHeight = 220.0;
   static const editGridColumns = 3;
   static const editThumbRadius = 16.0;
+
+  // Place gallery
+  static const galleryGap = 6.0;
+  static const galleryThumbRadius = 12.0;
   static const editRemoveBadge = 28.0;
   static const editRemoveIcon = 18.0;
   static const editRemoveInset = 6.0;
@@ -271,7 +275,6 @@ class AppSizes {
 
   // Photo peek (hold a photo in the picker): pops out over a blur.
   static const previewPopMs = 280;
-  static const previewCloseMs = 180;
 
   /// The card grows from this size with a slight overshoot.
   static const previewStartScale = 0.85;

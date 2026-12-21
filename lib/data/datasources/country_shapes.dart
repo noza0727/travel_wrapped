@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:travel_wrapped/core/config/trip_rules.dart';
 import 'package:travel_wrapped/data/models/country_model.dart';
 import 'package:travel_wrapped/data/models/country_outline_model.dart';
 
@@ -21,11 +22,6 @@ class CountryShapes {
     ]);
   }
 
-  /// Photos off the coast, or on small islands missing from the 1:50m
-  /// borders (Koh Tao, Phi Phi, Gili), count for the nearest country within
-  /// this distance (~55 km). Measured worst case for popular islands: 0.33°.
-  static const coastToleranceDeg = 0.5;
-
   final List<_Shape> _shapes;
 
   /// Every country's borders, for drawing maps.
@@ -35,15 +31,16 @@ class CountryShapes {
   ];
 
   /// Country containing [lat]/[lon], or the nearest one within
-  /// [coastToleranceDeg]; `null` in open sea.
+  /// [TripRules.coastToleranceDeg]; `null` in open sea.
   CountryModel? locate(double lat, double lon) {
     for (final s in _shapes) {
       if (s.boxContains(lat, lon, 0) && s.contains(lat, lon)) return s.country;
     }
     _Shape? best;
-    var bestDist = coastToleranceDeg;
+    final tolerance = TripRules.current.coastToleranceDeg;
+    var bestDist = tolerance;
     for (final s in _shapes) {
-      if (!s.boxContains(lat, lon, coastToleranceDeg)) continue;
+      if (!s.boxContains(lat, lon, tolerance)) continue;
       final d = s.distanceTo(lat, lon);
       if (d < bestDist) {
         bestDist = d;

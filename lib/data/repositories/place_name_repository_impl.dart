@@ -2,6 +2,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:travel_wrapped/core/errors/exceptions.dart';
 import 'package:travel_wrapped/core/errors/failures.dart';
 import 'package:travel_wrapped/data/datasources/place_name_data_source.dart';
+import 'package:travel_wrapped/data/datasources/short_place_name.dart';
 import 'package:travel_wrapped/domain/entities/geo_point.dart';
 import 'package:travel_wrapped/domain/repositories/place_name_repository.dart';
 
@@ -40,8 +41,9 @@ class PlaceNameRepositoryImpl implements PlaceNameRepository {
     if (learned) await _writeCache(known);
     return Right({
       for (final point in points)
+        // Shortened on the way out, so names saved before get it too.
         if (known[_key(point)] case final String name when name.isNotEmpty)
-          point: name,
+          point: shortPlaceName(name),
     });
   }
 

@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
-import 'package:travel_wrapped/core/constants/app_sizes.dart';
 import 'package:travel_wrapped/core/constants/app_strings.dart';
 import 'package:travel_wrapped/core/constants/map_sizes.dart';
 import 'package:travel_wrapped/domain/entities/journey.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/bloc/trip_map_state.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/widgets/journey_palette.dart';
+import 'package:travel_wrapped/presentation/features/trip_map/widgets/map_sheet.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/widgets/sort_chips.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/widgets/trip_row.dart';
 
@@ -20,6 +20,8 @@ class TripsSheet extends StatelessWidget {
     required this.palette,
     required this.bottomPadding,
     required this.onSort,
+    required this.onSelect,
+    this.collapse,
   });
 
   /// Journeys in display order.
@@ -30,62 +32,32 @@ class TripsSheet extends StatelessWidget {
 
   /// Room left under the list for the floating tab bar.
   final double bottomPadding;
+
+  /// Lets the page shrink the sheet; see [MapSheet.collapse].
+  final SheetCollapse? collapse;
   final ValueChanged<JourneySort> onSort;
+
+  /// Called with a journey's ID when its row is tapped.
+  final ValueChanged<String> onSelect;
 
   /// The total is rounded to the nearest 100 km.
   static const _kmStep = 100;
 
   @override
   Widget build(BuildContext context) {
-    return DraggableScrollableSheet(
-      initialChildSize: MapSizes.sheetStart,
-      minChildSize: MapSizes.sheetMin,
-      maxChildSize: MapSizes.sheetMax,
-      snap: true,
-      snapSizes: const [MapSizes.sheetStart],
-      builder: (context, controller) => DecoratedBox(
-        decoration: const BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.vertical(
-            top: Radius.circular(MapSizes.sheetRadius),
+    return MapSheet(
+      collapse: collapse,
+      header: _buildHeader(context),
+      bottomPadding: bottomPadding,
+      rows: [
+        for (final journey in journeys)
+          TripRow(
+            key: ValueKey(journey.id),
+            journey: journey,
+            colors: palette.of(journey),
+            onTap: () => onSelect(journey.id),
           ),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.shadowBrown18,
-              offset: Offset(0, -AppSizes.shadowSoftY),
-              blurRadius: AppSizes.shadowLgBlur,
-            ),
-          ],
-        ),
-        child: ListView(
-          controller: controller,
-          // Rows reach into the side padding; everything else is inset.
-          padding: EdgeInsets.fromLTRB(
-            MapSizes.sheetPaddingH - MapSizes.rowInset,
-            MapSizes.sheetPaddingTop,
-            MapSizes.sheetPaddingH - MapSizes.rowInset,
-            bottomPadding,
-          ),
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: MapSizes.rowInset,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: _buildHeader(context),
-              ),
-            ),
-            const SizedBox(height: MapSizes.sheetGap),
-            for (final journey in journeys)
-              TripRow(
-                key: ValueKey(journey.id),
-                journey: journey,
-                colors: palette.of(journey),
-              ),
-          ],
-        ),
-      ),
+      ],
     );
   }
 
@@ -95,17 +67,6 @@ class TripsSheet extends StatelessWidget {
     final km = (totalKm / _kmStep).round() * _kmStep;
     final first = palette.firstYear, last = palette.lastYear;
     return [
-      Center(
-        child: Container(
-          width: AppSizes.sheetHandleWidth,
-          height: AppSizes.sheetHandleHeight,
-          decoration: BoxDecoration(
-            color: AppColors.handle,
-            borderRadius: BorderRadius.circular(AppSizes.radiusFull),
-          ),
-        ),
-      ),
-      const SizedBox(height: MapSizes.sheetGap),
       Wrap(
         alignment: WrapAlignment.spaceBetween,
         crossAxisAlignment: WrapCrossAlignment.end,
