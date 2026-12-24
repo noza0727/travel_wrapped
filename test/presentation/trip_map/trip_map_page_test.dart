@@ -6,6 +6,7 @@ import 'package:travel_wrapped/domain/entities/geo_point.dart';
 import 'package:travel_wrapped/domain/entities/journey.dart';
 import 'package:travel_wrapped/domain/usecases/build_journeys.dart';
 import 'package:travel_wrapped/domain/usecases/get_country_outlines.dart';
+import 'package:travel_wrapped/domain/usecases/get_latest_scan.dart';
 import 'package:travel_wrapped/domain/usecases/get_map_details.dart';
 import 'package:travel_wrapped/domain/usecases/get_photo_thumbnail.dart';
 import 'package:travel_wrapped/domain/usecases/get_pin_photos.dart';
@@ -15,6 +16,7 @@ import 'package:travel_wrapped/presentation/common/country_polygons.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/bloc/trip_map_cubit.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/bloc/trip_map_state.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/pages/trip_map_page.dart';
+import 'package:travel_wrapped/presentation/features/trip_map/widgets/home_marker_layer.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/widgets/place_photos_preview.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/widgets/place_row.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/widgets/trip_pin.dart';
@@ -47,6 +49,7 @@ TripMapCubit _cubit() {
     GetPhotoThumbnailUseCase(FakePhotoRepository()),
     GetPlaceNamesUseCase(FakePlaceNameRepository(), scans),
     GetPinPhotosUseCase(FakePinPhotoRepository()),
+    GetLatestScanUseCase(scans),
   );
 }
 
@@ -72,6 +75,13 @@ void main() {
     TripMapLoaded state() => cubit.state as TripMapLoaded;
     final june = state().journeys.first;
     final march = state().journeys.last;
+
+    // Home gets a 🏠 where every trip starts (off screen here: Tashkent).
+    expect(state().home, home.center);
+    expect(
+      tester.widget<HomeMarkerLayer>(find.byType(HomeMarkerLayer)).home,
+      home.center,
+    );
 
     // A trip row opens the trip.
     await tester.tap(find.text(june.title));

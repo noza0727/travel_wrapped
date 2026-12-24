@@ -16,6 +16,8 @@ TripRules _withHomeRadius(double homeRadiusKm) {
     newTripGapDays: d.newTripGapDays,
     sameAreaKm: d.sameAreaKm,
     sameAreaGapDays: d.sameAreaGapDays,
+    outingMaxKm: d.outingMaxKm,
+    outingMaxDays: d.outingMaxDays,
     livedInMinDays: d.livedInMinDays,
     livedInMinSpanDays: d.livedInMinSpanDays,
     newPlaceKm: d.newPlaceKm,

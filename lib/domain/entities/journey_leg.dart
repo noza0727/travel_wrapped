@@ -21,8 +21,9 @@ class JourneyLeg extends Equatable {
     required this.isDeparture,
   });
 
-  /// Where the leg starts. For the departure leg this is home, which the
-  /// UI must never mark or name.
+  /// Where the leg starts. For the departure leg this is home: it may be
+  /// marked on the user's own map, but never named, shared or put on the
+  /// Share card.
   final GeoPoint from;
 
   /// Where the leg ends.

@@ -37,6 +37,7 @@ class AppStrings {
   static const yourCountriesSubtitle =
       "Tap to hide anything you'd rather leave out. You can change it later.";
   static const aroundHome = 'Around home 🏠';
+  static const homeMarker = '🏠';
   static const layoverHint = 'Just a layover?';
   static const looksGood = 'Looks good 👍';
   static const saveFailed = "Couldn't save that change. Try again.";

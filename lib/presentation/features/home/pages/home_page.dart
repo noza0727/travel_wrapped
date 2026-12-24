@@ -75,9 +75,9 @@ class _TripsBody extends StatelessWidget {
           right: AppSizes.xl,
           bottom:
               tabBarBottom - AppSizes.tabBarBottom + AppSizes.recapButtonBottom,
-          child: const AppPrimaryButton(
+          child: AppPrimaryButton(
             label: AppStrings.watchRecap,
-            onPressed: null,
+            onPressed: () => context.push(AppRoutes.recap),
           ),
         ),
         Positioned(

@@ -12,10 +12,10 @@ import 'package:travel_wrapped/presentation/common/app_pill.dart';
 import 'package:travel_wrapped/presentation/features/country_story/bloc/country_story_cubit.dart';
 import 'package:travel_wrapped/presentation/features/country_story/widgets/story_header.dart';
 import 'package:travel_wrapped/presentation/features/country_story/widgets/story_progress_bar.dart';
-import 'package:travel_wrapped/presentation/common/swipe_down_to_dismiss.dart';
+import 'package:travel_wrapped/presentation/common/story_gestures.dart';
 
 /// Shows the current story photo and times it once it has loaded;
-/// tap left/right to step, hold to pause.
+/// tap left/right to step, touch and hold to pause, pull down to close.
 class StoryPlayer extends StatefulWidget {
   const StoryPlayer({
     super.key,
@@ -82,10 +82,10 @@ class _StoryPlayerState extends State<StoryPlayer>
   }
 
   void _onTimerStatus(AnimationStatus status) {
-    if (status == AnimationStatus.completed) {
-      context.read<CountryStoryCubit>().next();
-    }
+    if (status == AnimationStatus.completed) _forward();
   }
+
+  void _forward() => context.read<CountryStoryCubit>().next();
 
   Future<void> _edit() async {
     _timer.stop();
@@ -93,73 +93,80 @@ class _StoryPlayerState extends State<StoryPlayer>
     if (mounted) _play();
   }
 
-  void _onTapUp(TapUpDetails details, double width) {
-    final cubit = context.read<CountryStoryCubit>();
-    if (details.localPosition.dx >= width * AppSizes.storyBackTapFraction) {
-      cubit.next();
-    } else if (widget.index == 0) {
+  void _back() {
+    if (widget.index == 0) {
       _timer.reset();
       _play();
     } else {
-      cubit.previous();
+      context.read<CountryStoryCubit>().previous();
     }
+  }
+
+  /// Stops playback first, so the story can't finish during the close
+  /// and close a second time.
+  void _close() {
+    _timer.stop();
+    widget.onClose();
   }
 
   @override
   Widget build(BuildContext context) {
     final insets = MediaQuery.viewPaddingOf(context);
     final progressTop = insets.top + AppSizes.storyProgressTop;
-    return SwipeDownToDismiss(
+    return StoryGestures(
+      onPause: _timer.stop,
+      onResume: _play,
+      onForward: _forward,
+      onBack: _back,
       onDismiss: widget.onClose,
-      onDragStart: _timer.stop,
-      onDragCancel: _play,
-      child: LayoutBuilder(
-        builder: (context, constraints) => GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTapUp: (d) => _onTapUp(d, constraints.maxWidth),
-          onLongPressStart: (_) => _timer.stop(),
-          onLongPressEnd: (_) => _play(),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              _buildPhoto(),
-              const _Scrim(),
-              if (!widget.ready)
-                const IgnorePointer(
-                  child: AppLoadingIndicator(color: AppColors.textOnPhoto),
-                ),
-              Positioned(
-                top: progressTop,
-                left: AppSizes.storyProgressInset,
-                right: AppSizes.storyProgressInset,
-                child: StoryProgressBar(
-                  count: widget.story.moments.length,
-                  index: widget.index,
-                  progress: _timer,
-                ),
+      builder: (context, held) => Stack(
+        fit: StackFit.expand,
+        children: [
+          _buildPhoto(),
+          const _Scrim(),
+          if (!widget.ready)
+            const IgnorePointer(
+              child: AppLoadingIndicator(color: AppColors.textOnPhoto),
+            ),
+          Positioned(
+            top: progressTop,
+            left: AppSizes.storyProgressInset,
+            right: AppSizes.storyProgressInset,
+            child: StoryControls(
+              held: held,
+              child: StoryProgressBar(
+                count: widget.story.moments.length,
+                index: widget.index,
+                progress: _timer,
               ),
-              Positioned(
-                top: progressTop + AppSizes.storyHeaderTop,
-                left: AppSizes.storyHeaderInset,
-                right: AppSizes.storyHeaderInset,
-                child: StoryHeader(
-                  story: widget.story,
-                  onEdit: _edit,
-                  onClose: widget.onClose,
-                ),
-              ),
-              Positioned(
-                left: AppSizes.storyCaptionLeft,
-                right: AppSizes.storyCaptionLeft,
-                bottom: math.max(
-                  AppSizes.storyCaptionBottom,
-                  insets.bottom + AppSizes.lg,
-                ),
-                child: _Caption(moment: widget.story.moments[widget.index]),
-              ),
-            ],
+            ),
           ),
-        ),
+          Positioned(
+            top: progressTop + AppSizes.storyHeaderTop,
+            left: AppSizes.storyHeaderInset,
+            right: AppSizes.storyHeaderInset,
+            child: StoryControls(
+              held: held,
+              child: StoryHeader(
+                story: widget.story,
+                onEdit: _edit,
+                onClose: _close,
+              ),
+            ),
+          ),
+          Positioned(
+            left: AppSizes.storyCaptionLeft,
+            right: AppSizes.storyCaptionLeft,
+            bottom: math.max(
+              AppSizes.storyCaptionBottom,
+              insets.bottom + AppSizes.lg,
+            ),
+            child: StoryControls(
+              held: held,
+              child: _Caption(moment: widget.story.moments[widget.index]),
+            ),
+          ),
+        ],
       ),
     );
   }

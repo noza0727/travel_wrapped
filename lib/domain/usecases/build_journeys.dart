@@ -37,7 +37,8 @@ class BuildJourneysUseCase implements UseCase<List<Journey>, NoParams> {
   }
 
   /// Builds the journeys from [photos] (any order), newest first. Photos
-  /// near [home] or at a lived-in place end a journey. Stops in countries
+  /// near [home] or at a lived-in place end a journey, and short outings
+  /// near home are not journeys at all. Stops in countries
   /// the user hid in [preferences] are dropped, and so are journeys left
   /// without stops.
   static List<Journey> build(
@@ -65,8 +66,7 @@ class BuildJourneysUseCase implements UseCase<List<Journey>, NoParams> {
       }
     }
     return [
-      for (final group in groups.reversed)
-        ?_journey(group, home?.center, preferences),
+      for (final group in groups.reversed) ?_journey(group, home, preferences),
     ];
   }
 
@@ -98,9 +98,11 @@ class BuildJourneysUseCase implements UseCase<List<Journey>, NoParams> {
 
   static Journey? _journey(
     List<LocatedPhoto> photos,
-    GeoPoint? home,
+    HomeArea? homeArea,
     TripPreferences preferences,
   ) {
+    if (homeArea != null && _isOuting(photos, homeArea)) return null;
+    final home = homeArea?.center;
     final stops = [
       for (final stop in _stops(photos))
         if (preferences.countryChoices[stop.country.code] != false) stop,
@@ -122,6 +124,24 @@ class BuildJourneysUseCase implements UseCase<List<Journey>, NoParams> {
       countries: countries,
       title: Journey.titleFor(countries),
     );
+  }
+
+  /// Whether [photos] (oldest first) are a short outing near [home]
+  /// rather than a trip; see [TripRules.outingMaxKm]. Crossing a border
+  /// always makes a trip, however close.
+  static bool _isOuting(List<LocatedPhoto> photos, HomeArea home) {
+    final rules = TripRules.current;
+    final days =
+        TripAnalysis.dayOf(photos.last.takenAt) -
+        TripAnalysis.dayOf(photos.first.takenAt) +
+        1;
+    return days <= rules.outingMaxDays &&
+        photos.every(
+          (p) =>
+              p.country.code == home.country.code &&
+              TripAnalysis.distanceKm(home.center, p.location) <=
+                  rules.outingMaxKm,
+        );
   }
 
   static JourneyLeg _leg(

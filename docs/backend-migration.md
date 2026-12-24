@@ -87,7 +87,15 @@ entry here in the same change.
 
 - **Now:** the scan result (`LibraryScan`) lives in memory only
   (`ScanMemoryDataSource`) and is rebuilt on each launch. Journeys, visits and
-  stats are computed on the phone.
+  stats are computed on the phone, including the Recap numbers
+  (`GetTravelRecapUseCase` / `RecapBuilder`: days, countries, distance,
+  cities, biggest trip, busiest day, photo hours, favourite spot). Home is
+  never a recap place, city, country, day or photo. The way there from home
+  counts towards distance and flights (the way back is not known); the
+  biggest trip is drawn, and its km counted, without it. Recap
+  cities with the same place name in the same country are merged (a place
+  with no name yet joins a city within `newPlaceKm`), so its names come through the
+  same `GetPlaceNamesUseCase` as the map (item 1).
 - **Later:** choose local storage for the photo index (asset IDs, dates,
   coordinates stay on the device). Decide whether the backend should store
   away-from-home stops and stats (dates + coordinates only, no home, no
@@ -106,6 +114,7 @@ entry here in the same change.
   | `newTripGapDays` | 10 | A gap this long between away photos starts a new trip… |
   | `sameAreaKm` | 100 | …unless both sides are this close (a quiet week on a long stay) |
   | `sameAreaGapDays` | 30 | A gap this long always starts a new trip |
+  | `outingMaxKm` / `outingMaxDays` | 150 / 2 | A trip that stays this close to home, in the home country, and is this short is an outing (day out, weekend away), not a trip: no pins, not in the recap |
   | `livedInMinDays` / `livedInMinSpanDays` | 30 / 180 | A place with this many photo days (over this span) is somewhere the user lived, not a trip place |
   | `newPlaceKm` | 15 | A day this far from the current place starts a new place of the trip |
   | `daySplitKm` | 50 | One day with two photo groups this far apart becomes two places |

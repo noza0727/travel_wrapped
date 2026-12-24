@@ -32,6 +32,40 @@ class AppColors {
   static const storyTrack = Color(0x66FFFFFF);
   static const storyCloseBackground = Color(0x40000000);
 
+  // Recap ("Wrapped") slides.
+  static const recapViolet = Color(0xFF7A6CE8);
+
+  /// The unfilled part of the ring around the Earth.
+  static const recapRingTrack = Color(0x33FFFFFF);
+
+  /// The night globe on the distance slide: dark sea, darker land,
+  /// a blue halo, warm city lights.
+  static const recapGlobeSea = Color(0xFF0C1428);
+  static const recapGlobeSeaEdge = Color(0xFF03050C);
+  static const recapGlobeLand = Color(0xFF1A2236);
+  static const recapGlobeVisited = Color(0xFF3A3424);
+  static const recapGlobeBorder = Color(0x26FFFFFF);
+  static const recapGlobeHalo = Color(0x8059A8FF);
+  static const recapGlobeShine = Color(0x1FFFFFFF);
+  static const recapAmbientLight = Color(0x66FFD27A);
+  static const recapCityGlow = Color(0xCCFFC23D);
+  static const recapCityCore = Color(0xFFFFF4D6);
+
+  /// The last slide: a night background, trip photos dimmed behind the
+  /// card, and labels on its coloured tiles.
+  static const recapNight = Color(0xFF0E1322);
+  static const recapNightScrim = Color(0xB30E1322);
+  static const recapNightScrimDeep = Color(0xF20E1322);
+  static const recapTileLabelOnDark = Color(0xD9FFFFFF);
+
+  /// Progress track on the blue first slide, and on the lighter ones.
+  static const recapTrackOnBlue = Color(0x59FFFFFF);
+  static const recapTrack = Color(0x2623201C);
+  static const recapClose = Color(0x4DFFFFFF);
+
+  /// Soft red-brown under the white "photos" word.
+  static const recapWordShadow = Color(0x40781E14);
+
   /// Darkens the blurred screen behind a photo peek.
   static const previewDim = Color(0x59000000);
 
@@ -123,6 +157,7 @@ class AppColors {
   static const shadowWarm24 = Color(0x3D503210);
   static const shadowBrown18 = Color(0x2E3C280A);
   static const shadowBlack15 = Color(0x26000000);
+  static const shadowBlack25 = Color(0x40000000);
   static const shadowPrimaryGlow = Color(0x66FFBE28);
   static const shadowBlueGlow = Color(0x662F86F6);
 }
