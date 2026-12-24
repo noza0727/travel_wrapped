@@ -12,6 +12,7 @@ import 'package:travel_wrapped/domain/entities/journey.dart';
 import 'package:travel_wrapped/domain/entities/journey_stop.dart';
 import 'package:travel_wrapped/domain/entities/map_details.dart';
 import 'package:travel_wrapped/presentation/common/country_polygons.dart';
+import 'package:travel_wrapped/presentation/features/trip_map/widgets/home_marker_layer.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/widgets/journey_palette.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/widgets/map_labels_layer.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/widgets/map_water_layers.dart';
@@ -19,16 +20,16 @@ import 'package:travel_wrapped/presentation/features/trip_map/widgets/trip_pins_
 import 'package:travel_wrapped/presentation/features/trip_map/widgets/trip_routes_layer.dart';
 
 /// The Map tab's map: bundled country shapes with names, rivers and lakes
-/// (no tiles), every trip's route and photo pins, fitted above the sheet. When a trip comes into
-/// focus (or leaves it) the camera flies to its places (or to all trips);
-/// a picked place that is hidden or merged gets brought into view.
-///
-/// Tapping a stop dot opens its trip, or picks it within the trip in
-/// focus; tapping empty map clears the picked place.
+/// (no tiles), home, every trip's route and photo pins, fitted above the
+/// sheet. The camera flies to the trip in focus (or to all trips) and
+/// brings a hidden or merged picked place into view. Tapping a stop dot
+/// opens its trip, or picks it within the trip in focus; tapping empty
+/// map clears the picked place.
 class TripMapView extends StatefulWidget {
   const TripMapView({
     super.key,
     required this.journeys,
+    required this.home,
     required this.selected,
     required this.place,
     required this.outlines,
@@ -46,6 +47,9 @@ class TripMapView extends StatefulWidget {
 
   /// Journeys newest first.
   final List<Journey> journeys;
+
+  /// Home, marked with a 🏠; `null` without a home.
+  final GeoPoint? home;
 
   /// The journey in focus, if any.
   final Journey? selected;
@@ -239,57 +243,55 @@ class _TripMapViewState extends State<TripMapView>
   @override
   Widget build(BuildContext context) {
     final top = MediaQuery.viewPaddingOf(context).top;
+    final focus = widget.selected;
     return MediaQuery.withClampedTextScaling(
       maxScaleFactor: MapSizes.mapTextMaxScale,
-      child: _buildMap(top),
-    );
-  }
-
-  Widget _buildMap(double top) {
-    final focus = widget.selected;
-    return FlutterMap(
-      mapController: _map,
-      options: MapOptions(
-        backgroundColor: AppColors.mapWater,
-        minZoom: MapSizes.minZoom,
-        maxZoom: MapSizes.maxZoom,
-        initialZoom: MapSizes.minZoom,
-        initialCameraFit: _fit(top),
-        onPointerDown: (_, _) => _stopFlight(),
-        onTap: _onTap,
-        interactionOptions: const InteractionOptions(
-          flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
+      child: FlutterMap(
+        mapController: _map,
+        options: MapOptions(
+          backgroundColor: AppColors.mapWater,
+          minZoom: MapSizes.minZoom,
+          maxZoom: MapSizes.maxZoom,
+          initialZoom: MapSizes.minZoom,
+          initialCameraFit: _fit(top),
+          onPointerDown: (_, _) => _stopFlight(),
+          onTap: _onTap,
+          interactionOptions: const InteractionOptions(
+            flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
+          ),
         ),
+        children: [
+          PolygonLayer(polygons: _land),
+          MapWaterLayers(details: widget.details),
+          MapLabelsLayer(
+            labels: widget.details.labels,
+            visitedCodes: widget.visitedCodes,
+            pins: [
+              for (final j in focus == null ? widget.journeys : [focus])
+                for (final stop in j.stops) stop.center,
+              ?widget.home,
+            ],
+            pinRadius: focus == null ? MapSizes.pin / 2 : MapSizes.focusPin,
+          ),
+          TripRoutesLayer(
+            journeys: widget.journeys,
+            palette: widget.palette,
+            selectedId: widget.selected?.id,
+          ),
+          if (widget.home case final home?) HomeMarkerLayer(home: home),
+          TripPinsLayer(
+            journeys: widget.journeys,
+            selected: widget.selected,
+            place: widget.place,
+            palette: widget.palette,
+            thumbnails: widget.thumbnails,
+            placeNames: widget.placeNames,
+            onVisible: widget.onPinsVisible,
+            onSelect: widget.onSelect,
+            onPlace: widget.onPlace,
+          ),
+        ],
       ),
-      children: [
-        PolygonLayer(polygons: _land),
-        MapWaterLayers(details: widget.details),
-        MapLabelsLayer(
-          labels: widget.details.labels,
-          visitedCodes: widget.visitedCodes,
-          pins: [
-            for (final j in focus == null ? widget.journeys : [focus])
-              for (final stop in j.stops) stop.center,
-          ],
-          pinRadius: focus == null ? MapSizes.pin / 2 : MapSizes.focusPin,
-        ),
-        TripRoutesLayer(
-          journeys: widget.journeys,
-          palette: widget.palette,
-          selectedId: widget.selected?.id,
-        ),
-        TripPinsLayer(
-          journeys: widget.journeys,
-          selected: widget.selected,
-          place: widget.place,
-          palette: widget.palette,
-          thumbnails: widget.thumbnails,
-          placeNames: widget.placeNames,
-          onVisible: widget.onPinsVisible,
-          onSelect: widget.onSelect,
-          onPlace: widget.onPlace,
-        ),
-      ],
     );
   }
 }

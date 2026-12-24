@@ -126,12 +126,12 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<Journey> journeys,  List<CountryOutline> outlines,  Set<String> visitedCodes,  MapDetails details,  JourneySort sort,  String? selectedId,  int? placeIndex,  Map<String, Uint8List> thumbnails,  Map<GeoPoint, String> placeNames)?  loaded,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<Journey> journeys,  List<CountryOutline> outlines,  Set<String> visitedCodes,  MapDetails details,  JourneySort sort,  String? selectedId,  int? placeIndex,  Map<String, Uint8List> thumbnails,  Map<GeoPoint, String> placeNames,  GeoPoint? home)?  loaded,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case TripMapInitial() when initial != null:
 return initial();case TripMapLoading() when loading != null:
 return loading();case TripMapLoaded() when loaded != null:
-return loaded(_that.journeys,_that.outlines,_that.visitedCodes,_that.details,_that.sort,_that.selectedId,_that.placeIndex,_that.thumbnails,_that.placeNames);case TripMapError() when error != null:
+return loaded(_that.journeys,_that.outlines,_that.visitedCodes,_that.details,_that.sort,_that.selectedId,_that.placeIndex,_that.thumbnails,_that.placeNames,_that.home);case TripMapError() when error != null:
 return error(_that.message);case _:
   return orElse();
 
@@ -150,12 +150,12 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<Journey> journeys,  List<CountryOutline> outlines,  Set<String> visitedCodes,  MapDetails details,  JourneySort sort,  String? selectedId,  int? placeIndex,  Map<String, Uint8List> thumbnails,  Map<GeoPoint, String> placeNames)  loaded,required TResult Function( String message)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<Journey> journeys,  List<CountryOutline> outlines,  Set<String> visitedCodes,  MapDetails details,  JourneySort sort,  String? selectedId,  int? placeIndex,  Map<String, Uint8List> thumbnails,  Map<GeoPoint, String> placeNames,  GeoPoint? home)  loaded,required TResult Function( String message)  error,}) {final _that = this;
 switch (_that) {
 case TripMapInitial():
 return initial();case TripMapLoading():
 return loading();case TripMapLoaded():
-return loaded(_that.journeys,_that.outlines,_that.visitedCodes,_that.details,_that.sort,_that.selectedId,_that.placeIndex,_that.thumbnails,_that.placeNames);case TripMapError():
+return loaded(_that.journeys,_that.outlines,_that.visitedCodes,_that.details,_that.sort,_that.selectedId,_that.placeIndex,_that.thumbnails,_that.placeNames,_that.home);case TripMapError():
 return error(_that.message);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -170,12 +170,12 @@ return error(_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<Journey> journeys,  List<CountryOutline> outlines,  Set<String> visitedCodes,  MapDetails details,  JourneySort sort,  String? selectedId,  int? placeIndex,  Map<String, Uint8List> thumbnails,  Map<GeoPoint, String> placeNames)?  loaded,TResult? Function( String message)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<Journey> journeys,  List<CountryOutline> outlines,  Set<String> visitedCodes,  MapDetails details,  JourneySort sort,  String? selectedId,  int? placeIndex,  Map<String, Uint8List> thumbnails,  Map<GeoPoint, String> placeNames,  GeoPoint? home)?  loaded,TResult? Function( String message)?  error,}) {final _that = this;
 switch (_that) {
 case TripMapInitial() when initial != null:
 return initial();case TripMapLoading() when loading != null:
 return loading();case TripMapLoaded() when loaded != null:
-return loaded(_that.journeys,_that.outlines,_that.visitedCodes,_that.details,_that.sort,_that.selectedId,_that.placeIndex,_that.thumbnails,_that.placeNames);case TripMapError() when error != null:
+return loaded(_that.journeys,_that.outlines,_that.visitedCodes,_that.details,_that.sort,_that.selectedId,_that.placeIndex,_that.thumbnails,_that.placeNames,_that.home);case TripMapError() when error != null:
 return error(_that.message);case _:
   return null;
 
@@ -252,7 +252,7 @@ String toString() {
 
 
 class TripMapLoaded implements TripMapState {
-  const TripMapLoaded({required  List<Journey> journeys, required  List<CountryOutline> outlines, required  Set<String> visitedCodes, this.details = MapDetails.empty, this.sort = JourneySort.newest, this.selectedId, this.placeIndex,  Map<String, Uint8List> thumbnails = const {},  Map<GeoPoint, String> placeNames = const {}}): _journeys = journeys,_outlines = outlines,_visitedCodes = visitedCodes,_thumbnails = thumbnails,_placeNames = placeNames;
+  const TripMapLoaded({required  List<Journey> journeys, required  List<CountryOutline> outlines, required  Set<String> visitedCodes, this.details = MapDetails.empty, this.sort = JourneySort.newest, this.selectedId, this.placeIndex,  Map<String, Uint8List> thumbnails = const {},  Map<GeoPoint, String> placeNames = const {}, this.home}): _journeys = journeys,_outlines = outlines,_visitedCodes = visitedCodes,_thumbnails = thumbnails,_placeNames = placeNames;
   
 
 /// Every journey, newest first.
@@ -308,6 +308,9 @@ class TripMapLoaded implements TripMapState {
   return EqualUnmodifiableMapView(_placeNames);
 }
 
+/// Home, marked with a 🏠 on the map; `null` without a home. On this
+/// device only: never shared.
+ final  GeoPoint? home;
 
 /// Create a copy of TripMapState
 /// with the given fields replaced by the non-null parameter values.
@@ -319,18 +322,18 @@ $TripMapLoadedCopyWith<TripMapLoaded> get copyWith => _$TripMapLoadedCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is TripMapLoaded&&const DeepCollectionEquality().equals(other.journeys, _journeys)&&const DeepCollectionEquality().equals(other.outlines, _outlines)&&const DeepCollectionEquality().equals(other.visitedCodes, _visitedCodes)&&(identical(other.details, details) || other.details == details)&&(identical(other.sort, sort) || other.sort == sort)&&(identical(other.selectedId, selectedId) || other.selectedId == selectedId)&&(identical(other.placeIndex, placeIndex) || other.placeIndex == placeIndex)&&const DeepCollectionEquality().equals(other.thumbnails, _thumbnails)&&const DeepCollectionEquality().equals(other.placeNames, _placeNames));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is TripMapLoaded&&const DeepCollectionEquality().equals(other.journeys, _journeys)&&const DeepCollectionEquality().equals(other.outlines, _outlines)&&const DeepCollectionEquality().equals(other.visitedCodes, _visitedCodes)&&(identical(other.details, details) || other.details == details)&&(identical(other.sort, sort) || other.sort == sort)&&(identical(other.selectedId, selectedId) || other.selectedId == selectedId)&&(identical(other.placeIndex, placeIndex) || other.placeIndex == placeIndex)&&const DeepCollectionEquality().equals(other.thumbnails, _thumbnails)&&const DeepCollectionEquality().equals(other.placeNames, _placeNames)&&(identical(other.home, home) || other.home == home));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_journeys),const DeepCollectionEquality().hash(_outlines),const DeepCollectionEquality().hash(_visitedCodes),details,sort,selectedId,placeIndex,const DeepCollectionEquality().hash(_thumbnails),const DeepCollectionEquality().hash(_placeNames));
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_journeys),const DeepCollectionEquality().hash(_outlines),const DeepCollectionEquality().hash(_visitedCodes),details,sort,selectedId,placeIndex,const DeepCollectionEquality().hash(_thumbnails),const DeepCollectionEquality().hash(_placeNames),home);
 }
 
 @override
 String toString() {
-    return 'TripMapState.loaded(journeys: $journeys, outlines: $outlines, visitedCodes: $visitedCodes, details: $details, sort: $sort, selectedId: $selectedId, placeIndex: $placeIndex, thumbnails: $thumbnails, placeNames: $placeNames)';
+    return 'TripMapState.loaded(journeys: $journeys, outlines: $outlines, visitedCodes: $visitedCodes, details: $details, sort: $sort, selectedId: $selectedId, placeIndex: $placeIndex, thumbnails: $thumbnails, placeNames: $placeNames, home: $home)';
 }
 
 
@@ -341,7 +344,7 @@ abstract mixin class $TripMapLoadedCopyWith<$Res> implements $TripMapStateCopyWi
   factory $TripMapLoadedCopyWith(TripMapLoaded value, $Res Function(TripMapLoaded) _then) = _$TripMapLoadedCopyWithImpl;
 @useResult
 $Res call({
- List<Journey> journeys, List<CountryOutline> outlines, Set<String> visitedCodes, MapDetails details, JourneySort sort, String? selectedId, int? placeIndex, Map<String, Uint8List> thumbnails, Map<GeoPoint, String> placeNames
+ List<Journey> journeys, List<CountryOutline> outlines, Set<String> visitedCodes, MapDetails details, JourneySort sort, String? selectedId, int? placeIndex, Map<String, Uint8List> thumbnails, Map<GeoPoint, String> placeNames, GeoPoint? home
 });
 
 
@@ -358,7 +361,7 @@ class _$TripMapLoadedCopyWithImpl<$Res>
 
 /// Create a copy of TripMapState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? journeys = null,Object? outlines = null,Object? visitedCodes = null,Object? details = null,Object? sort = null,Object? selectedId = freezed,Object? placeIndex = freezed,Object? thumbnails = null,Object? placeNames = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? journeys = null,Object? outlines = null,Object? visitedCodes = null,Object? details = null,Object? sort = null,Object? selectedId = freezed,Object? placeIndex = freezed,Object? thumbnails = null,Object? placeNames = null,Object? home = freezed,}) {
   return _then(TripMapLoaded(
 journeys: null == journeys ? _self._journeys : journeys // ignore: cast_nullable_to_non_nullable
 as List<Journey>,outlines: null == outlines ? _self._outlines : outlines // ignore: cast_nullable_to_non_nullable
@@ -369,7 +372,8 @@ as JourneySort,selectedId: freezed == selectedId ? _self.selectedId : selectedId
 as String?,placeIndex: freezed == placeIndex ? _self.placeIndex : placeIndex // ignore: cast_nullable_to_non_nullable
 as int?,thumbnails: null == thumbnails ? _self._thumbnails : thumbnails // ignore: cast_nullable_to_non_nullable
 as Map<String, Uint8List>,placeNames: null == placeNames ? _self._placeNames : placeNames // ignore: cast_nullable_to_non_nullable
-as Map<GeoPoint, String>,
+as Map<GeoPoint, String>,home: freezed == home ? _self.home : home // ignore: cast_nullable_to_non_nullable
+as GeoPoint?,
   ));
 }
 

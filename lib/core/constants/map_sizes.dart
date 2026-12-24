@@ -111,6 +111,11 @@ class MapSizes {
   static const layoverDot = 2.4;
 
   // Photo pins
+  /// The 🏠 badge at home: size, coral ring, emoji.
+  static const homeMarker = 28.0;
+  static const homeMarkerBorder = 2.5;
+  static const homeMarkerEmoji = 14.0;
+
   static const pin = 34.0;
   static const pinRing = 3.0;
   static const pinOutline = 2.0;

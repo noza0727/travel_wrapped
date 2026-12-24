@@ -17,6 +17,8 @@ class TripRules {
     required this.newTripGapDays,
     required this.sameAreaKm,
     required this.sameAreaGapDays,
+    required this.outingMaxKm,
+    required this.outingMaxDays,
     required this.livedInMinDays,
     required this.livedInMinSpanDays,
     required this.newPlaceKm,
@@ -35,6 +37,8 @@ class TripRules {
     newTripGapDays: 10,
     sameAreaKm: 100,
     sameAreaGapDays: 30,
+    outingMaxKm: 150,
+    outingMaxDays: 2,
     livedInMinDays: 30,
     livedInMinSpanDays: 180,
     newPlaceKm: 15,
@@ -75,6 +79,13 @@ class TripRules {
   final int newTripGapDays;
   final double sameAreaKm;
   final int sameAreaGapDays;
+
+  /// A trip that never goes farther than [outingMaxKm] from home and lasts
+  /// at most [outingMaxDays] days is an outing (a day out to the lake, a
+  /// weekend at the mountains), not a trip: no pins, no recap. Only
+  /// inside the home country: a day over a nearby border is a trip.
+  final double outingMaxKm;
+  final int outingMaxDays;
 
   /// A ~10 km area with photos on [livedInMinDays] different days, spread
   /// over [livedInMinSpanDays] days, is a place the user lived: it ends

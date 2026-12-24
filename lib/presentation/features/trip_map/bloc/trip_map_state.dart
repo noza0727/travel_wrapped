@@ -43,6 +43,10 @@ sealed class TripMapState with _$TripMapState {
 
     /// Place names by stop center, looked up as pins show.
     @Default({}) Map<GeoPoint, String> placeNames,
+
+    /// Home, marked with a 🏠 on the map; `null` without a home. On this
+    /// device only: never shared.
+    GeoPoint? home,
   }) = TripMapLoaded;
   const factory TripMapState.error(String message) = TripMapError;
 }

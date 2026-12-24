@@ -8,6 +8,7 @@ import 'package:travel_wrapped/domain/entities/pin_photo_choices.dart';
 import 'package:travel_wrapped/domain/entities/map_details.dart';
 import 'package:travel_wrapped/domain/usecases/build_journeys.dart';
 import 'package:travel_wrapped/domain/usecases/get_country_outlines.dart';
+import 'package:travel_wrapped/domain/usecases/get_latest_scan.dart';
 import 'package:travel_wrapped/domain/usecases/get_map_details.dart';
 import 'package:travel_wrapped/domain/usecases/get_photo_thumbnail.dart';
 import 'package:travel_wrapped/domain/usecases/get_pin_photos.dart';
@@ -26,6 +27,7 @@ class TripMapCubit extends Cubit<TripMapState> {
     this._thumbnail,
     this._placeNames,
     this._pinPhotos,
+    this._scan,
   ) : super(const TripMapState.initial());
 
   final BuildJourneysUseCase _journeys;
@@ -35,6 +37,7 @@ class TripMapCubit extends Cubit<TripMapState> {
   final GetPhotoThumbnailUseCase _thumbnail;
   final GetPlaceNamesUseCase _placeNames;
   final GetPinPhotosUseCase _pinPhotos;
+  final GetLatestScanUseCase _scan;
 
   /// Journeys as built, before the user's pin photo choices are applied.
   var _built = const <Journey>[];
@@ -56,12 +59,13 @@ class TripMapCubit extends Cubit<TripMapState> {
   /// Loads journeys, kept countries, borders and map details.
   Future<void> load() async {
     emit(const TripMapState.loading());
-    final (journeys, trips, outlines, details, pins) = await (
+    final (journeys, trips, outlines, details, pins, scan) = await (
       _journeys(const NoParams()),
       _trips(const NoParams()),
       _outlines(const NoParams()),
       _details(const NoParams()),
       _pinPhotos(const NoParams()),
+      _scan(const NoParams()),
     ).wait;
     if (isClosed) return;
     final failure = [
@@ -78,6 +82,7 @@ class TripMapCubit extends Cubit<TripMapState> {
         outlines: outlines.getOrElse((_) => const <CountryOutline>[]),
         // Names, rivers and lakes are extras: without them the map is plainer.
         details: details.getOrElse((_) => MapDetails.empty),
+        home: scan.toNullable()?.home?.center,
         visitedCodes: {
           for (final v in trips.getOrElse((_) => const [])) v.country.code,
         },

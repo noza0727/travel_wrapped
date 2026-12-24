@@ -151,6 +151,7 @@ Widget _tripMap({bool empty = false, bool focused = false}) {
       GetPhotoThumbnailUseCase(FakePhotoRepository()),
       GetPlaceNamesUseCase(FakePlaceNameRepository(), FakeScanRepository()),
       GetPinPhotosUseCase(FakePinPhotoRepository()),
+      GetLatestScanUseCase(scans),
     ),
     // Loads, then puts the newest trip in focus.
     child: Builder(

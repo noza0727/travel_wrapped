@@ -19,6 +19,8 @@ import 'package:travel_wrapped/presentation/features/loading/bloc/loading_cubit.
 import 'package:travel_wrapped/presentation/features/loading/pages/loading_page.dart';
 import 'package:travel_wrapped/presentation/features/permission/bloc/permission_cubit.dart';
 import 'package:travel_wrapped/presentation/features/pick_home/bloc/pick_home_cubit.dart';
+import 'package:travel_wrapped/presentation/features/recap/bloc/recap_cubit.dart';
+import 'package:travel_wrapped/presentation/features/recap/pages/recap_page.dart';
 import 'package:travel_wrapped/presentation/features/pick_home/pages/pick_home_page.dart';
 import 'package:travel_wrapped/presentation/features/permission/pages/permission_page.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/bloc/trip_map_cubit.dart';
@@ -107,6 +109,24 @@ final appRouter = GoRouter(
           ),
         );
       },
+    ),
+    GoRoute(
+      path: AppRoutes.recap,
+      // See-through and faded like the story, so Home shows on pull-down.
+      pageBuilder: (context, state) => CustomTransitionPage(
+        key: state.pageKey,
+        opaque: false,
+        transitionDuration: const Duration(milliseconds: AppSizes.storyFadeMs),
+        reverseTransitionDuration: const Duration(
+          milliseconds: AppSizes.storyFadeMs,
+        ),
+        transitionsBuilder: (_, animation, _, child) =>
+            FadeTransition(opacity: animation, child: child),
+        child: BlocProvider(
+          create: (_) => getIt<RecapCubit>()..load(),
+          child: const RecapPage(),
+        ),
+      ),
     ),
     GoRoute(
       path: AppRoutes.gallery,

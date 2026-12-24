@@ -33,6 +33,7 @@ import 'package:travel_wrapped/domain/usecases/get_pin_photos.dart';
 import 'package:travel_wrapped/domain/usecases/set_pin_photo.dart';
 import 'package:travel_wrapped/domain/usecases/get_screen_photo.dart';
 import 'package:travel_wrapped/domain/usecases/get_trip_preferences.dart';
+import 'package:travel_wrapped/domain/usecases/get_travel_recap.dart';
 import 'package:travel_wrapped/domain/usecases/get_trips.dart';
 import 'package:travel_wrapped/domain/usecases/open_photo_settings.dart';
 import 'package:travel_wrapped/domain/usecases/request_photo_access.dart';
@@ -40,6 +41,7 @@ import 'package:travel_wrapped/domain/usecases/save_story_edits.dart';
 import 'package:travel_wrapped/domain/usecases/save_trip_preferences.dart';
 import 'package:travel_wrapped/domain/usecases/scan_photo_library.dart';
 import 'package:travel_wrapped/presentation/features/country_story/bloc/country_story_cubit.dart';
+import 'package:travel_wrapped/presentation/features/recap/bloc/recap_cubit.dart';
 import 'package:travel_wrapped/presentation/features/edit_story/bloc/edit_story_cubit.dart';
 import 'package:travel_wrapped/presentation/features/photo_viewer/bloc/photo_viewer_cubit.dart';
 import 'package:travel_wrapped/presentation/features/place_gallery/bloc/place_gallery_cubit.dart';
@@ -148,6 +150,9 @@ void _registerUseCases() {
     ..registerFactory(() => GetMapDetailsUseCase(getIt()))
     ..registerFactory(() => FindCountryUseCase(getIt()))
     ..registerFactory(() => GetPinPhotosUseCase(getIt()))
+    ..registerFactory(
+      () => GetTravelRecapUseCase(getIt(), getIt(), getIt(), getIt()),
+    )
     ..registerFactory(() => SetPinPhotoUseCase(getIt()));
 }
 
@@ -176,9 +181,13 @@ void _registerBlocs() {
         getIt(),
         getIt(),
         getIt(),
+        getIt(),
       ),
     )
     ..registerFactory(() => CountryStoryCubit(getIt(), getIt(), getIt()))
+    ..registerFactory(
+      () => RecapCubit(getIt(), getIt(), getIt(), getIt(), getIt()),
+    )
     ..registerFactoryParam<PlaceGalleryCubit, PlaceGalleryArgs, void>(
       (args, _) => PlaceGalleryCubit(
         getIt(),

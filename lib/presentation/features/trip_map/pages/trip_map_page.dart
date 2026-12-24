@@ -93,6 +93,7 @@ class _MapBodyState extends State<_MapBody> {
         children: [
           TripMapView(
             journeys: state.journeys,
+            home: state.home,
             selected: selected,
             place: state.place,
             outlines: state.outlines,

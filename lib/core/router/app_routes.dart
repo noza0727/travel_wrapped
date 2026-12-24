@@ -11,6 +11,7 @@ class AppRoutes {
   static const map = '/map';
   static const photos = '/photos';
   static const gallery = '/gallery';
+  static const recap = '/recap';
   static const countryStory = '/story/:code';
 
   static const editStory = '/story/:code/edit';

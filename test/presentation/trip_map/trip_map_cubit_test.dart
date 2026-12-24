@@ -8,6 +8,7 @@ import 'package:travel_wrapped/domain/entities/country_visit.dart';
 import 'package:travel_wrapped/domain/entities/pin_photo_choices.dart';
 import 'package:travel_wrapped/domain/usecases/build_journeys.dart';
 import 'package:travel_wrapped/domain/usecases/get_country_outlines.dart';
+import 'package:travel_wrapped/domain/usecases/get_latest_scan.dart';
 import 'package:travel_wrapped/domain/usecases/get_map_details.dart';
 import 'package:travel_wrapped/domain/usecases/get_photo_thumbnail.dart';
 import 'package:travel_wrapped/domain/usecases/get_pin_photos.dart';
@@ -96,10 +97,27 @@ TripMapCubit _cubit({
     GetPhotoThumbnailUseCase(photos ?? _CountingPhotos()),
     GetPlaceNamesUseCase(names ?? FakePlaceNameRepository(), s),
     GetPinPhotosUseCase(pins ?? FakePinPhotoRepository()),
+    GetLatestScanUseCase(s),
   );
 }
 
 void main() {
+  test('home comes from the saved home, even with no trips', () async {
+    final withTrips = _cubit();
+    final onlyOutings = _cubit(
+      scans: FakeScanRepository()
+        ..saved = finishedScan([...stay(tashkent, DateTime(2025, 3, 1), 3)])
+            .withSummary(home: home, visits: const []),
+    );
+
+    await (withTrips.load(), onlyOutings.load()).wait;
+
+    expect((withTrips.state as TripMapLoaded).home, home.center);
+    final empty = onlyOutings.state as TripMapLoaded;
+    expect(empty.journeys, isEmpty);
+    expect(empty.home, home.center);
+  });
+
   test('load shows journeys newest first and the kept countries', () async {
     final cubit = _cubit();
     await cubit.load();

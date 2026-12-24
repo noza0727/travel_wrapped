@@ -117,4 +117,13 @@ class AppShadows {
       blurRadius: AppSizes.shadowLgBlur,
     ),
   ];
+
+  /// Tilted photos on the recap slides.
+  static const recapPhoto = [
+    BoxShadow(
+      color: AppColors.shadowBlack25,
+      offset: Offset(0, AppSizes.shadowLgY),
+      blurRadius: AppSizes.shadowLgBlur,
+    ),
+  ];
 }

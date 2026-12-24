@@ -37,6 +37,10 @@ class _SwipeDownToDismissState extends State<SwipeDownToDismiss>
     vsync: this,
   );
 
+  /// Whether a pull really started. A hold or tap that wins over the pull
+  /// also "cancels" it; that must not resume playback.
+  var _dragging = false;
+
   @override
   void dispose() {
     _offset.dispose();
@@ -47,10 +51,20 @@ class _SwipeDownToDismissState extends State<SwipeDownToDismiss>
     _offset.value = math.max(0, _offset.value + details.delta.dy);
   }
 
+  void _onStart() {
+    _dragging = true;
+    widget.onDragStart?.call();
+  }
+
+  void _onCancel() {
+    if (_dragging) _springBack();
+  }
+
   Future<void> _onEnd(DragEndDetails details, double height) async {
     final far = _offset.value > height * AppSizes.storyDismissFraction;
     final fast = (details.primaryVelocity ?? 0) > AppSizes.storyDismissVelocity;
     if (far || fast) {
+      _dragging = false;
       widget.onDismiss();
       return;
     }
@@ -58,6 +72,7 @@ class _SwipeDownToDismissState extends State<SwipeDownToDismiss>
   }
 
   Future<void> _springBack() async {
+    _dragging = false;
     await _offset.animateTo(
       0,
       duration: const Duration(milliseconds: AppSizes.storySnapBackMs),
@@ -72,10 +87,10 @@ class _SwipeDownToDismissState extends State<SwipeDownToDismiss>
       builder: (context, constraints) {
         final height = constraints.maxHeight;
         return GestureDetector(
-          onVerticalDragStart: (_) => widget.onDragStart?.call(),
+          onVerticalDragStart: (_) => _onStart(),
           onVerticalDragUpdate: _onUpdate,
           onVerticalDragEnd: (d) => _onEnd(d, height),
-          onVerticalDragCancel: _springBack,
+          onVerticalDragCancel: _onCancel,
           child: AnimatedBuilder(
             animation: _offset,
             child: widget.child,

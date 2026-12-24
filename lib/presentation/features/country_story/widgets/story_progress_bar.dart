@@ -9,6 +9,8 @@ class StoryProgressBar extends StatelessWidget {
     required this.count,
     required this.index,
     required this.progress,
+    this.trackColor = AppColors.storyTrack,
+    this.fillColor = AppColors.textOnPhoto,
   });
 
   final int count;
@@ -16,6 +18,8 @@ class StoryProgressBar extends StatelessWidget {
 
   /// How far the current photo has played, 0–1.
   final Animation<double> progress;
+  final Color trackColor;
+  final Color fillColor;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +28,12 @@ class StoryProgressBar extends StatelessWidget {
         for (var i = 0; i < count; i++) ...[
           if (i > 0) const SizedBox(width: AppSizes.storyProgressGap),
           Expanded(
-            child: _Segment(fill: _fillOf(i), progress: progress),
+            child: _Segment(
+              fill: _fillOf(i),
+              progress: progress,
+              trackColor: trackColor,
+              fillColor: fillColor,
+            ),
           ),
         ],
       ],
@@ -36,10 +45,17 @@ class StoryProgressBar extends StatelessWidget {
 }
 
 class _Segment extends StatelessWidget {
-  const _Segment({required this.fill, required this.progress});
+  const _Segment({
+    required this.fill,
+    required this.progress,
+    required this.trackColor,
+    required this.fillColor,
+  });
 
   final double? fill;
   final Animation<double> progress;
+  final Color trackColor;
+  final Color fillColor;
 
   @override
   Widget build(BuildContext context) {
@@ -48,13 +64,13 @@ class _Segment extends StatelessWidget {
       child: SizedBox(
         height: AppSizes.storyProgressHeight,
         child: ColoredBox(
-          color: AppColors.storyTrack,
+          color: trackColor,
           child: AnimatedBuilder(
             animation: progress,
             builder: (context, _) => FractionallySizedBox(
               alignment: Alignment.centerLeft,
               widthFactor: fill ?? progress.value,
-              child: const ColoredBox(color: AppColors.textOnPhoto),
+              child: ColoredBox(color: fillColor),
             ),
           ),
         ),

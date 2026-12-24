@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:travel_wrapped/domain/entities/country.dart';
+import 'package:travel_wrapped/domain/entities/geo_point.dart';
 import 'package:travel_wrapped/domain/entities/home_area.dart';
 import 'package:travel_wrapped/domain/entities/journey.dart';
 import 'package:travel_wrapped/domain/entities/journey_leg.dart';
@@ -84,6 +85,62 @@ void main() {
         journeys.expand((j) => j.legs).where((l) => l.isDeparture),
         isEmpty,
       );
+    });
+  });
+
+  group('outings near home', () {
+    // ~90 km from home (a day at the mountains or the lake).
+    const Place nearby = (at: GeoPoint(42.1, 69.3), country: uz);
+
+    test('a weekend near home is an outing, not a journey', () {
+      final journeys = _build([
+        ...stay(tashkent, DateTime(2025, 3, 1), 3),
+        ...stay(nearby, DateTime(2025, 3, 8), 2, perDay: 10),
+        ...stay(tashkent, DateTime(2025, 3, 10), 3),
+      ]);
+
+      expect(journeys, isEmpty);
+    });
+
+    test('a longer stay near home is still a journey', () {
+      final journeys = _build([
+        ...stay(nearby, DateTime(2025, 3, 8), 5),
+        ...stay(tashkent, DateTime(2025, 3, 20), 3),
+      ]);
+
+      expect(journeys, hasLength(1));
+    });
+
+    test('a day trip far from home is still a journey', () {
+      final journeys = _build([
+        ...stay(samarkand, DateTime(2025, 3, 8), 1, perDay: 10),
+        ...stay(tashkent, DateTime(2025, 3, 10), 3),
+      ]);
+
+      expect(journeys, hasLength(1));
+    });
+
+    test('a day over a nearby border is still a journey', () {
+      // Shymkent, Kazakhstan: ~120 km from home, but another country.
+      const Place shymkent = (
+        at: GeoPoint(42.32, 69.59),
+        country: Country(code: 'KZ', name: 'Kazakhstan'),
+      );
+      final journeys = _build([
+        ...stay(shymkent, DateTime(2025, 3, 8), 1, perDay: 10),
+        ...stay(tashkent, DateTime(2025, 3, 10), 3),
+      ]);
+
+      expect(journeys, hasLength(1));
+      expect(journeys.single.countries.map((c) => c.code), ['KZ']);
+    });
+
+    test('without a home there are no outings', () {
+      final journeys = _build([
+        ...stay(nearby, DateTime(2025, 3, 8), 2, perDay: 10),
+      ], at: null);
+
+      expect(journeys, hasLength(1));
     });
   });
 

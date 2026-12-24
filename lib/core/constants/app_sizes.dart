@@ -223,6 +223,11 @@ class AppSizes {
 
   /// Taps on the left part of the screen (0–1 of the width) go back.
   static const storyBackTapFraction = 0.3;
+
+  /// A press longer than this is a hold (pause), not a tap (next / back);
+  /// the controls fade out after it, taking [storyControlsFadeMs].
+  static const storyHoldMs = 250;
+  static const storyControlsFadeMs = 150;
   static const storyProgressTop = 12.0;
   static const storyProgressInset = 12.0;
   static const storyProgressHeight = 4.0;
