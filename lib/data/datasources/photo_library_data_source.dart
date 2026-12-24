@@ -25,7 +25,9 @@ abstract class PhotoLibraryDataSource {
   /// [PhotoLibraryException] if unavailable.
   Future<Uint8List> thumbnail(String photoId, {bool small = false});
 
-  /// Screen-sized JPEG bytes. Throws [PhotoLibraryException] if unavailable.
+  /// Screen-sized JPEG bytes. Throws [PhotoInCloudException] if the photo is
+  /// only in iCloud and can't be downloaded, else [PhotoLibraryException] if
+  /// unavailable.
   Future<Uint8List> screenPhoto(String photoId);
 }
 
@@ -100,7 +102,21 @@ class PhotoLibraryDataSourceImpl implements PhotoLibraryDataSource {
       _image(photoId, small ? _smallThumbnailSize : _thumbnailSize);
 
   @override
-  Future<Uint8List> screenPhoto(String photoId) => _image(photoId, _screenSize);
+  Future<Uint8List> screenPhoto(String photoId) async {
+    try {
+      return await _image(photoId, _screenSize);
+    } on PhotoLibraryException catch (e) {
+      if (await _isOnlyInCloud(photoId)) throw PhotoInCloudException(e.message);
+      rethrow;
+    }
+  }
+
+  /// Whether the photo is still in the gallery but its file isn't on the
+  /// phone. Always false on Android, where gallery photos are local.
+  Future<bool> _isOnlyInCloud(String photoId) => _guard(() async {
+    final asset = await AssetEntity.fromId(photoId);
+    return asset != null && !await asset.isLocallyAvailable();
+  });
 
   Future<Uint8List> _image(String photoId, ThumbnailSize size) =>
       _guard(() async {

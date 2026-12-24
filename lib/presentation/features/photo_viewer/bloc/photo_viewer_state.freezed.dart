@@ -21,7 +21,8 @@ mixin _$PhotoViewerState {
  String get pinPhotoId;/// A one-off message, e.g. after the pin photo changed.
  String? get notice;/// Screen-sized images loaded so far, by photo ID.
  Map<String, Uint8List> get images;/// Photos that couldn't be loaded (e.g. deleted from the gallery).
- Set<String> get failed;
+ Set<String> get failed;/// Photos only in iCloud that couldn't be downloaded (e.g. offline).
+ Set<String> get inCloud;
 /// Create a copy of PhotoViewerState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -33,20 +34,20 @@ $PhotoViewerStateCopyWith<PhotoViewerState> get copyWith => _$PhotoViewerStateCo
 @override
 bool operator ==(Object other) {
   final _this = this as PhotoViewerState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PhotoViewerState&&const DeepCollectionEquality().equals(other.photoIds, _this.photoIds)&&(identical(other.index, _this.index) || other.index == _this.index)&&(identical(other.pinPhotoId, _this.pinPhotoId) || other.pinPhotoId == _this.pinPhotoId)&&(identical(other.notice, _this.notice) || other.notice == _this.notice)&&const DeepCollectionEquality().equals(other.images, _this.images)&&const DeepCollectionEquality().equals(other.failed, _this.failed));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PhotoViewerState&&const DeepCollectionEquality().equals(other.photoIds, _this.photoIds)&&(identical(other.index, _this.index) || other.index == _this.index)&&(identical(other.pinPhotoId, _this.pinPhotoId) || other.pinPhotoId == _this.pinPhotoId)&&(identical(other.notice, _this.notice) || other.notice == _this.notice)&&const DeepCollectionEquality().equals(other.images, _this.images)&&const DeepCollectionEquality().equals(other.failed, _this.failed)&&const DeepCollectionEquality().equals(other.inCloud, _this.inCloud));
 }
 
 
 @override
 int get hashCode {
   final _this = this as PhotoViewerState;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.photoIds),_this.index,_this.pinPhotoId,_this.notice,const DeepCollectionEquality().hash(_this.images),const DeepCollectionEquality().hash(_this.failed));
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.photoIds),_this.index,_this.pinPhotoId,_this.notice,const DeepCollectionEquality().hash(_this.images),const DeepCollectionEquality().hash(_this.failed),const DeepCollectionEquality().hash(_this.inCloud));
 }
 
 @override
 String toString() {
   final _this = this as PhotoViewerState;
-  return 'PhotoViewerState(photoIds: ${_this.photoIds}, index: ${_this.index}, pinPhotoId: ${_this.pinPhotoId}, notice: ${_this.notice}, images: ${_this.images}, failed: ${_this.failed})';
+  return 'PhotoViewerState(photoIds: ${_this.photoIds}, index: ${_this.index}, pinPhotoId: ${_this.pinPhotoId}, notice: ${_this.notice}, images: ${_this.images}, failed: ${_this.failed}, inCloud: ${_this.inCloud})';
 }
 
 
@@ -57,7 +58,7 @@ abstract mixin class $PhotoViewerStateCopyWith<$Res>  {
   factory $PhotoViewerStateCopyWith(PhotoViewerState value, $Res Function(PhotoViewerState) _then) = _$PhotoViewerStateCopyWithImpl;
 @useResult
 $Res call({
- List<String> photoIds, int index, String pinPhotoId, String? notice, Map<String, Uint8List> images, Set<String> failed
+ List<String> photoIds, int index, String pinPhotoId, String? notice, Map<String, Uint8List> images, Set<String> failed, Set<String> inCloud
 });
 
 
@@ -74,7 +75,7 @@ class _$PhotoViewerStateCopyWithImpl<$Res>
 
 /// Create a copy of PhotoViewerState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? photoIds = null,Object? index = null,Object? pinPhotoId = null,Object? notice = freezed,Object? images = null,Object? failed = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? photoIds = null,Object? index = null,Object? pinPhotoId = null,Object? notice = freezed,Object? images = null,Object? failed = null,Object? inCloud = null,}) {
   return _then(PhotoViewerState.showing(
 photoIds: null == photoIds ? _self.photoIds : photoIds // ignore: cast_nullable_to_non_nullable
 as List<String>,index: null == index ? _self.index : index // ignore: cast_nullable_to_non_nullable
@@ -82,6 +83,7 @@ as int,pinPhotoId: null == pinPhotoId ? _self.pinPhotoId : pinPhotoId // ignore:
 as String,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
 as String?,images: null == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
 as Map<String, Uint8List>,failed: null == failed ? _self.failed : failed // ignore: cast_nullable_to_non_nullable
+as Set<String>,inCloud: null == inCloud ? _self.inCloud : inCloud // ignore: cast_nullable_to_non_nullable
 as Set<String>,
   ));
 }
@@ -164,10 +166,10 @@ return showing(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( List<String> photoIds,  int index,  String pinPhotoId,  String? notice,  Map<String, Uint8List> images,  Set<String> failed)?  showing,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( List<String> photoIds,  int index,  String pinPhotoId,  String? notice,  Map<String, Uint8List> images,  Set<String> failed,  Set<String> inCloud)?  showing,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case PhotoViewerShowing() when showing != null:
-return showing(_that.photoIds,_that.index,_that.pinPhotoId,_that.notice,_that.images,_that.failed);case _:
+return showing(_that.photoIds,_that.index,_that.pinPhotoId,_that.notice,_that.images,_that.failed,_that.inCloud);case _:
   return orElse();
 
 }
@@ -185,10 +187,10 @@ return showing(_that.photoIds,_that.index,_that.pinPhotoId,_that.notice,_that.im
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( List<String> photoIds,  int index,  String pinPhotoId,  String? notice,  Map<String, Uint8List> images,  Set<String> failed)  showing,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( List<String> photoIds,  int index,  String pinPhotoId,  String? notice,  Map<String, Uint8List> images,  Set<String> failed,  Set<String> inCloud)  showing,}) {final _that = this;
 switch (_that) {
 case PhotoViewerShowing():
-return showing(_that.photoIds,_that.index,_that.pinPhotoId,_that.notice,_that.images,_that.failed);}
+return showing(_that.photoIds,_that.index,_that.pinPhotoId,_that.notice,_that.images,_that.failed,_that.inCloud);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -202,10 +204,10 @@ return showing(_that.photoIds,_that.index,_that.pinPhotoId,_that.notice,_that.im
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( List<String> photoIds,  int index,  String pinPhotoId,  String? notice,  Map<String, Uint8List> images,  Set<String> failed)?  showing,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( List<String> photoIds,  int index,  String pinPhotoId,  String? notice,  Map<String, Uint8List> images,  Set<String> failed,  Set<String> inCloud)?  showing,}) {final _that = this;
 switch (_that) {
 case PhotoViewerShowing() when showing != null:
-return showing(_that.photoIds,_that.index,_that.pinPhotoId,_that.notice,_that.images,_that.failed);case _:
+return showing(_that.photoIds,_that.index,_that.pinPhotoId,_that.notice,_that.images,_that.failed,_that.inCloud);case _:
   return null;
 
 }
@@ -217,7 +219,7 @@ return showing(_that.photoIds,_that.index,_that.pinPhotoId,_that.notice,_that.im
 
 
 class PhotoViewerShowing implements PhotoViewerState {
-  const PhotoViewerShowing({required  List<String> photoIds, required this.index, required this.pinPhotoId, this.notice,  Map<String, Uint8List> images = const {},  Set<String> failed = const {}}): _photoIds = photoIds,_images = images,_failed = failed;
+  const PhotoViewerShowing({required  List<String> photoIds, required this.index, required this.pinPhotoId, this.notice,  Map<String, Uint8List> images = const {},  Set<String> failed = const {},  Set<String> inCloud = const {}}): _photoIds = photoIds,_images = images,_failed = failed,_inCloud = inCloud;
   
 
 /// Gallery asset IDs to swipe through, oldest first.
@@ -253,6 +255,15 @@ class PhotoViewerShowing implements PhotoViewerState {
   return EqualUnmodifiableSetView(_failed);
 }
 
+/// Photos only in iCloud that couldn't be downloaded (e.g. offline).
+ final  Set<String> _inCloud;
+/// Photos only in iCloud that couldn't be downloaded (e.g. offline).
+@override@JsonKey() Set<String> get inCloud {
+  if (_inCloud is EqualUnmodifiableSetView) return _inCloud;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_inCloud);
+}
+
 
 /// Create a copy of PhotoViewerState
 /// with the given fields replaced by the non-null parameter values.
@@ -264,18 +275,18 @@ $PhotoViewerShowingCopyWith<PhotoViewerShowing> get copyWith => _$PhotoViewerSho
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is PhotoViewerShowing&&const DeepCollectionEquality().equals(other.photoIds, _photoIds)&&(identical(other.index, index) || other.index == index)&&(identical(other.pinPhotoId, pinPhotoId) || other.pinPhotoId == pinPhotoId)&&(identical(other.notice, notice) || other.notice == notice)&&const DeepCollectionEquality().equals(other.images, _images)&&const DeepCollectionEquality().equals(other.failed, _failed));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is PhotoViewerShowing&&const DeepCollectionEquality().equals(other.photoIds, _photoIds)&&(identical(other.index, index) || other.index == index)&&(identical(other.pinPhotoId, pinPhotoId) || other.pinPhotoId == pinPhotoId)&&(identical(other.notice, notice) || other.notice == notice)&&const DeepCollectionEquality().equals(other.images, _images)&&const DeepCollectionEquality().equals(other.failed, _failed)&&const DeepCollectionEquality().equals(other.inCloud, _inCloud));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_photoIds),index,pinPhotoId,notice,const DeepCollectionEquality().hash(_images),const DeepCollectionEquality().hash(_failed));
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_photoIds),index,pinPhotoId,notice,const DeepCollectionEquality().hash(_images),const DeepCollectionEquality().hash(_failed),const DeepCollectionEquality().hash(_inCloud));
 }
 
 @override
 String toString() {
-    return 'PhotoViewerState.showing(photoIds: $photoIds, index: $index, pinPhotoId: $pinPhotoId, notice: $notice, images: $images, failed: $failed)';
+    return 'PhotoViewerState.showing(photoIds: $photoIds, index: $index, pinPhotoId: $pinPhotoId, notice: $notice, images: $images, failed: $failed, inCloud: $inCloud)';
 }
 
 
@@ -286,7 +297,7 @@ abstract mixin class $PhotoViewerShowingCopyWith<$Res> implements $PhotoViewerSt
   factory $PhotoViewerShowingCopyWith(PhotoViewerShowing value, $Res Function(PhotoViewerShowing) _then) = _$PhotoViewerShowingCopyWithImpl;
 @override @useResult
 $Res call({
- List<String> photoIds, int index, String pinPhotoId, String? notice, Map<String, Uint8List> images, Set<String> failed
+ List<String> photoIds, int index, String pinPhotoId, String? notice, Map<String, Uint8List> images, Set<String> failed, Set<String> inCloud
 });
 
 
@@ -303,7 +314,7 @@ class _$PhotoViewerShowingCopyWithImpl<$Res>
 
 /// Create a copy of PhotoViewerState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? photoIds = null,Object? index = null,Object? pinPhotoId = null,Object? notice = freezed,Object? images = null,Object? failed = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? photoIds = null,Object? index = null,Object? pinPhotoId = null,Object? notice = freezed,Object? images = null,Object? failed = null,Object? inCloud = null,}) {
   return _then(PhotoViewerShowing(
 photoIds: null == photoIds ? _self._photoIds : photoIds // ignore: cast_nullable_to_non_nullable
 as List<String>,index: null == index ? _self.index : index // ignore: cast_nullable_to_non_nullable
@@ -311,6 +322,7 @@ as int,pinPhotoId: null == pinPhotoId ? _self.pinPhotoId : pinPhotoId // ignore:
 as String,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
 as String?,images: null == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
 as Map<String, Uint8List>,failed: null == failed ? _self._failed : failed // ignore: cast_nullable_to_non_nullable
+as Set<String>,inCloud: null == inCloud ? _self._inCloud : inCloud // ignore: cast_nullable_to_non_nullable
 as Set<String>,
   ));
 }

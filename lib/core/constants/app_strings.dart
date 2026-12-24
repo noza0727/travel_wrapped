@@ -184,6 +184,9 @@ class AppStrings {
   static const yourPlaces = 'Your places 📍';
   static const closeTrip = 'Close trip';
   static const photoUnavailable = "This photo isn't on your phone anymore.";
+  static const photoInCloud =
+      "You're offline. This photo is in iCloud and will load once you're "
+      'back online.';
 
   /// Accessibility label of a place's photo preview.
   static String seeAllPhotos(String place) => 'See all photos from $place';

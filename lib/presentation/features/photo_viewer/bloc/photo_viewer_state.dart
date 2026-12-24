@@ -25,5 +25,8 @@ sealed class PhotoViewerState with _$PhotoViewerState {
 
     /// Photos that couldn't be loaded (e.g. deleted from the gallery).
     @Default({}) Set<String> failed,
+
+    /// Photos only in iCloud that couldn't be downloaded (e.g. offline).
+    @Default({}) Set<String> inCloud,
   }) = PhotoViewerShowing;
 }
