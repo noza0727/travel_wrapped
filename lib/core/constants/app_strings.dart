@@ -41,6 +41,34 @@ class AppStrings {
   static const looksGood = 'Looks good 👍';
   static const saveFailed = "Couldn't save that change. Try again.";
   static const awayFromHome = 'away from home';
+  static const homeQuestion = 'Is this your home? 🏠';
+  static const homeConfirmedTitle = 'Your home 🏠';
+  static const homeNotFoundTitle = "We couldn't find your home";
+  static const homeNotFoundBody =
+      'Pick it on the map, or skip. Without a home, each trip starts at '
+      'its first place.';
+  static const homeNoneTitle = 'No home set';
+  static const homeNoneBody = 'Each trip starts at its first place.';
+  static const homeOptionsBody =
+      'Show us where you live, or leave home out completely.';
+  static const homeYes = "Yes, that's home";
+  static const homeNo = 'Not my home';
+  static const homePickOnMap = '📍 Pick on map';
+  static const homeNoneOption = "I don't live in these photos";
+  static const homeSkip = 'Skip';
+  static const homeChange = 'Change';
+  static const homePrivacy =
+      '🔒 Stays on this phone. Never on your share card.';
+
+  // Pick home on the map
+  static const pickHomeTitle = 'Tap where you live';
+  static const pickHomeHint =
+      'Zoom in and tap your town. It stays on this phone.';
+  static const pickHomeOnWater = "That's water. Tap on land.";
+  static const pickHomeSave = "That's home";
+  static String pickHomeAt(String flag, String country) =>
+      'Home in $flag $country';
+
   static String homeMeta(String flag, String country, int photos) =>
       '$flag $country · ${_count(photos, 'photo')}';
   static String visitMeta(int days, int photos, {bool domestic = false}) =>
@@ -121,6 +149,90 @@ class AppStrings {
   static const tabTripsEmoji = '🌍';
   static const tabMapEmoji = '🗺️';
   static const tabDaysEmoji = '📸';
+
+  // Map tab (trip routes)
+  static const yourTrips = 'Your trips';
+  static const sortTrips = 'Sort trips';
+  static const sortNewest = 'Newest';
+  static const sortOldest = 'Oldest';
+  static const sortLongest = 'Longest';
+  static const sortMostPlaces = 'Most places';
+  static const mapNoTrips =
+      'No trips to draw yet. Trips show up here once you travel away '
+      'from home.';
+
+  /// "12 countries · 26 places".
+  static String mapSummary(int countries, int places) =>
+      '${_count(countries, 'country', plural: 'countries')} · '
+      '${_count(places, 'place')}';
+
+  /// "6,200 km".
+  static String km(int km) => '${_grouped(km)} km';
+
+  /// "Mar 2025".
+  static String monthYear(DateTime d) => '${_months[d.month - 1]} ${d.year}';
+
+  /// "Mar 2025 · 6 places".
+  static String tripMeta(DateTime start, int places) =>
+      '${monthYear(start)} · ${_count(places, 'place')}';
+
+  /// Accessibility label of a trip's photo pin.
+  static String tripPhoto(String place) => 'Photo from $place';
+
+  // Map tab, one trip in focus
+  static const allTrips = 'All trips';
+  static const yourPlaces = 'Your places 📍';
+  static const closeTrip = 'Close trip';
+  static const photoUnavailable = "This photo isn't on your phone anymore.";
+
+  /// Accessibility label of a place's photo preview.
+  static String seeAllPhotos(String place) => 'See all photos from $place';
+
+  /// "Mar 1–4 · 12 photos", under a place's name in its gallery.
+  static String galleryMeta(DateTime from, DateTime to, int photos) =>
+      '${shortDateRange(from, to)} · ${_count(photos, 'photo')}';
+
+  /// Accessibility label of one of a place's photos.
+  static String placePhoto(String place, int n) => 'Photo $n from $place';
+
+  // Map pin photo, chosen in a place's gallery
+  static const usePinPhoto = 'Use as pin photo';
+  static const useAutomaticPin = 'Pick automatically';
+  static const pinPhotoMenuTitle = 'Map pin photo';
+  static const pinPhotoHint = 'Long-press a photo to show it on the map.';
+  static const pinPhotoSet = 'Pin photo updated';
+  static const pinPhotoAutomatic = 'Pin photo picked automatically';
+  static const onTheMap = 'On the map';
+  static const pinPhotoBadge = 'shown on the map';
+  static const pinPhotoSaveFailed = "Couldn't save the pin photo.";
+
+  /// Accessibility label of the round photo beside a place's name.
+  static String pinPhotoOf(String place) => 'Map pin photo for $place';
+  static const kmUnit = 'km';
+
+  /// "Thailand · Mar 2025".
+  static String tripPill(String title, DateTime start) =>
+      '$title · ${monthYear(start)}';
+
+  /// "Mar 1 – 20, 2025 · 20 days".
+  static String tripDates(DateTime from, DateTime to, int days) =>
+      '${dateRange(from, to)} · ${_count(days, 'day')}';
+
+  /// "Mar 1", "Mar 1–4" or "Feb 27 – Mar 3".
+  static String shortDateRange(DateTime from, DateTime to) {
+    final start = '${_months[from.month - 1]} ${from.day}';
+    if (from.month != to.month || from.year != to.year) {
+      return '$start – ${_months[to.month - 1]} ${to.day}';
+    }
+    return from.day == to.day ? start : '$start–${to.day}';
+  }
+
+  /// Tile labels under a number: "countries", "place".
+  static String countriesLabel(int n) => n == 1 ? 'country' : 'countries';
+  static String placesLabel(int n) => n == 1 ? 'place' : 'places';
+
+  /// "1,234": a number on a stat tile.
+  static String grouped(int n) => _grouped(n);
 
   // Common states
   static const errorTitle = 'Oops, something went wrong';

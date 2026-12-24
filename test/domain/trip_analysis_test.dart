@@ -68,4 +68,47 @@ void main() {
   test('distanceKm is the great-circle distance', () {
     expect(TripAnalysis.distanceKm(_tashkent, _samarkand), closeTo(270, 15));
   });
+
+  group('home choice', () {
+    TripAnalysis withTashkentHome() {
+      final a = TripAnalysis();
+      for (var d = 0; d < 30; d++) {
+        a.add(
+          _at(_tashkent, _uz, DateTime(2026, 1, 1).add(Duration(days: d * 4))),
+        );
+      }
+      return a
+        ..add(_at(_samarkand, _uz, DateTime(2026, 6, 1)))
+        ..add(_at(_istanbul, _tr, DateTime(2026, 7, 1)));
+    }
+
+    test('a confirmed home is used instead of detection', () {
+      final result = withTashkentHome().summarize(
+        confirmedHome: (center: _samarkand, country: _uz),
+      );
+
+      expect(result.home?.center, _samarkand);
+      expect(result.home?.photoCount, 1);
+      final uz = result.visits.firstWhere((v) => v.country == _uz);
+      expect(uz.photoCount, 30, reason: 'Tashkent is now a trip');
+    });
+
+    test('a confirmed home with no photos around it has no cover', () {
+      final result = withTashkentHome().summarize(
+        confirmedHome: (center: _doha, country: _qa),
+      );
+
+      expect(result.home?.country, _qa);
+      expect(result.home?.photoCount, 0);
+      expect(result.home?.coverPhotoId, isNull);
+    });
+
+    test('a rejected home means no home and every photo is a visit', () {
+      final result = withTashkentHome().summarize(homeRejected: true);
+
+      expect(result.home, isNull);
+      final uz = result.visits.firstWhere((v) => v.country == _uz);
+      expect(uz.photoCount, 31);
+    });
+  });
 }

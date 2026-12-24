@@ -15,16 +15,19 @@ class GetPhotoThumbnailUseCase implements UseCase<Uint8List, PhotoIdParams> {
 
   @override
   Future<Either<Failure, Uint8List>> call(PhotoIdParams params) =>
-      _repository.thumbnail(params.photoId);
+      _repository.thumbnail(params.photoId, small: params.small);
 }
 
 /// Identifies one gallery photo.
 class PhotoIdParams extends Equatable {
-  /// Creates params for [photoId].
-  const PhotoIdParams(this.photoId);
+  /// Creates params for [photoId]; [small] asks for a map-pin size.
+  const PhotoIdParams(this.photoId, {this.small = false});
 
   final String photoId;
 
+  /// Whether a tiny (~120 px) thumbnail is enough.
+  final bool small;
+
   @override
-  List<Object?> get props => [photoId];
+  List<Object?> get props => [photoId, small];
 }

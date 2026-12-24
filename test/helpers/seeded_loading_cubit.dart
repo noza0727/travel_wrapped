@@ -13,6 +13,7 @@ class SeededLoadingCubit extends LoadingCubit {
           FakePhotoRepository(),
           FakeCountryRepository(const {}),
           FakeScanRepository(),
+          FakePreferencesRepository(),
         ),
         GetPhotoThumbnailUseCase(FakePhotoRepository()),
       ) {

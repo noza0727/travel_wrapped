@@ -9,5 +9,9 @@ class AppIcons {
   static const close = Icons.close_rounded;
   static const edit = Icons.edit_rounded;
   static const back = Icons.arrow_back_rounded;
+  static const forward = Icons.arrow_forward_rounded;
   static const add = Icons.add_rounded;
+  static const pin = Icons.push_pin_rounded;
+  static const pinOutline = Icons.push_pin_outlined;
+  static const automatic = Icons.auto_awesome_rounded;
 }

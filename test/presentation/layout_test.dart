@@ -7,10 +7,18 @@ import 'package:travel_wrapped/domain/entities/geo_point.dart';
 import 'package:travel_wrapped/domain/entities/home_area.dart';
 import 'package:travel_wrapped/domain/entities/library_scan.dart';
 import 'package:travel_wrapped/domain/entities/located_photo.dart';
+import 'package:travel_wrapped/domain/entities/trip_preferences.dart';
+import 'package:travel_wrapped/domain/usecases/build_journeys.dart';
+import 'package:travel_wrapped/domain/usecases/choose_home.dart';
+import 'package:travel_wrapped/domain/usecases/find_country.dart';
 import 'package:travel_wrapped/domain/usecases/get_country_album.dart';
+import 'package:travel_wrapped/domain/usecases/get_country_outlines.dart';
+import 'package:travel_wrapped/domain/usecases/get_map_details.dart';
 import 'package:travel_wrapped/domain/usecases/get_country_story.dart';
 import 'package:travel_wrapped/domain/usecases/get_latest_scan.dart';
 import 'package:travel_wrapped/domain/usecases/get_photo_thumbnail.dart';
+import 'package:travel_wrapped/domain/usecases/get_pin_photos.dart';
+import 'package:travel_wrapped/domain/usecases/get_place_names.dart';
 import 'package:travel_wrapped/domain/usecases/get_screen_photo.dart';
 import 'package:travel_wrapped/domain/usecases/get_trip_preferences.dart';
 import 'package:travel_wrapped/domain/usecases/get_trips.dart';
@@ -29,6 +37,11 @@ import 'package:travel_wrapped/presentation/features/loading/bloc/loading_state.
 import 'package:travel_wrapped/presentation/features/loading/pages/loading_page.dart';
 import 'package:travel_wrapped/presentation/features/permission/bloc/permission_cubit.dart';
 import 'package:travel_wrapped/presentation/features/permission/pages/permission_page.dart';
+import 'package:travel_wrapped/presentation/features/pick_home/bloc/pick_home_cubit.dart';
+import 'package:travel_wrapped/presentation/features/pick_home/pages/pick_home_page.dart';
+import 'package:travel_wrapped/presentation/features/trip_map/bloc/trip_map_cubit.dart';
+import 'package:travel_wrapped/presentation/features/trip_map/bloc/trip_map_state.dart';
+import 'package:travel_wrapped/presentation/features/trip_map/pages/trip_map_page.dart';
 import 'package:travel_wrapped/presentation/features/welcome/pages/welcome_page.dart';
 import 'package:travel_wrapped/presentation/features/your_countries/bloc/your_countries_cubit.dart';
 import 'package:travel_wrapped/presentation/features/your_countries/pages/your_countries_page.dart';
@@ -92,6 +105,71 @@ FakeScanRepository _scans({bool empty = false}) =>
 GetCountryAlbumUseCase _album() =>
     GetCountryAlbumUseCase(_scans(), FakeStoryEditsRepository());
 
+Widget _yourCountries({
+  bool homeFound = true,
+  TripPreferences prefs = const TripPreferences(),
+}) {
+  final preferences = FakePreferencesRepository()..stored = prefs;
+  final scans = FakeScanRepository()
+    ..saved = homeFound
+        ? _scan
+        : _scan.withSummary(home: null, visits: _scan.visits);
+  final countries = FakeCountryRepository(const {});
+  return BlocProvider(
+    create: (_) => YourCountriesCubit(
+      GetLatestScanUseCase(scans),
+      GetTripPreferencesUseCase(preferences),
+      SaveTripPreferencesUseCase(preferences),
+      GetPhotoThumbnailUseCase(FakePhotoRepository()),
+      ChooseHomeUseCase(preferences, scans, countries),
+      GetCountryOutlinesUseCase(countries),
+    )..load(),
+    child: const YourCountriesPage(),
+  );
+}
+
+Widget _tripMap({bool empty = false, bool focused = false}) {
+  final scans = FakeScanRepository()
+    ..saved = empty
+        ? const LibraryScan(
+            scanned: 0,
+            total: 0,
+            photos: [],
+            home: null,
+            visits: [],
+            photosWithoutLocation: 0,
+            isComplete: true,
+          )
+        : _scan;
+  final prefs = FakePreferencesRepository();
+  return BlocProvider(
+    create: (_) => TripMapCubit(
+      BuildJourneysUseCase(scans, prefs),
+      GetTripsUseCase(scans, prefs, FakeStoryEditsRepository()),
+      GetCountryOutlinesUseCase(FakeCountryRepository(const {})),
+      GetMapDetailsUseCase(FakeMapDetailsRepository()),
+      GetPhotoThumbnailUseCase(FakePhotoRepository()),
+      GetPlaceNamesUseCase(FakePlaceNameRepository(), FakeScanRepository()),
+      GetPinPhotosUseCase(FakePinPhotoRepository()),
+    ),
+    // Loads, then puts the newest trip in focus.
+    child: Builder(
+      builder: (context) {
+        final cubit = context.read<TripMapCubit>();
+        if (cubit.state is TripMapInitial) {
+          cubit.load().then((_) {
+            final state = cubit.state;
+            if (focused && state is TripMapLoaded) {
+              cubit.select(state.journeys.firstOrNull?.id);
+            }
+          });
+        }
+        return const TripMapPage();
+      },
+    ),
+  );
+}
+
 /// Every screen and state worth checking, built fresh per test.
 final Map<String, Widget Function()> _screens = {
   'Welcome': () => const WelcomePage(),
@@ -127,16 +205,26 @@ final Map<String, Widget Function()> _screens = {
     ),
     child: const LoadingPage(),
   ),
-  'Your countries': () {
+  'Your countries – is this home?': () => _yourCountries(),
+  'Your countries – home confirmed': () => _yourCountries(
+    prefs: const TripPreferences(confirmedHome: GeoPoint(0, 0)),
+  ),
+  'Your countries – no home found': () => _yourCountries(homeFound: false),
+  'Your countries – no home': () => _yourCountries(
+    homeFound: false,
+    prefs: const TripPreferences(homeRejected: true),
+  ),
+  'Pick home on map': () {
+    final countries = FakeCountryRepository(const {});
     final prefs = FakePreferencesRepository();
     return BlocProvider(
-      create: (_) => YourCountriesCubit(
+      create: (_) => PickHomeCubit(
+        GetCountryOutlinesUseCase(countries),
         GetLatestScanUseCase(_scans()),
-        GetTripPreferencesUseCase(prefs),
-        SaveTripPreferencesUseCase(prefs),
-        GetPhotoThumbnailUseCase(FakePhotoRepository()),
+        FindCountryUseCase(countries),
+        ChooseHomeUseCase(prefs, _scans(), countries),
       )..load(),
-      child: const YourCountriesPage(),
+      child: const PickHomePage(),
     );
   },
   'Home – trips': () => BlocProvider(
@@ -161,6 +249,9 @@ final Map<String, Widget Function()> _screens = {
     )..load(),
     child: const HomePage(),
   ),
+  'Map – trips': _tripMap,
+  'Map – no trips': () => _tripMap(empty: true),
+  'Map – one trip': () => _tripMap(focused: true),
   'Country story': () => BlocProvider(
     create: (_) => CountryStoryCubit(
       GetCountryStoryUseCase(_album()),

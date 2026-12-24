@@ -37,6 +37,21 @@ class LibraryScan extends Equatable {
   /// Whether every photo has been read.
   final bool isComplete;
 
+  /// Returns a copy with a new [home] and [visits], e.g. after the user
+  /// confirmed or rejected home.
+  LibraryScan withSummary({
+    required HomeArea? home,
+    required List<CountryVisit> visits,
+  }) => LibraryScan(
+    scanned: scanned,
+    total: total,
+    photos: photos,
+    home: home,
+    visits: visits,
+    photosWithoutLocation: photosWithoutLocation,
+    isComplete: isComplete,
+  );
+
   @override
   List<Object?> get props => [
     scanned,

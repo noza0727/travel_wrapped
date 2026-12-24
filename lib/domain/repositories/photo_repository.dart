@@ -16,8 +16,12 @@ abstract class PhotoRepository {
   /// Reads date and location of every photo, one page at a time.
   Stream<Either<Failure, PhotoBatch>> readLibrary();
 
-  /// Loads a small on-device thumbnail for the photo with [photoId].
-  Future<Either<Failure, Uint8List>> thumbnail(String photoId);
+  /// Loads an on-device thumbnail for the photo with [photoId]; [small]
+  /// gives a tiny one (~120 px) for map pins.
+  Future<Either<Failure, Uint8List>> thumbnail(
+    String photoId, {
+    bool small = false,
+  });
 
   /// Loads a screen-sized on-device image of the photo with [photoId].
   Future<Either<Failure, Uint8List>> screenPhoto(String photoId);

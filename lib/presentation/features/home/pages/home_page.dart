@@ -84,7 +84,12 @@ class _TripsBody extends StatelessWidget {
           left: AppSizes.xl,
           right: AppSizes.xl,
           bottom: tabBarBottom,
-          child: const AppTabBar(current: AppTab.trips),
+          child: AppTabBar(
+            current: AppTab.trips,
+            onSelect: (tab) {
+              if (tab == AppTab.map) context.go(AppRoutes.map);
+            },
+          ),
         ),
       ],
     );

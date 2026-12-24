@@ -17,6 +17,7 @@ class AppPill extends StatelessWidget {
       vertical: AppSizes.pillPaddingV,
     ),
     this.compact = false,
+    this.maxLines,
   });
 
   final String label;
@@ -27,6 +28,9 @@ class AppPill extends StatelessWidget {
 
   /// Smaller text, for pills sitting on photo cards.
   final bool compact;
+
+  /// Lines before the label ends in "…"; unlimited when `null`.
+  final int? maxLines;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +44,8 @@ class AppPill extends StatelessWidget {
       ),
       child: Text(
         label,
+        maxLines: maxLines,
+        overflow: maxLines == null ? null : TextOverflow.ellipsis,
         style: (compact ? textTheme.titleSmall : textTheme.titleMedium)
             ?.copyWith(color: textColor),
       ),

@@ -1,15 +1,13 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
-import 'package:travel_wrapped/core/constants/app_icons.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
 import 'package:travel_wrapped/core/constants/app_strings.dart';
-import 'package:travel_wrapped/core/theme/app_shadows.dart';
 import 'package:travel_wrapped/core/theme/app_theme.dart';
 import 'package:travel_wrapped/domain/entities/country_album.dart';
 import 'package:travel_wrapped/domain/usecases/get_country_album.dart';
+import 'package:travel_wrapped/presentation/common/app_back_button.dart';
 import 'package:travel_wrapped/presentation/common/app_error_widget.dart';
 import 'package:travel_wrapped/presentation/common/app_loading_indicator.dart';
 import 'package:travel_wrapped/presentation/common/app_secondary_button.dart';
@@ -151,27 +149,7 @@ class _EditBody extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     return Row(
       children: [
-        Semantics(
-          button: true,
-          label: AppStrings.back,
-          child: GestureDetector(
-            onTap: () => context.pop(),
-            child: Container(
-              width: AppSizes.flagBadgeMd,
-              height: AppSizes.flagBadgeMd,
-              decoration: const BoxDecoration(
-                color: AppColors.surface,
-                shape: BoxShape.circle,
-                boxShadow: AppShadows.badge,
-              ),
-              child: const Icon(
-                AppIcons.back,
-                size: AppSizes.iconMd,
-                color: AppColors.textPrimary,
-              ),
-            ),
-          ),
-        ),
+        const AppBackButton(),
         const SizedBox(width: AppSizes.md),
         Expanded(
           child: Column(

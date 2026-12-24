@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TripPreferencesModel {
 
- bool get includeHome; Map<String, bool> get countryChoices;
+ bool get includeHome; Map<String, bool> get countryChoices; GeoPointModel? get confirmedHome; bool get homeRejected;
 /// Create a copy of TripPreferencesModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $TripPreferencesModelCopyWith<TripPreferencesModel> get copyWith => _$TripPrefer
 @override
 bool operator ==(Object other) {
   final _this = this as TripPreferencesModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TripPreferencesModel&&(identical(other.includeHome, _this.includeHome) || other.includeHome == _this.includeHome)&&const DeepCollectionEquality().equals(other.countryChoices, _this.countryChoices));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TripPreferencesModel&&(identical(other.includeHome, _this.includeHome) || other.includeHome == _this.includeHome)&&const DeepCollectionEquality().equals(other.countryChoices, _this.countryChoices)&&(identical(other.confirmedHome, _this.confirmedHome) || other.confirmedHome == _this.confirmedHome)&&(identical(other.homeRejected, _this.homeRejected) || other.homeRejected == _this.homeRejected));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as TripPreferencesModel;
-  return Object.hash(runtimeType,_this.includeHome,const DeepCollectionEquality().hash(_this.countryChoices));
+  return Object.hash(runtimeType,_this.includeHome,const DeepCollectionEquality().hash(_this.countryChoices),_this.confirmedHome,_this.homeRejected);
 }
 
 @override
 String toString() {
   final _this = this as TripPreferencesModel;
-  return 'TripPreferencesModel(includeHome: ${_this.includeHome}, countryChoices: ${_this.countryChoices})';
+  return 'TripPreferencesModel(includeHome: ${_this.includeHome}, countryChoices: ${_this.countryChoices}, confirmedHome: ${_this.confirmedHome}, homeRejected: ${_this.homeRejected})';
 }
 
 
@@ -54,11 +54,11 @@ abstract mixin class $TripPreferencesModelCopyWith<$Res>  {
   factory $TripPreferencesModelCopyWith(TripPreferencesModel value, $Res Function(TripPreferencesModel) _then) = _$TripPreferencesModelCopyWithImpl;
 @useResult
 $Res call({
- bool includeHome, Map<String, bool> countryChoices
+ bool includeHome, Map<String, bool> countryChoices, GeoPointModel? confirmedHome, bool homeRejected
 });
 
 
-
+$GeoPointModelCopyWith<$Res>? get confirmedHome;
 
 }
 /// @nodoc
@@ -71,14 +71,28 @@ class _$TripPreferencesModelCopyWithImpl<$Res>
 
 /// Create a copy of TripPreferencesModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? includeHome = null,Object? countryChoices = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? includeHome = null,Object? countryChoices = null,Object? confirmedHome = freezed,Object? homeRejected = null,}) {
   return _then(TripPreferencesModel(
 includeHome: null == includeHome ? _self.includeHome : includeHome // ignore: cast_nullable_to_non_nullable
 as bool,countryChoices: null == countryChoices ? _self.countryChoices : countryChoices // ignore: cast_nullable_to_non_nullable
-as Map<String, bool>,
+as Map<String, bool>,confirmedHome: freezed == confirmedHome ? _self.confirmedHome : confirmedHome // ignore: cast_nullable_to_non_nullable
+as GeoPointModel?,homeRejected: null == homeRejected ? _self.homeRejected : homeRejected // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
+/// Create a copy of TripPreferencesModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$GeoPointModelCopyWith<$Res>? get confirmedHome {
+    if (_self.confirmedHome == null) {
+    return null;
+  }
 
+  return $GeoPointModelCopyWith<$Res>(_self.confirmedHome!, (value) {
+    return _then(_self.copyWith(confirmedHome: value));
+  });
+}
 }
 
 
@@ -160,10 +174,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool includeHome,  Map<String, bool> countryChoices)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool includeHome,  Map<String, bool> countryChoices,  GeoPointModel? confirmedHome,  bool homeRejected)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TripPreferencesModel() when $default != null:
-return $default(_that.includeHome,_that.countryChoices);case _:
+return $default(_that.includeHome,_that.countryChoices,_that.confirmedHome,_that.homeRejected);case _:
   return orElse();
 
 }
@@ -181,10 +195,10 @@ return $default(_that.includeHome,_that.countryChoices);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool includeHome,  Map<String, bool> countryChoices)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool includeHome,  Map<String, bool> countryChoices,  GeoPointModel? confirmedHome,  bool homeRejected)  $default,) {final _that = this;
 switch (_that) {
 case _TripPreferencesModel():
-return $default(_that.includeHome,_that.countryChoices);case _:
+return $default(_that.includeHome,_that.countryChoices,_that.confirmedHome,_that.homeRejected);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +215,10 @@ return $default(_that.includeHome,_that.countryChoices);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool includeHome,  Map<String, bool> countryChoices)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool includeHome,  Map<String, bool> countryChoices,  GeoPointModel? confirmedHome,  bool homeRejected)?  $default,) {final _that = this;
 switch (_that) {
 case _TripPreferencesModel() when $default != null:
-return $default(_that.includeHome,_that.countryChoices);case _:
+return $default(_that.includeHome,_that.countryChoices,_that.confirmedHome,_that.homeRejected);case _:
   return null;
 
 }
@@ -216,7 +230,7 @@ return $default(_that.includeHome,_that.countryChoices);case _:
 @JsonSerializable()
 
 class _TripPreferencesModel implements TripPreferencesModel {
-  const _TripPreferencesModel({this.includeHome = false,  Map<String, bool> countryChoices = const <String, bool>{}}): _countryChoices = countryChoices;
+  const _TripPreferencesModel({this.includeHome = false,  Map<String, bool> countryChoices = const <String, bool>{}, this.confirmedHome, this.homeRejected = false}): _countryChoices = countryChoices;
   factory _TripPreferencesModel.fromJson(Map<String, dynamic> json) => _$TripPreferencesModelFromJson(json);
 
 @override@JsonKey() final  bool includeHome;
@@ -227,6 +241,8 @@ class _TripPreferencesModel implements TripPreferencesModel {
   return EqualUnmodifiableMapView(_countryChoices);
 }
 
+@override final  GeoPointModel? confirmedHome;
+@override@JsonKey() final  bool homeRejected;
 
 /// Create a copy of TripPreferencesModel
 /// with the given fields replaced by the non-null parameter values.
@@ -241,18 +257,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TripPreferencesModel&&(identical(other.includeHome, includeHome) || other.includeHome == includeHome)&&const DeepCollectionEquality().equals(other.countryChoices, _countryChoices));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TripPreferencesModel&&(identical(other.includeHome, includeHome) || other.includeHome == includeHome)&&const DeepCollectionEquality().equals(other.countryChoices, _countryChoices)&&(identical(other.confirmedHome, confirmedHome) || other.confirmedHome == confirmedHome)&&(identical(other.homeRejected, homeRejected) || other.homeRejected == homeRejected));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,includeHome,const DeepCollectionEquality().hash(_countryChoices));
+    return Object.hash(runtimeType,includeHome,const DeepCollectionEquality().hash(_countryChoices),confirmedHome,homeRejected);
 }
 
 @override
 String toString() {
-    return 'TripPreferencesModel(includeHome: $includeHome, countryChoices: $countryChoices)';
+    return 'TripPreferencesModel(includeHome: $includeHome, countryChoices: $countryChoices, confirmedHome: $confirmedHome, homeRejected: $homeRejected)';
 }
 
 
@@ -263,11 +279,11 @@ abstract mixin class _$TripPreferencesModelCopyWith<$Res> implements $TripPrefer
   factory _$TripPreferencesModelCopyWith(_TripPreferencesModel value, $Res Function(_TripPreferencesModel) _then) = __$TripPreferencesModelCopyWithImpl;
 @override @useResult
 $Res call({
- bool includeHome, Map<String, bool> countryChoices
+ bool includeHome, Map<String, bool> countryChoices, GeoPointModel? confirmedHome, bool homeRejected
 });
 
 
-
+@override $GeoPointModelCopyWith<$Res>? get confirmedHome;
 
 }
 /// @nodoc
@@ -280,15 +296,29 @@ class __$TripPreferencesModelCopyWithImpl<$Res>
 
 /// Create a copy of TripPreferencesModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? includeHome = null,Object? countryChoices = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? includeHome = null,Object? countryChoices = null,Object? confirmedHome = freezed,Object? homeRejected = null,}) {
   return _then(_TripPreferencesModel(
 includeHome: null == includeHome ? _self.includeHome : includeHome // ignore: cast_nullable_to_non_nullable
 as bool,countryChoices: null == countryChoices ? _self._countryChoices : countryChoices // ignore: cast_nullable_to_non_nullable
-as Map<String, bool>,
+as Map<String, bool>,confirmedHome: freezed == confirmedHome ? _self.confirmedHome : confirmedHome // ignore: cast_nullable_to_non_nullable
+as GeoPointModel?,homeRejected: null == homeRejected ? _self.homeRejected : homeRejected // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
+/// Create a copy of TripPreferencesModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$GeoPointModelCopyWith<$Res>? get confirmedHome {
+    if (_self.confirmedHome == null) {
+    return null;
+  }
 
+  return $GeoPointModelCopyWith<$Res>(_self.confirmedHome!, (value) {
+    return _then(_self.copyWith(confirmedHome: value));
+  });
+}
 }
 
 // dart format on

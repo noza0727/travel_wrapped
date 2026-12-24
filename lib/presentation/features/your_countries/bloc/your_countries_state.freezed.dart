@@ -126,12 +126,12 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( HomeArea? home,  List<CountryVisit> visits,  TripPreferences preferences,  Map<String, Uint8List> thumbnails,  String? notice)?  loaded,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( HomeArea? home,  List<CountryVisit> visits,  TripPreferences preferences,  Map<String, Uint8List> thumbnails,  List<CountryOutline> outlines,  bool savingHome,  String? notice)?  loaded,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case YourCountriesInitial() when initial != null:
 return initial();case YourCountriesLoading() when loading != null:
 return loading();case YourCountriesLoaded() when loaded != null:
-return loaded(_that.home,_that.visits,_that.preferences,_that.thumbnails,_that.notice);case YourCountriesError() when error != null:
+return loaded(_that.home,_that.visits,_that.preferences,_that.thumbnails,_that.outlines,_that.savingHome,_that.notice);case YourCountriesError() when error != null:
 return error(_that.message);case _:
   return orElse();
 
@@ -150,12 +150,12 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( HomeArea? home,  List<CountryVisit> visits,  TripPreferences preferences,  Map<String, Uint8List> thumbnails,  String? notice)  loaded,required TResult Function( String message)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( HomeArea? home,  List<CountryVisit> visits,  TripPreferences preferences,  Map<String, Uint8List> thumbnails,  List<CountryOutline> outlines,  bool savingHome,  String? notice)  loaded,required TResult Function( String message)  error,}) {final _that = this;
 switch (_that) {
 case YourCountriesInitial():
 return initial();case YourCountriesLoading():
 return loading();case YourCountriesLoaded():
-return loaded(_that.home,_that.visits,_that.preferences,_that.thumbnails,_that.notice);case YourCountriesError():
+return loaded(_that.home,_that.visits,_that.preferences,_that.thumbnails,_that.outlines,_that.savingHome,_that.notice);case YourCountriesError():
 return error(_that.message);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -170,12 +170,12 @@ return error(_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( HomeArea? home,  List<CountryVisit> visits,  TripPreferences preferences,  Map<String, Uint8List> thumbnails,  String? notice)?  loaded,TResult? Function( String message)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( HomeArea? home,  List<CountryVisit> visits,  TripPreferences preferences,  Map<String, Uint8List> thumbnails,  List<CountryOutline> outlines,  bool savingHome,  String? notice)?  loaded,TResult? Function( String message)?  error,}) {final _that = this;
 switch (_that) {
 case YourCountriesInitial() when initial != null:
 return initial();case YourCountriesLoading() when loading != null:
 return loading();case YourCountriesLoaded() when loaded != null:
-return loaded(_that.home,_that.visits,_that.preferences,_that.thumbnails,_that.notice);case YourCountriesError() when error != null:
+return loaded(_that.home,_that.visits,_that.preferences,_that.thumbnails,_that.outlines,_that.savingHome,_that.notice);case YourCountriesError() when error != null:
 return error(_that.message);case _:
   return null;
 
@@ -252,7 +252,7 @@ String toString() {
 
 
 class YourCountriesLoaded implements YourCountriesState {
-  const YourCountriesLoaded({required this.home, required  List<CountryVisit> visits, required this.preferences, required  Map<String, Uint8List> thumbnails, this.notice}): _visits = visits,_thumbnails = thumbnails;
+  const YourCountriesLoaded({required this.home, required  List<CountryVisit> visits, required this.preferences, required  Map<String, Uint8List> thumbnails,  List<CountryOutline> outlines = const <CountryOutline>[], this.savingHome = false, this.notice}): _visits = visits,_thumbnails = thumbnails,_outlines = outlines;
   
 
  final  HomeArea? home;
@@ -273,6 +273,17 @@ class YourCountriesLoaded implements YourCountriesState {
   return EqualUnmodifiableMapView(_thumbnails);
 }
 
+/// Country borders for the small map around home; empty until loaded.
+ final  List<CountryOutline> _outlines;
+/// Country borders for the small map around home; empty until loaded.
+@JsonKey() List<CountryOutline> get outlines {
+  if (_outlines is EqualUnmodifiableListView) return _outlines;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_outlines);
+}
+
+/// Whether a home choice is being saved.
+@JsonKey() final  bool savingHome;
 /// One-off message for a snackbar, e.g. when saving failed.
  final  String? notice;
 
@@ -286,18 +297,18 @@ $YourCountriesLoadedCopyWith<YourCountriesLoaded> get copyWith => _$YourCountrie
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is YourCountriesLoaded&&(identical(other.home, home) || other.home == home)&&const DeepCollectionEquality().equals(other.visits, _visits)&&(identical(other.preferences, preferences) || other.preferences == preferences)&&const DeepCollectionEquality().equals(other.thumbnails, _thumbnails)&&(identical(other.notice, notice) || other.notice == notice));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is YourCountriesLoaded&&(identical(other.home, home) || other.home == home)&&const DeepCollectionEquality().equals(other.visits, _visits)&&(identical(other.preferences, preferences) || other.preferences == preferences)&&const DeepCollectionEquality().equals(other.thumbnails, _thumbnails)&&const DeepCollectionEquality().equals(other.outlines, _outlines)&&(identical(other.savingHome, savingHome) || other.savingHome == savingHome)&&(identical(other.notice, notice) || other.notice == notice));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,home,const DeepCollectionEquality().hash(_visits),preferences,const DeepCollectionEquality().hash(_thumbnails),notice);
+    return Object.hash(runtimeType,home,const DeepCollectionEquality().hash(_visits),preferences,const DeepCollectionEquality().hash(_thumbnails),const DeepCollectionEquality().hash(_outlines),savingHome,notice);
 }
 
 @override
 String toString() {
-    return 'YourCountriesState.loaded(home: $home, visits: $visits, preferences: $preferences, thumbnails: $thumbnails, notice: $notice)';
+    return 'YourCountriesState.loaded(home: $home, visits: $visits, preferences: $preferences, thumbnails: $thumbnails, outlines: $outlines, savingHome: $savingHome, notice: $notice)';
 }
 
 
@@ -308,7 +319,7 @@ abstract mixin class $YourCountriesLoadedCopyWith<$Res> implements $YourCountrie
   factory $YourCountriesLoadedCopyWith(YourCountriesLoaded value, $Res Function(YourCountriesLoaded) _then) = _$YourCountriesLoadedCopyWithImpl;
 @useResult
 $Res call({
- HomeArea? home, List<CountryVisit> visits, TripPreferences preferences, Map<String, Uint8List> thumbnails, String? notice
+ HomeArea? home, List<CountryVisit> visits, TripPreferences preferences, Map<String, Uint8List> thumbnails, List<CountryOutline> outlines, bool savingHome, String? notice
 });
 
 
@@ -325,13 +336,15 @@ class _$YourCountriesLoadedCopyWithImpl<$Res>
 
 /// Create a copy of YourCountriesState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? home = freezed,Object? visits = null,Object? preferences = null,Object? thumbnails = null,Object? notice = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? home = freezed,Object? visits = null,Object? preferences = null,Object? thumbnails = null,Object? outlines = null,Object? savingHome = null,Object? notice = freezed,}) {
   return _then(YourCountriesLoaded(
 home: freezed == home ? _self.home : home // ignore: cast_nullable_to_non_nullable
 as HomeArea?,visits: null == visits ? _self._visits : visits // ignore: cast_nullable_to_non_nullable
 as List<CountryVisit>,preferences: null == preferences ? _self.preferences : preferences // ignore: cast_nullable_to_non_nullable
 as TripPreferences,thumbnails: null == thumbnails ? _self._thumbnails : thumbnails // ignore: cast_nullable_to_non_nullable
-as Map<String, Uint8List>,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
+as Map<String, Uint8List>,outlines: null == outlines ? _self._outlines : outlines // ignore: cast_nullable_to_non_nullable
+as List<CountryOutline>,savingHome: null == savingHome ? _self.savingHome : savingHome // ignore: cast_nullable_to_non_nullable
+as bool,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

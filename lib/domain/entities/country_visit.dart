@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:travel_wrapped/core/config/trip_rules.dart';
 import 'package:travel_wrapped/domain/entities/country.dart';
 
 /// Everything the scan learned about one visited country (away from home).
@@ -13,10 +14,6 @@ class CountryVisit extends Equatable {
     required this.coverPhotoId,
   });
 
-  /// A stop this short is probably a layover, not a trip.
-  static const layoverMaxDays = 1;
-  static const layoverMaxPhotos = 5;
-
   final Country country;
   final int photoCount;
 
@@ -30,7 +27,8 @@ class CountryVisit extends Equatable {
 
   /// Whether this looks like an airport stop rather than a real visit.
   bool get looksLikeLayover =>
-      dayCount <= layoverMaxDays && photoCount <= layoverMaxPhotos;
+      dayCount <= TripRules.current.layoverMaxDays &&
+      photoCount <= TripRules.current.layoverMaxPhotos;
 
   /// Returns a copy with [id] as the cover photo.
   CountryVisit withCover(String id) => CountryVisit(

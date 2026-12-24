@@ -40,4 +40,33 @@ void main() {
       'Dec 28, 2025 – Jan 3, 2026',
     );
   });
+
+  test('trip in focus: pill, dates and short ranges', () {
+    expect(
+      AppStrings.tripPill('Thailand', DateTime(2025, 3, 4)),
+      'Thailand · Mar 2025',
+    );
+    expect(
+      AppStrings.tripDates(DateTime(2025, 3), DateTime(2025, 3, 20), 20),
+      'Mar 1 – 20, 2025 · 20 days',
+    );
+    expect(
+      AppStrings.shortDateRange(DateTime(2025, 3), DateTime(2025, 3, 1, 9)),
+      'Mar 1',
+    );
+    expect(
+      AppStrings.shortDateRange(DateTime(2025, 3), DateTime(2025, 3, 4)),
+      'Mar 1–4',
+    );
+    expect(
+      AppStrings.shortDateRange(DateTime(2025, 2, 27), DateTime(2025, 3, 3)),
+      'Feb 27 – Mar 3',
+    );
+    expect(
+      AppStrings.galleryMeta(DateTime(2025, 3), DateTime(2025, 3, 4), 12),
+      'Mar 1–4 · 12 photos',
+    );
+    expect(AppStrings.countriesLabel(1), 'country');
+    expect(AppStrings.placesLabel(6), 'places');
+  });
 }
