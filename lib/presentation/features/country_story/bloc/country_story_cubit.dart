@@ -28,7 +28,7 @@ class CountryStoryCubit extends Cubit<CountryStoryState> {
     final result = await _getStory(CountryCodeParams(code));
     if (isClosed) return;
     await result.fold(
-      (failure) async => emit(CountryStoryState.error(failure.message)),
+      (failure) async => emit(CountryStoryState.error(failure)),
       (story) async {
         emit(
           CountryStoryState.playing(

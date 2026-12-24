@@ -6,6 +6,7 @@ import 'package:travel_wrapped/domain/entities/geo_point.dart';
 import 'package:travel_wrapped/domain/entities/journey.dart';
 import 'package:travel_wrapped/domain/entities/journey_stop.dart';
 import 'package:travel_wrapped/domain/entities/map_details.dart';
+import 'package:travel_wrapped/core/errors/failures.dart';
 
 part 'trip_map_state.freezed.dart';
 
@@ -44,7 +45,7 @@ sealed class TripMapState with _$TripMapState {
     /// Place names by stop center, looked up as pins show.
     @Default({}) Map<GeoPoint, String> placeNames,
   }) = TripMapLoaded;
-  const factory TripMapState.error(String message) = TripMapError;
+  const factory TripMapState.error(Failure failure) = TripMapError;
 }
 
 /// Derived values for the Map tab.

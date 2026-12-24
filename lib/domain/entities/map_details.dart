@@ -15,9 +15,15 @@ class MapLabel extends Equatable {
     required this.minZoom,
     required this.kind,
     this.countryCode,
+    this.nameRu,
   });
 
+  /// English name.
   final String name;
+
+  /// Russian name of a city, sea or lake, if known. Countries are
+  /// translated by [countryCode] instead.
+  final String? nameRu;
 
   /// Where the name is centered (cities: where the dot is).
   final GeoPoint point;

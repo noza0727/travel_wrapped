@@ -3,6 +3,8 @@ import 'dart:typed_data';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/map_sizes.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
+import 'package:travel_wrapped/core/l10n/app_localizations.dart';
 import 'package:travel_wrapped/domain/entities/geo_point.dart';
 import 'package:travel_wrapped/domain/entities/journey.dart';
 import 'package:travel_wrapped/domain/entities/journey_leg.dart';
@@ -61,6 +63,7 @@ class TripPinsLayer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final camera = MapCamera.of(context);
     final focus = selected;
     final size = focus == null ? MapSizes.pin : MapSizes.focusPin;
@@ -73,7 +76,7 @@ class TripPinsLayer extends StatelessWidget {
     final labels = placePinLabels(
       [
         for (final p in pins)
-          (at: p.at, name: PlaceLabel.of(p.stop, placeNames)),
+          (at: p.at, name: PlaceLabel.of(p.stop, placeNames, l10n)),
       ],
       screen: camera.size,
       style: Theme.of(context).textTheme.labelSmall,
@@ -88,21 +91,28 @@ class TripPinsLayer extends StatelessWidget {
     return SizedBox.expand(
       child: Stack(
         children: [
-          for (final pin in others.reversed) _buildFaded(pin),
+          for (final pin in others.reversed) _buildFaded(l10n, pin),
           for (final (i, pin) in pins.indexed.toList().reversed)
-            ..._buildPin(pin, labels[i], size, highlighted: pin == picked),
+            ..._buildPin(
+              l10n,
+              pin,
+              labels[i],
+              size,
+              highlighted: pin == picked,
+            ),
         ],
       ),
     );
   }
 
   List<Widget> _buildPin(
+    AppLocalizations l10n,
     MapPin pin,
     PlacedLabel? label,
     double size, {
     required bool highlighted,
   }) {
-    final name = PlaceLabel.of(pin.stop, placeNames);
+    final name = PlaceLabel.of(pin.stop, placeNames, l10n);
     void tap() =>
         selected == null ? onSelect(pin.journey.id) : onPlace(pin.stop);
     return [
@@ -165,13 +175,13 @@ class TripPinsLayer extends StatelessWidget {
         pin,
   ];
 
-  Widget _buildFaded(MapPin pin) => Positioned(
+  Widget _buildFaded(AppLocalizations l10n, MapPin pin) => Positioned(
     left: pin.at.dx - MapSizes.pin / 2,
     top: pin.at.dy - MapSizes.pin / 2,
     child: Opacity(
       opacity: MapSizes.fadedPinOpacity,
       child: TripPin(
-        name: PlaceLabel.of(pin.stop, placeNames),
+        name: PlaceLabel.of(pin.stop, placeNames, l10n),
         ring: pin.ring,
         photo: thumbnails[pin.stop.pinPhotoId],
         stacked: pin.stackedId == null

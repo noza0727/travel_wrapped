@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_icons.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/presentation/common/photo_round_button.dart';
 import 'package:travel_wrapped/presentation/features/photo_viewer/bloc/photo_viewer_cubit.dart';
 
@@ -18,7 +18,7 @@ class ViewerPinButton extends StatelessWidget {
     });
     return PhotoRoundButton(
       icon: isPin ? AppIcons.pin : AppIcons.pinOutline,
-      label: isPin ? AppStrings.onTheMap : AppStrings.usePinPhoto,
+      label: isPin ? context.l10n.onTheMap : context.l10n.usePinPhoto,
       onTap: isPin
           ? () {}
           : () => context.read<PhotoViewerCubit>().usePinPhoto(),

@@ -19,7 +19,7 @@ mixin _$PhotoViewerState {
  List<String> get photoIds;/// The photo on screen.
  int get index;/// The photo the place shows on the map.
  String get pinPhotoId;/// A one-off message, e.g. after the pin photo changed.
- String? get notice;/// Screen-sized images loaded so far, by photo ID.
+ AppNotice? get notice;/// Screen-sized images loaded so far, by photo ID.
  Map<String, Uint8List> get images;/// Photos that couldn't be loaded (e.g. deleted from the gallery).
  Set<String> get failed;
 /// Create a copy of PhotoViewerState
@@ -57,7 +57,7 @@ abstract mixin class $PhotoViewerStateCopyWith<$Res>  {
   factory $PhotoViewerStateCopyWith(PhotoViewerState value, $Res Function(PhotoViewerState) _then) = _$PhotoViewerStateCopyWithImpl;
 @useResult
 $Res call({
- List<String> photoIds, int index, String pinPhotoId, String? notice, Map<String, Uint8List> images, Set<String> failed
+ List<String> photoIds, int index, String pinPhotoId, AppNotice? notice, Map<String, Uint8List> images, Set<String> failed
 });
 
 
@@ -80,7 +80,7 @@ photoIds: null == photoIds ? _self.photoIds : photoIds // ignore: cast_nullable_
 as List<String>,index: null == index ? _self.index : index // ignore: cast_nullable_to_non_nullable
 as int,pinPhotoId: null == pinPhotoId ? _self.pinPhotoId : pinPhotoId // ignore: cast_nullable_to_non_nullable
 as String,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
-as String?,images: null == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
+as AppNotice?,images: null == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
 as Map<String, Uint8List>,failed: null == failed ? _self.failed : failed // ignore: cast_nullable_to_non_nullable
 as Set<String>,
   ));
@@ -164,7 +164,7 @@ return showing(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( List<String> photoIds,  int index,  String pinPhotoId,  String? notice,  Map<String, Uint8List> images,  Set<String> failed)?  showing,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( List<String> photoIds,  int index,  String pinPhotoId,  AppNotice? notice,  Map<String, Uint8List> images,  Set<String> failed)?  showing,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case PhotoViewerShowing() when showing != null:
 return showing(_that.photoIds,_that.index,_that.pinPhotoId,_that.notice,_that.images,_that.failed);case _:
@@ -185,7 +185,7 @@ return showing(_that.photoIds,_that.index,_that.pinPhotoId,_that.notice,_that.im
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( List<String> photoIds,  int index,  String pinPhotoId,  String? notice,  Map<String, Uint8List> images,  Set<String> failed)  showing,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( List<String> photoIds,  int index,  String pinPhotoId,  AppNotice? notice,  Map<String, Uint8List> images,  Set<String> failed)  showing,}) {final _that = this;
 switch (_that) {
 case PhotoViewerShowing():
 return showing(_that.photoIds,_that.index,_that.pinPhotoId,_that.notice,_that.images,_that.failed);}
@@ -202,7 +202,7 @@ return showing(_that.photoIds,_that.index,_that.pinPhotoId,_that.notice,_that.im
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( List<String> photoIds,  int index,  String pinPhotoId,  String? notice,  Map<String, Uint8List> images,  Set<String> failed)?  showing,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( List<String> photoIds,  int index,  String pinPhotoId,  AppNotice? notice,  Map<String, Uint8List> images,  Set<String> failed)?  showing,}) {final _that = this;
 switch (_that) {
 case PhotoViewerShowing() when showing != null:
 return showing(_that.photoIds,_that.index,_that.pinPhotoId,_that.notice,_that.images,_that.failed);case _:
@@ -234,7 +234,7 @@ class PhotoViewerShowing implements PhotoViewerState {
 /// The photo the place shows on the map.
 @override final  String pinPhotoId;
 /// A one-off message, e.g. after the pin photo changed.
-@override final  String? notice;
+@override final  AppNotice? notice;
 /// Screen-sized images loaded so far, by photo ID.
  final  Map<String, Uint8List> _images;
 /// Screen-sized images loaded so far, by photo ID.
@@ -286,7 +286,7 @@ abstract mixin class $PhotoViewerShowingCopyWith<$Res> implements $PhotoViewerSt
   factory $PhotoViewerShowingCopyWith(PhotoViewerShowing value, $Res Function(PhotoViewerShowing) _then) = _$PhotoViewerShowingCopyWithImpl;
 @override @useResult
 $Res call({
- List<String> photoIds, int index, String pinPhotoId, String? notice, Map<String, Uint8List> images, Set<String> failed
+ List<String> photoIds, int index, String pinPhotoId, AppNotice? notice, Map<String, Uint8List> images, Set<String> failed
 });
 
 
@@ -309,7 +309,7 @@ photoIds: null == photoIds ? _self._photoIds : photoIds // ignore: cast_nullable
 as List<String>,index: null == index ? _self.index : index // ignore: cast_nullable_to_non_nullable
 as int,pinPhotoId: null == pinPhotoId ? _self.pinPhotoId : pinPhotoId // ignore: cast_nullable_to_non_nullable
 as String,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
-as String?,images: null == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
+as AppNotice?,images: null == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
 as Map<String, Uint8List>,failed: null == failed ? _self._failed : failed // ignore: cast_nullable_to_non_nullable
 as Set<String>,
   ));

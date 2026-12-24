@@ -4,10 +4,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/core/theme/app_theme.dart';
 import 'package:travel_wrapped/presentation/common/app_back_button.dart';
 import 'package:travel_wrapped/presentation/common/app_error_widget.dart';
 import 'package:travel_wrapped/presentation/common/app_loading_indicator.dart';
+import 'package:travel_wrapped/presentation/common/localized_names.dart';
 import 'package:travel_wrapped/presentation/features/pick_home/bloc/pick_home_cubit.dart';
 import 'package:travel_wrapped/presentation/features/pick_home/bloc/pick_home_state.dart';
 import 'package:travel_wrapped/presentation/features/pick_home/widgets/pick_home_map.dart';
@@ -32,7 +34,9 @@ class PickHomePage extends StatelessWidget {
               case PickHomeReady(:final notice?):
                 ScaffoldMessenger.of(context)
                   ..hideCurrentSnackBar()
-                  ..showSnackBar(SnackBar(content: Text(notice)));
+                  ..showSnackBar(
+                    SnackBar(content: Text(notice.text(context.l10n))),
+                  );
               case _:
                 break;
             }
@@ -62,8 +66,8 @@ class PickHomePage extends StatelessWidget {
       switch (state) {
         PickHomeInitial() || PickHomeSaved() => const SizedBox.shrink(),
         PickHomeLoading() => const AppLoadingIndicator(),
-        PickHomeError(:final message) => AppErrorWidget(
-          message: message,
+        PickHomeError(:final failure) => AppErrorWidget(
+          message: failure.text(context.l10n),
           onRetry: () => context.read<PickHomeCubit>().load(),
         ),
         final PickHomeReady ready => Column(

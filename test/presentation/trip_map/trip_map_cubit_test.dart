@@ -13,11 +13,13 @@ import 'package:travel_wrapped/domain/usecases/get_photo_thumbnail.dart';
 import 'package:travel_wrapped/domain/usecases/get_pin_photos.dart';
 import 'package:travel_wrapped/domain/usecases/get_place_names.dart';
 import 'package:travel_wrapped/domain/usecases/get_trips.dart';
+import 'package:travel_wrapped/presentation/common/localized_names.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/bloc/trip_map_cubit.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/bloc/trip_map_state.dart';
 
 import '../../fakes/fake_repositories.dart';
 import '../../helpers/journey_fixtures.dart';
+import '../../helpers/l10n.dart';
 
 /// Records which thumbnails were asked for, and at what size.
 class _CountingPhotos extends FakePhotoRepository {
@@ -105,7 +107,7 @@ void main() {
     await cubit.load();
 
     final state = cubit.state as TripMapLoaded;
-    expect(state.journeys.map((j) => j.title), [
+    expect(state.journeys.map((j) => j.titleIn(en)), [
       'Malaysia & Thailand',
       'Thailand',
     ]);

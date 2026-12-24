@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/map_sizes.dart';
+import 'package:travel_wrapped/core/l10n/app_localizations.dart';
 import 'package:travel_wrapped/domain/entities/map_details.dart';
+import 'package:travel_wrapped/presentation/common/localized_names.dart';
 
 /// Laid-out text of one map name: a halo under the letters, so names read
 /// over borders and rivers.
@@ -27,18 +29,22 @@ class LabelText {
 /// The look of each kind of map name, from the app's text theme: quiet
 /// atlas colors, so trips stay the focus. Visited countries are bolder.
 class MapLabelStyles {
-  MapLabelStyles(TextTheme theme, this.scaler)
+  MapLabelStyles(TextTheme theme, this.scaler, this.l10n)
     : _base = theme.labelSmall ?? const TextStyle();
 
   final TextStyle _base;
   final TextScaler scaler;
 
+  /// The language names are written in.
+  final AppLocalizations l10n;
+
   /// Lays out [label]'s name. Dispose the result when done.
   LabelText layout(MapLabel label, {required bool visited}) {
     final style = _style(label.kind, visited: visited);
+    final name = label.nameIn(l10n);
     final text = switch (label.kind) {
-      MapLabelKind.country || MapLabelKind.ocean => label.name.toUpperCase(),
-      _ => label.name,
+      MapLabelKind.country || MapLabelKind.ocean => name.toUpperCase(),
+      _ => name,
     };
     final halo = style.copyWith(
       color: null,

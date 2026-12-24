@@ -1,5 +1,7 @@
+import 'package:travel_wrapped/core/l10n/app_localizations.dart';
 import 'package:travel_wrapped/domain/entities/geo_point.dart';
 import 'package:travel_wrapped/domain/entities/journey_stop.dart';
+import 'package:travel_wrapped/presentation/common/localized_names.dart';
 
 /// The name shown for a stop on the map.
 ///
@@ -10,6 +12,9 @@ class PlaceLabel {
   PlaceLabel._();
 
   /// Name of [stop] for pins and lists.
-  static String of(JourneyStop stop, Map<GeoPoint, String> names) =>
-      names[stop.center] ?? stop.country.name;
+  static String of(
+    JourneyStop stop,
+    Map<GeoPoint, String> names,
+    AppLocalizations l10n,
+  ) => names[stop.center] ?? stop.country.nameIn(l10n);
 }

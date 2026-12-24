@@ -1,12 +1,12 @@
 import 'dart:typed_data';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
 import 'package:travel_wrapped/domain/entities/pin_photo_choices.dart';
 import 'package:travel_wrapped/domain/usecases/get_photo_thumbnail.dart';
 import 'package:travel_wrapped/domain/usecases/get_pin_photos.dart';
 import 'package:travel_wrapped/domain/usecases/set_pin_photo.dart';
 import 'package:travel_wrapped/domain/usecases/usecase.dart';
+import 'package:travel_wrapped/presentation/common/app_notice.dart';
 import 'package:travel_wrapped/presentation/features/place_gallery/bloc/place_gallery_state.dart';
 
 /// Holds a place's photos for its gallery grid, loads each grid thumbnail
@@ -42,21 +42,21 @@ class PlaceGalleryCubit extends Cubit<PlaceGalleryState> {
 
   /// Shows [photoId] on this place's map pin.
   Future<void> usePinPhoto(String photoId) =>
-      _save(photoId, AppStrings.pinPhotoSet);
+      _save(photoId, AppNotice.pinPhotoSet);
 
   /// Goes back to the automatically picked pin photo.
-  Future<void> useAutomatic() => _save(null, AppStrings.pinPhotoAutomatic);
+  Future<void> useAutomatic() => _save(null, AppNotice.pinPhotoAutomatic);
 
-  Future<void> _save(String? photoId, String done) async {
+  Future<void> _save(String? photoId, AppNotice done) async {
     final result = await _setPin(SetPinPhotoParams(state.photoIds, photoId));
     if (isClosed) return;
     result.fold(
-      (_) => emit(state.copyWith(notice: AppStrings.pinPhotoSaveFailed)),
+      (_) => emit(state.copyWith(notice: AppNotice.pinPhotoSaveFailed)),
       (choices) => _showPin(choices, notice: done),
     );
   }
 
-  void _showPin(PinPhotoChoices choices, {required String? notice}) {
+  void _showPin(PinPhotoChoices choices, {required AppNotice? notice}) {
     final chosen = choices.forPlace(state.photoIds);
     final pinId = chosen ?? _automaticId;
     // The header photo may be far down the grid, so load it now.

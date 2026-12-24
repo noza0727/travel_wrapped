@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/presentation/common/app_notice.dart';
 import 'package:travel_wrapped/domain/entities/country.dart';
 import 'package:travel_wrapped/domain/entities/geo_point.dart';
 import 'package:travel_wrapped/domain/entities/library_scan.dart';
@@ -117,6 +117,6 @@ void main() {
     await cubit.setCover('d9');
     final state = cubit.state as EditStoryLoaded;
     expect(state.album, before);
-    expect(state.notice, AppStrings.saveFailed);
+    expect(state.notice, AppNotice.saveFailed);
   });
 }

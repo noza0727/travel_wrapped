@@ -1,12 +1,12 @@
 import 'dart:typed_data';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
 import 'package:travel_wrapped/domain/entities/story_edits.dart';
 import 'package:travel_wrapped/domain/usecases/get_country_album.dart';
 import 'package:travel_wrapped/domain/usecases/get_photo_thumbnail.dart';
 import 'package:travel_wrapped/domain/usecases/get_screen_photo.dart';
 import 'package:travel_wrapped/domain/usecases/save_story_edits.dart';
+import 'package:travel_wrapped/presentation/common/app_notice.dart';
 import 'package:travel_wrapped/presentation/features/edit_story/bloc/edit_story_state.dart';
 
 /// Changes one country's cover and story photos, saving every change.
@@ -34,7 +34,7 @@ class EditStoryCubit extends Cubit<EditStoryState> {
     final result = await _getAlbum(CountryCodeParams(code));
     if (isClosed) return;
     result.fold(
-      (failure) => emit(EditStoryState.error(failure.message)),
+      (failure) => emit(EditStoryState.error(failure)),
       (album) =>
           emit(EditStoryState.loaded(album: album, thumbnails: const {})),
     );
@@ -115,7 +115,7 @@ class EditStoryCubit extends Cubit<EditStoryState> {
     final saved = await _saveEdits(SaveStoryEditsParams(_code, next));
     if (isClosed) return;
     if (saved.isLeft()) {
-      emit(s.copyWith(notice: AppStrings.saveFailed));
+      emit(s.copyWith(notice: AppNotice.saveFailed));
       return;
     }
     final album = await _getAlbum(CountryCodeParams(_code));
@@ -123,7 +123,7 @@ class EditStoryCubit extends Cubit<EditStoryState> {
     final latest = state;
     if (latest is! EditStoryLoaded) return;
     album.fold(
-      (failure) => emit(latest.copyWith(notice: failure.message)),
+      (failure) => emit(latest.copyWith(notice: AppNotice.tripsNotLoaded)),
       (a) => emit(latest.copyWith(album: a, notice: null)),
     );
   }

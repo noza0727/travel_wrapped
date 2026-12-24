@@ -126,13 +126,13 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<Journey> journeys,  List<CountryOutline> outlines,  Set<String> visitedCodes,  MapDetails details,  JourneySort sort,  String? selectedId,  int? placeIndex,  Map<String, Uint8List> thumbnails,  Map<GeoPoint, String> placeNames)?  loaded,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<Journey> journeys,  List<CountryOutline> outlines,  Set<String> visitedCodes,  MapDetails details,  JourneySort sort,  String? selectedId,  int? placeIndex,  Map<String, Uint8List> thumbnails,  Map<GeoPoint, String> placeNames)?  loaded,TResult Function( Failure failure)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case TripMapInitial() when initial != null:
 return initial();case TripMapLoading() when loading != null:
 return loading();case TripMapLoaded() when loaded != null:
 return loaded(_that.journeys,_that.outlines,_that.visitedCodes,_that.details,_that.sort,_that.selectedId,_that.placeIndex,_that.thumbnails,_that.placeNames);case TripMapError() when error != null:
-return error(_that.message);case _:
+return error(_that.failure);case _:
   return orElse();
 
 }
@@ -150,13 +150,13 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<Journey> journeys,  List<CountryOutline> outlines,  Set<String> visitedCodes,  MapDetails details,  JourneySort sort,  String? selectedId,  int? placeIndex,  Map<String, Uint8List> thumbnails,  Map<GeoPoint, String> placeNames)  loaded,required TResult Function( String message)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<Journey> journeys,  List<CountryOutline> outlines,  Set<String> visitedCodes,  MapDetails details,  JourneySort sort,  String? selectedId,  int? placeIndex,  Map<String, Uint8List> thumbnails,  Map<GeoPoint, String> placeNames)  loaded,required TResult Function( Failure failure)  error,}) {final _that = this;
 switch (_that) {
 case TripMapInitial():
 return initial();case TripMapLoading():
 return loading();case TripMapLoaded():
 return loaded(_that.journeys,_that.outlines,_that.visitedCodes,_that.details,_that.sort,_that.selectedId,_that.placeIndex,_that.thumbnails,_that.placeNames);case TripMapError():
-return error(_that.message);}
+return error(_that.failure);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -170,13 +170,13 @@ return error(_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<Journey> journeys,  List<CountryOutline> outlines,  Set<String> visitedCodes,  MapDetails details,  JourneySort sort,  String? selectedId,  int? placeIndex,  Map<String, Uint8List> thumbnails,  Map<GeoPoint, String> placeNames)?  loaded,TResult? Function( String message)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<Journey> journeys,  List<CountryOutline> outlines,  Set<String> visitedCodes,  MapDetails details,  JourneySort sort,  String? selectedId,  int? placeIndex,  Map<String, Uint8List> thumbnails,  Map<GeoPoint, String> placeNames)?  loaded,TResult? Function( Failure failure)?  error,}) {final _that = this;
 switch (_that) {
 case TripMapInitial() when initial != null:
 return initial();case TripMapLoading() when loading != null:
 return loading();case TripMapLoaded() when loaded != null:
 return loaded(_that.journeys,_that.outlines,_that.visitedCodes,_that.details,_that.sort,_that.selectedId,_that.placeIndex,_that.thumbnails,_that.placeNames);case TripMapError() when error != null:
-return error(_that.message);case _:
+return error(_that.failure);case _:
   return null;
 
 }
@@ -380,10 +380,10 @@ as Map<GeoPoint, String>,
 
 
 class TripMapError implements TripMapState {
-  const TripMapError(this.message);
+  const TripMapError(this.failure);
   
 
- final  String message;
+ final  Failure failure;
 
 /// Create a copy of TripMapState
 /// with the given fields replaced by the non-null parameter values.
@@ -395,18 +395,18 @@ $TripMapErrorCopyWith<TripMapError> get copyWith => _$TripMapErrorCopyWithImpl<T
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is TripMapError&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is TripMapError&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,message);
+    return Object.hash(runtimeType,failure);
 }
 
 @override
 String toString() {
-    return 'TripMapState.error(message: $message)';
+    return 'TripMapState.error(failure: $failure)';
 }
 
 
@@ -417,7 +417,7 @@ abstract mixin class $TripMapErrorCopyWith<$Res> implements $TripMapStateCopyWit
   factory $TripMapErrorCopyWith(TripMapError value, $Res Function(TripMapError) _then) = _$TripMapErrorCopyWithImpl;
 @useResult
 $Res call({
- String message
+ Failure failure
 });
 
 
@@ -434,10 +434,10 @@ class _$TripMapErrorCopyWithImpl<$Res>
 
 /// Create a copy of TripMapState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? failure = null,}) {
   return _then(TripMapError(
-null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String,
+null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as Failure,
   ));
 }
 

@@ -120,7 +120,6 @@ class BuildJourneysUseCase implements UseCase<List<Journey>, NoParams> {
       legs: legs,
       distanceKm: legs.fold(0, (sum, leg) => sum + leg.distanceKm),
       countries: countries,
-      title: Journey.titleFor(countries),
     );
   }
 

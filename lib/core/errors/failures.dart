@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 /// Base failure returned by repositories inside `Left`.
-abstract class Failure extends Equatable {
+sealed class Failure extends Equatable {
   const Failure(this.message);
 
   final String message;
@@ -23,4 +23,9 @@ class GeoDataFailure extends Failure {
 /// Reading or writing locally stored data failed.
 class CacheFailure extends Failure {
   const CacheFailure(super.message);
+}
+
+/// A country has no photos taken away from home.
+class NoCountryPhotosFailure extends Failure {
+  const NoCountryPhotosFailure() : super('No photos for this country');
 }

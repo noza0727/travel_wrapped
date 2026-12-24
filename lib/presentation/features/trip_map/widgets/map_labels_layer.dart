@@ -2,6 +2,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/map_sizes.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/domain/entities/geo_point.dart';
 import 'package:travel_wrapped/domain/entities/map_details.dart';
 import 'package:travel_wrapped/presentation/common/country_polygons.dart';
@@ -35,7 +36,7 @@ class MapLabelsLayer extends StatefulWidget {
 
 class _MapLabelsLayerState extends State<MapLabelsLayer> {
   /// Laid-out names, kept while the map moves. Cleared when the text
-  /// size changes, or when it grows past [_maxCached].
+  /// size or the language changes, or when it grows past [_maxCached].
   final _texts = <(MapLabel, bool), LabelText>{};
   static const _maxCached = 1500;
   MapLabelStyles? _styles;
@@ -71,9 +72,12 @@ class _MapLabelsLayerState extends State<MapLabelsLayer> {
   Widget build(BuildContext context) {
     final camera = MapCamera.of(context);
     final scaler = MediaQuery.textScalerOf(context);
-    if (_styles?.scaler != scaler || _texts.length > _maxCached) {
+    final l10n = context.l10n;
+    if (_styles?.scaler != scaler ||
+        _styles?.l10n != l10n ||
+        _texts.length > _maxCached) {
       _clear();
-      _styles = MapLabelStyles(Theme.of(context).textTheme, scaler);
+      _styles = MapLabelStyles(Theme.of(context).textTheme, scaler, l10n);
     }
     final placed = placeMapLabels(
       labels: widget.labels,

@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_icons.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/domain/entities/story_moment.dart';
 import 'package:travel_wrapped/presentation/features/edit_story/widgets/photo_thumb.dart';
 
@@ -63,7 +63,7 @@ class _RemoveBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: AppStrings.removePhoto,
+      label: context.l10n.removePhoto,
       child: GestureDetector(
         onTap: onTap,
         child: Container(
@@ -93,7 +93,7 @@ class _AddTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: AppStrings.addPhoto,
+      label: context.l10n.addPhoto,
       child: GestureDetector(
         onTap: onTap,
         child: Container(

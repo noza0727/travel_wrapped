@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:travel_wrapped/domain/entities/country.dart';
 import 'package:travel_wrapped/domain/entities/home_area.dart';
 import 'package:travel_wrapped/domain/entities/journey.dart';
 import 'package:travel_wrapped/domain/entities/journey_leg.dart';
@@ -35,7 +34,7 @@ void main() {
         ['TH'],
         ['KR'],
       ]);
-      expect(journeys.first.title, 'South Korea', reason: 'newest first');
+      expect(journeys.first.countries, [kr], reason: 'newest first');
     });
 
     test('12 days and ~200 km apart without home photos: two journeys', () {
@@ -132,7 +131,7 @@ void main() {
         ...stay(canggu, DateTime(2025, 6, 4), 3),
       ]);
       expect(journeys.single.stops, hasLength(2));
-      expect(journeys.single.title, 'Indonesia');
+      expect(journeys.single.countries, [id]);
     });
 
     test('Krabi then Penang are two stops', () {
@@ -247,21 +246,6 @@ void main() {
       ]);
       expect(journeys.single.stops, hasLength(2));
       expect(journeys.single.countries, [th]);
-    });
-  });
-
-  group('titles', () {
-    test('1, 2, 3 and 4+ countries', () {
-      expect(Journey.titleFor(const [th]), 'Thailand');
-      expect(Journey.titleFor(const [ge, am]), 'Georgia & Armenia');
-      expect(
-        Journey.titleFor(const [th, my, id]),
-        'Thailand, Malaysia & Indonesia',
-      );
-      expect(
-        Journey.titleFor(const <Country>[th, my, id, kr]),
-        'Thailand, Malaysia and more',
-      );
     });
   });
 

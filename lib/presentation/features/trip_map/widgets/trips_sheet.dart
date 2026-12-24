@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/core/constants/map_sizes.dart';
 import 'package:travel_wrapped/domain/entities/journey.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/bloc/trip_map_state.dart';
@@ -71,8 +71,8 @@ class TripsSheet extends StatelessWidget {
         alignment: WrapAlignment.spaceBetween,
         crossAxisAlignment: WrapCrossAlignment.end,
         children: [
-          Text(AppStrings.yourTrips, style: textTheme.headlineSmall),
-          if (journeys.isNotEmpty) Text(AppStrings.km(km), style: quiet),
+          Text(context.l10n.yourTrips, style: textTheme.headlineSmall),
+          if (journeys.isNotEmpty) Text(context.l10n.km(km), style: quiet),
         ],
       ),
       const SizedBox(height: MapSizes.sheetGap),
@@ -95,7 +95,7 @@ class TripsSheet extends StatelessWidget {
       ],
       const SizedBox(height: MapSizes.sheetGap),
       if (journeys.isEmpty)
-        Text(AppStrings.mapNoTrips, style: quiet)
+        Text(context.l10n.mapNoTrips, style: quiet)
       else
         SortChips(current: sort, onPick: onSort),
     ];

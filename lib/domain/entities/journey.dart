@@ -16,7 +16,6 @@ class Journey extends Equatable {
     required this.legs,
     required this.distanceKm,
     required this.countries,
-    required this.title,
   });
 
   /// Stable ID: the gallery asset ID of the journey's first photo.
@@ -37,10 +36,6 @@ class Journey extends Equatable {
   /// Distinct countries of the non-layover stops, in visit order.
   final List<Country> countries;
 
-  /// "Thailand", "Georgia & Armenia", "Thailand, Malaysia & Indonesia" or
-  /// "Japan, Korea and more". Never contains numbers.
-  final String title;
-
   /// Stops that are real visits, not layovers; a journey made only of
   /// layovers keeps all of them.
   List<JourneyStop> get places {
@@ -60,7 +55,6 @@ class Journey extends Equatable {
     legs: legs,
     distanceKm: distanceKm,
     countries: countries,
-    title: title,
   );
 
   /// Number of [places].
@@ -75,18 +69,6 @@ class Journey extends Equatable {
           .inDays +
       1;
 
-  /// Builds a title from [countries], following the rules on [title].
-  static String titleFor(List<Country> countries) {
-    final names = [for (final c in countries) c.name];
-    return switch (names) {
-      [] => '',
-      [final one] => one,
-      [final a, final b] => '$a & $b',
-      [final a, final b, final c] => '$a, $b & $c',
-      [final a, final b, ...] => '$a, $b and more',
-    };
-  }
-
   @override
   List<Object?> get props => [
     id,
@@ -96,6 +78,5 @@ class Journey extends Equatable {
     legs,
     distanceKm,
     countries,
-    title,
   ];
 }

@@ -26,7 +26,6 @@ Journey _journey(List<JourneyStop> stops, DateTime start, DateTime end) =>
       legs: const [],
       distanceKm: 0,
       countries: const [],
-      title: '',
     );
 
 void main() {

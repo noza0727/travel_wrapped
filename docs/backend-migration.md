@@ -26,6 +26,9 @@ entry here in the same change.
 - **Now:** the `geocoding` package (Apple / Google platform geocoders) names
   journey stops on the phone. Results are cached on the device in
   `shared_preferences`, keyed by rounded coordinates. Home is never looked up.
+  Names are asked for in the app's language (English or Russian). Each
+  language is cached on its own: English keys are plain coordinates, Russian
+  ones start with `ru:`. The backend endpoint needs a language too.
 - **Later:** a backend endpoint that takes a batch of stop coordinates and
   returns place names (e.g. FastAPI + an offline city database or a geocoding
   service). Gives the same names on iOS and Android and avoids Apple's
@@ -163,7 +166,9 @@ entry here in the same change.
 
 - **Now:** the Map tab draws its own map from bundled Natural Earth data
   (public domain): country shapes, plus country / city / sea / lake names,
-  rivers and lakes. No tiles, no network, no account or key.
+  rivers and lakes. No tiles, no network, no account or key. City, sea and
+  lake names come in English and Russian; country names are translated in
+  `lib/core/l10n/app_ru.arb`.
 - **Why it stays:** it is public data, the same for every user, and says
   nothing about them. Moving it to a server would only add a network call.
 - **To rebuild or update** (borders and names change now and then): download

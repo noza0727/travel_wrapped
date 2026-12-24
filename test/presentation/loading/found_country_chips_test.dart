@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
 import 'package:travel_wrapped/domain/entities/country.dart';
 import 'package:travel_wrapped/presentation/features/loading/bloc/loading_cubit.dart';
 import 'package:travel_wrapped/presentation/features/loading/bloc/loading_state.dart';
@@ -9,6 +8,7 @@ import 'package:travel_wrapped/presentation/features/loading/widgets/found_count
 
 import '../../helpers/layout_harness.dart';
 import '../../helpers/seeded_loading_cubit.dart';
+import '../../helpers/l10n.dart';
 
 const _countries = [
   Country(code: 'TH', name: 'Thailand'),
@@ -23,7 +23,7 @@ const _countries = [
   Country(code: 'KR', name: 'South Korea'),
 ];
 
-Finder _chip(Country c) => find.text(AppStrings.countryFound(c.flag, c.name));
+Finder _chip(Country c) => find.text(en.countryFound(c.flag, c.name));
 
 void main() {
   setUpAll(loadAppFonts);

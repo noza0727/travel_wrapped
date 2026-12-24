@@ -48,7 +48,7 @@ class LoadingCubit extends Cubit<LoadingState> {
     result.match(
       (failure) {
         _stop();
-        emit(LoadingState.error(failure.message));
+        emit(LoadingState.error(failure));
       },
       (scan) {
         _photoCount = scan.scanned;

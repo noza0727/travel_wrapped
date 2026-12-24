@@ -4,12 +4,14 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_icons.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
+import 'package:travel_wrapped/core/l10n/l10n_formats.dart';
 import 'package:travel_wrapped/core/constants/map_sizes.dart';
 import 'package:travel_wrapped/domain/entities/geo_point.dart';
 import 'package:travel_wrapped/core/router/app_routes.dart';
 import 'package:travel_wrapped/domain/entities/journey.dart';
 import 'package:travel_wrapped/domain/entities/journey_stop.dart';
+import 'package:travel_wrapped/presentation/common/localized_names.dart';
 import 'package:travel_wrapped/presentation/features/place_gallery/pages/place_gallery_page.dart';
 import 'package:travel_wrapped/presentation/common/place_label.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/widgets/map_round_button.dart';
@@ -79,12 +81,15 @@ class PlacesSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: Text(journey.title, style: textTheme.headlineSmall),
+              child: Text(
+                journey.titleIn(context.l10n),
+                style: textTheme.headlineSmall,
+              ),
             ),
             const SizedBox(width: MapSizes.backGap),
             MapRoundButton(
               icon: AppIcons.close,
-              label: AppStrings.closeTrip,
+              label: context.l10n.closeTrip,
               color: AppColors.highlight,
               shadows: const [],
               onTap: onClose,
@@ -92,7 +97,7 @@ class PlacesSheet extends StatelessWidget {
           ],
         ),
         Text(
-          AppStrings.tripDates(
+          context.l10n.tripDates(
             journey.startedAt,
             journey.endedAt,
             journey.dayCount,
@@ -107,22 +112,22 @@ class PlacesSheet extends StatelessWidget {
             children: [
               _StatTile(
                 value: countries,
-                label: AppStrings.countriesLabel(countries),
+                label: context.l10n.countriesLabel(countries),
               ),
               const SizedBox(width: MapSizes.tileGap),
-              _StatTile(value: places, label: AppStrings.placesLabel(places)),
+              _StatTile(value: places, label: context.l10n.placesLabel(places)),
               const SizedBox(width: MapSizes.tileGap),
-              _StatTile(value: km, label: AppStrings.kmUnit),
+              _StatTile(value: km, label: context.l10n.kmLabel),
             ],
           ),
         ),
         const SizedBox(height: MapSizes.sheetGap),
-        Text(AppStrings.yourPlaces, style: textTheme.titleMedium),
+        Text(context.l10n.yourPlaces, style: textTheme.titleMedium),
       ],
       rows: [
         for (final (i, stop) in journey.places.indexed) ...[
           PlaceRow(
-            name: PlaceLabel.of(stop, placeNames),
+            name: PlaceLabel.of(stop, placeNames, context.l10n),
             stop: stop,
             photo: thumbnails[stop.pinPhotoId],
             highlighted: i == placeIndex,
@@ -136,7 +141,7 @@ class PlacesSheet extends StatelessWidget {
   }
 
   Widget _buildStrip(BuildContext context, JourneyStop stop) {
-    final name = PlaceLabel.of(stop, placeNames);
+    final name = PlaceLabel.of(stop, placeNames, context.l10n);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: MapSizes.stripGap),
       child: PlacePhotosPreview(
@@ -151,7 +156,7 @@ class PlacesSheet extends StatelessWidget {
             photoIds: stop.photoIds,
             automaticPinId: stop.coverPhotoId,
             title: name,
-            subtitle: AppStrings.galleryMeta(
+            subtitle: context.l10n.galleryMeta(
               stop.firstTakenAt,
               stop.lastTakenAt,
               stop.photoCount,
@@ -193,7 +198,7 @@ class _StatTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                AppStrings.grouped(value),
+                context.l10n.number(value),
                 style: textTheme.headlineSmall?.copyWith(
                   color: AppColors.blueDeep,
                 ),

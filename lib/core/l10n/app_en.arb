@@ -1,0 +1,421 @@
+{
+  "@@locale": "en",
+  "welcomeTitle": "Turn your trip photos into a travel map ✈️",
+  "@welcomeTitle": {
+    "description": "Welcome screen headline."
+  },
+  "welcomeCta": "Choose photos",
+  "permissionTitle": "We'll look at where and when your photos were taken.",
+  "permissionPlace": "📍 Ubud",
+  "@permissionPlace": {
+    "description": "Example place on the Permission collage."
+  },
+  "permissionDate": "📅 Mar 13",
+  "@permissionDate": {
+    "description": "Example date on the Permission collage."
+  },
+  "privacyNote": "🔒 Your photos stay on your phone.",
+  "permissionCta": "Sounds good 👍",
+  "notNow": "Not now",
+  "permissionDenied": "Photo access is off. Turn it on to build your map.",
+  "openSettings": "Settings",
+  "@openSettings": {
+    "description": "Button that opens the phone settings."
+  },
+  "loadingTitle": "Finding your trips…",
+  "loadingDoneTitle": "All done!",
+  "seeMyTrips": "See my trips 🎉",
+  "loadingEmpty": "We couldn't find photos with a location yet. Take some trip photos with location on and come back!",
+  "countryFound": "{flag} {country} found!",
+  "@countryFound": {
+    "description": "A country found while scanning photos.",
+    "placeholders": {
+      "flag": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "yourCountriesTitle": "Your countries 🌍",
+  "yourCountriesSubtitle": "Tap to hide anything you'd rather leave out. You can change it later.",
+  "aroundHome": "Around home 🏠",
+  "layoverHint": "Just a layover?",
+  "looksGood": "Looks good 👍",
+  "saveFailed": "Couldn't save that change. Try again.",
+  "awayFromHome": "away from home",
+  "@awayFromHome": {
+    "description": "Added after days and photos of trips within the home country."
+  },
+  "homeQuestion": "Is this your home? 🏠",
+  "homeConfirmedTitle": "Your home 🏠",
+  "homeNotFoundTitle": "We couldn't find your home",
+  "homeNotFoundBody": "Pick it on the map, or skip. Without a home, each trip starts at its first place.",
+  "homeNoneTitle": "No home set",
+  "homeNoneBody": "Each trip starts at its first place.",
+  "homeOptionsBody": "Show us where you live, or leave home out completely.",
+  "homeYes": "Yes, that's home",
+  "homeNo": "Not my home",
+  "homePickOnMap": "📍 Pick on map",
+  "homeNoneOption": "I don't live in these photos",
+  "homeSkip": "Skip",
+  "homeChange": "Change",
+  "homePrivacy": "🔒 Stays on this phone. Never on your share card.",
+  "@homePrivacy": {
+    "description": "The share card is a 9:16 picture for Stories."
+  },
+  "pickHomeTitle": "Tap where you live",
+  "pickHomeHint": "Zoom in and tap your town. It stays on this phone.",
+  "pickHomeOnWater": "That's water. Tap on land.",
+  "pickHomeSave": "That's home",
+  "pickHomeAt": "Home in {flag} {country}",
+  "@pickHomeAt": {
+    "placeholders": {
+      "flag": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreeting": "Hey there 👋",
+  "watchRecap": "✨ Watch my trip recap",
+  "homeEmpty": "No trips to show yet. Include a country to see it here.",
+  "chooseCountries": "Choose countries",
+  "homeTitle": "You've been to {count, plural, =1{1 country} other{{count} countries}} 🌍",
+  "@homeTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "close": "Close",
+  "editStory": "Edit story",
+  "@editStory": {
+    "description": "Title and button: change the cover and photos of a country story."
+  },
+  "back": "Back",
+  "coverTitle": "Cover 🖼️",
+  "changeCover": "Change cover",
+  "storyPhotosTitle": "Story photos 📸",
+  "storyPhotoCount": "{count} of {max}",
+  "@storyPhotoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "editStoryHint": "Tap a photo to swap it, or ✕ to take it out.",
+  "addPhoto": "Add photo",
+  "removePhoto": "Remove photo",
+  "resetStory": "Reset to automatic",
+  "pickCover": "Pick a cover",
+  "pickPhoto": "Pick a photo",
+  "pickerHint": "Hold a photo to see it bigger.",
+  "usePhoto": "Use this photo 👍",
+  "currentCover": "Your cover now",
+  "alreadyInStory": "Already in your story",
+  "tabTrips": "Trips",
+  "@tabTrips": {
+    "description": "Bottom tab; keep it short."
+  },
+  "tabMap": "Map",
+  "@tabMap": {
+    "description": "Bottom tab; keep it short."
+  },
+  "tabDays": "Days",
+  "@tabDays": {
+    "description": "Bottom tab; keep it short."
+  },
+  "yourTrips": "Your trips",
+  "sortTrips": "Sort trips",
+  "@sortTrips": {
+    "description": "Accessibility label of the sort chips."
+  },
+  "sortNewest": "Newest",
+  "sortOldest": "Oldest",
+  "sortLongest": "Longest",
+  "@sortLongest": {
+    "description": "Sorts trips by distance."
+  },
+  "sortMostPlaces": "Most places",
+  "mapNoTrips": "No trips to draw yet. Trips show up here once you travel away from home.",
+  "allTrips": "All trips",
+  "yourPlaces": "Your places 📍",
+  "closeTrip": "Close trip",
+  "tripPhoto": "Photo from {place}",
+  "@tripPhoto": {
+    "description": "Accessibility label of a trip's photo pin.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "photoUnavailable": "This photo isn't on your phone anymore.",
+  "seeAllPhotos": "See all photos from {place}",
+  "@seeAllPhotos": {
+    "description": "Accessibility label of a place's photo preview.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "placePhoto": "Photo {number} from {place}",
+  "@placePhoto": {
+    "description": "Accessibility label of one of a place's photos.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "usePinPhoto": "Use as pin photo",
+  "@usePinPhoto": {
+    "description": "Shows this photo on the map pin of its place."
+  },
+  "useAutomaticPin": "Pick automatically",
+  "pinPhotoMenuTitle": "Map pin photo",
+  "pinPhotoHint": "Long-press a photo to show it on the map.",
+  "pinPhotoSet": "Pin photo updated",
+  "pinPhotoAutomatic": "Pin photo picked automatically",
+  "onTheMap": "On the map",
+  "pinPhotoBadge": "shown on the map",
+  "@pinPhotoBadge": {
+    "description": "Accessibility: added after a photo label."
+  },
+  "pinPhotoSaveFailed": "Couldn't save the pin photo.",
+  "pinPhotoOf": "Map pin photo for {place}",
+  "@pinPhotoOf": {
+    "description": "Accessibility label of the round photo beside a place's name.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "errorTitle": "Oops, something went wrong",
+  "retry": "Try again",
+  "errorPhotoLibrary": "We couldn't read your photo library.",
+  "errorMapData": "We couldn't load the map data.",
+  "errorTrips": "We couldn't load your trips.",
+  "errorNoCountryPhotos": "No photos for this country.",
+  "days": "{count, plural, =1{1 day} other{{count} days}}",
+  "@days": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "photos": "{count, plural, =1{1 photo} other{{count} photos}}",
+  "@photos": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "places": "{count, plural, =1{1 place} other{{count} places}}",
+  "@places": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "countries": "{count, plural, =1{1 country} other{{count} countries}}",
+  "@countries": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "placesLabel": "{count, plural, =1{place} other{places}}",
+  "@placesLabel": {
+    "description": "Label under a number, which is shown separately.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countriesLabel": "{count, plural, =1{country} other{countries}}",
+  "@countriesLabel": {
+    "description": "Label under a number, which is shown separately.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "km": "{count} km",
+  "@km": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "kmLabel": "km",
+  "@kmLabel": {
+    "description": "Label under a number, which is shown separately."
+  },
+  "tripTitleTwo": "{a} & {b}",
+  "@tripTitleTwo": {
+    "description": "A trip named after its countries.",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "tripTitleThree": "{a}, {b} & {c}",
+  "@tripTitleThree": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "tripTitleMore": "{a}, {b} and more",
+  "@tripTitleMore": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "dayOfMonth": "{month} {day}",
+  "@dayOfMonth": {
+    "description": "\"Mar 1\". Month is a short name from the calendar.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "weekdayDate": "{weekday}, {date}",
+  "@weekdayDate": {
+    "description": "\"Wed, Mar 12\". Date is dayOfMonth.",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "monthYear": "{month} {year}",
+  "@monthYear": {
+    "description": "\"Mar 2025\".",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "dateWithYear": "{date}, {year}",
+  "@dateWithYear": {
+    "description": "\"Mar 1, 2026\". Date is dayOfMonth, daysInMonth or dateSpan.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "daysInMonth": "{month} {from} – {to}",
+  "@daysInMonth": {
+    "description": "\"Mar 1 – 7\".",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "daysInMonthShort": "{month} {from}–{to}",
+  "@daysInMonthShort": {
+    "description": "\"Mar 1–4\", for tight spots.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "dateSpan": "{from} – {to}",
+  "@dateSpan": {
+    "description": "\"Feb 27 – Mar 3\". Both are dayOfMonth or dateWithYear.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "countryName": "{code, select, other{{name}}}",
+  "@countryName": {
+    "description": "A country by its two-letter code. {name} is the English name from the app's map data, so English needs no list.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

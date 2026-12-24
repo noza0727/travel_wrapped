@@ -2,6 +2,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:travel_wrapped/domain/entities/country.dart';
 import 'package:travel_wrapped/domain/entities/country_outline.dart';
 import 'package:travel_wrapped/domain/entities/geo_point.dart';
+import 'package:travel_wrapped/core/errors/failures.dart';
+import 'package:travel_wrapped/presentation/common/app_notice.dart';
 
 part 'pick_home_state.freezed.dart';
 
@@ -27,10 +29,10 @@ sealed class PickHomeState with _$PickHomeState {
     @Default(false) bool saving,
 
     /// One-off message for a snackbar, e.g. when saving failed.
-    String? notice,
+    AppNotice? notice,
   }) = PickHomeReady;
 
   /// Home was saved; the page closes.
   const factory PickHomeState.saved() = PickHomeSaved;
-  const factory PickHomeState.error(String message) = PickHomeError;
+  const factory PickHomeState.error(Failure failure) = PickHomeError;
 }

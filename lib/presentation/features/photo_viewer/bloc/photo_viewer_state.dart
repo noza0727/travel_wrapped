@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:travel_wrapped/presentation/common/app_notice.dart';
 
 part 'photo_viewer_state.freezed.dart';
 
@@ -18,7 +19,7 @@ sealed class PhotoViewerState with _$PhotoViewerState {
     required String pinPhotoId,
 
     /// A one-off message, e.g. after the pin photo changed.
-    String? notice,
+    AppNotice? notice,
 
     /// Screen-sized images loaded so far, by photo ID.
     @Default({}) Map<String, Uint8List> images,

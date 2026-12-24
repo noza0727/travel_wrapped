@@ -1,0 +1,12 @@
+# Flutter's gen-l10n: `flutter pub get` or `flutter gen-l10n` turns the ARB
+# files into AppLocalizations. English is the template; every key in
+# app_en.arb needs a translation in app_ru.arb.
+arb-dir: lib/core/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+preferred-supported-locales: [en]
+nullable-getter: false
+# The generated file lists Flutter's old Material delegates, which are
+# deprecated; main.dart uses the ones from material_ui instead.
+header: "// ignore_for_file: deprecated_member_use"

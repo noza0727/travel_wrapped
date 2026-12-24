@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
 import 'package:travel_wrapped/domain/usecases/get_photo_thumbnail.dart';
 import 'package:travel_wrapped/domain/usecases/get_screen_photo.dart';
 import 'package:travel_wrapped/domain/usecases/set_pin_photo.dart';
+import 'package:travel_wrapped/presentation/common/app_notice.dart';
 import 'package:travel_wrapped/presentation/features/photo_viewer/bloc/photo_viewer_state.dart';
 
 /// Shows a list of gallery photos full screen, loading the one on screen
@@ -53,8 +53,8 @@ class PhotoViewerCubit extends Cubit<PhotoViewerState> {
     if (isClosed) return;
     emit(
       result.fold(
-        (_) => state.copyWith(notice: AppStrings.pinPhotoSaveFailed),
-        (_) => state.copyWith(pinPhotoId: id, notice: AppStrings.pinPhotoSet),
+        (_) => state.copyWith(notice: AppNotice.pinPhotoSaveFailed),
+        (_) => state.copyWith(pinPhotoId: id, notice: AppNotice.pinPhotoSet),
       ),
     );
   }

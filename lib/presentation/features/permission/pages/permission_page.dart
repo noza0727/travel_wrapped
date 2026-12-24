@@ -4,11 +4,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/core/router/app_routes.dart';
 import 'package:travel_wrapped/core/theme/app_theme.dart';
 import 'package:travel_wrapped/presentation/common/app_primary_button.dart';
 import 'package:travel_wrapped/presentation/common/app_text_button.dart';
+import 'package:travel_wrapped/presentation/common/localized_names.dart';
 import 'package:travel_wrapped/presentation/features/permission/bloc/permission_cubit.dart';
 import 'package:travel_wrapped/presentation/features/permission/bloc/permission_state.dart';
 import 'package:travel_wrapped/presentation/features/permission/widgets/permission_collage.dart';
@@ -46,13 +47,13 @@ class PermissionPage extends StatelessWidget {
       granted: () => context.go(AppRoutes.loading),
       denied: () => _showSnackBar(
         context,
-        AppStrings.permissionDenied,
+        context.l10n.permissionDenied,
         action: SnackBarAction(
-          label: AppStrings.openSettings,
+          label: context.l10n.openSettings,
           onPressed: context.read<PermissionCubit>().openSettings,
         ),
       ),
-      error: (message) => _showSnackBar(context, message),
+      error: (failure) => _showSnackBar(context, failure.text(context.l10n)),
     );
   }
 
@@ -85,14 +86,14 @@ class _PermissionBody extends StatelessWidget {
           child: Column(
             children: [
               AppPrimaryButton(
-                label: AppStrings.permissionCta,
+                label: context.l10n.permissionCta,
                 onPressed: busy
                     ? null
                     : context.read<PermissionCubit>().requestAccess,
               ),
               const SizedBox(height: AppSizes.md),
               AppTextButton(
-                label: AppStrings.notNow,
+                label: context.l10n.notNow,
                 onPressed: () => _goBack(context),
               ),
             ],
@@ -118,7 +119,7 @@ class _PermissionBody extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSizes.huge),
           child: Text(
-            AppStrings.permissionTitle,
+            context.l10n.permissionTitle,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.headlineMedium,
           ),

@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_icons.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/core/theme/app_theme.dart';
 import 'package:travel_wrapped/presentation/common/app_loading_indicator.dart';
 import 'package:travel_wrapped/presentation/common/photo_round_button.dart';
@@ -67,7 +67,9 @@ class _PhotoViewerPageState extends State<PhotoViewerPage> {
                   listenWhen: (_, next) => next.notice != null,
                   listener: (context, state) => ScaffoldMessenger.of(context)
                     ..hideCurrentSnackBar()
-                    ..showSnackBar(SnackBar(content: Text(state.notice!))),
+                    ..showSnackBar(
+                      SnackBar(content: Text(state.notice!.text(context.l10n))),
+                    ),
                   buildWhen: (prev, next) =>
                       prev.photoIds != next.photoIds ||
                       prev.images != next.images ||
@@ -105,7 +107,7 @@ class _PhotoViewerPageState extends State<PhotoViewerPage> {
                         const SizedBox(width: AppSizes.storyHeaderGap),
                         PhotoRoundButton(
                           icon: AppIcons.close,
-                          label: AppStrings.storyClose,
+                          label: context.l10n.close,
                           onTap: _close,
                         ),
                       ],
@@ -139,7 +141,7 @@ class _PhotoViewerPageState extends State<PhotoViewerPage> {
     if (state.failed.contains(id)) {
       return Center(
         child: Text(
-          AppStrings.photoUnavailable,
+          context.l10n.photoUnavailable,
           style: Theme.of(context).textTheme.bodyMedium
               ?.copyWith(color: AppColors.textOnPhoto),
         ),

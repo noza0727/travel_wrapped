@@ -8,7 +8,7 @@ void main() {
   test('parses compact rows, most important names first', () {
     final model = MapDetailsModel.parse('''
 {"countries":[["TH","Thailand",101.0,15.0,3]],
- "cities":[["Bangkok",100.5,13.75,1.7,1],["Hua Hin",99.96,12.57,6,0]],
+ "cities":[["Bangkok",100.5,13.75,1.7,1,"Бангкок"],["Hua Hin",99.96,12.57,6,0]],
  "waters":[["Gulf of Thailand",102.2,9.0,4,"s"],["Pacific Ocean",-144,36.8,1,"o"],
            ["Lake Toba",98.9,2.6,5,"l"]],
  "rivers":[[3,[100.0,15.0,100.5,14.0]]],
@@ -27,7 +27,9 @@ void main() {
     expect(thailand.countryCode, 'TH');
     expect(thailand.point.latitude, 15.0);
     expect(model.labels[1].kind, MapLabelKind.capital);
+    expect(model.labels[1].nameRu, 'Бангкок');
     expect(model.labels.last.kind, MapLabelKind.city);
+    expect(model.labels.last.nameRu, isNull);
     expect(model.rivers.single.points, [100.0, 15.0, 100.5, 14.0]);
     expect(model.lakes.single.rings.single.length, 8);
   });

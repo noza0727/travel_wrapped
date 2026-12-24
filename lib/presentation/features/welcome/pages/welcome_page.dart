@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/core/router/app_routes.dart';
 import 'package:travel_wrapped/core/theme/app_theme.dart';
 import 'package:travel_wrapped/presentation/common/app_primary_button.dart';
@@ -63,7 +63,7 @@ class WelcomePage extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSizes.titleGutter),
           child: Text(
-            AppStrings.welcomeTitle,
+            context.l10n.welcomeTitle,
             style: Theme.of(context).textTheme.displayMedium,
           ),
         ),
@@ -73,7 +73,7 @@ class WelcomePage extends StatelessWidget {
             horizontal: AppSizes.screenGutter,
           ),
           child: AppPrimaryButton(
-            label: AppStrings.welcomeCta,
+            label: context.l10n.welcomeCta,
             onPressed: () => context.push(AppRoutes.permission),
           ),
         ),

@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/core/constants/map_sizes.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/widgets/pin_label.dart';
 
@@ -37,7 +37,7 @@ class TripPin extends StatelessWidget {
     final behind = stacked;
     return Semantics(
       container: true,
-      label: AppStrings.tripPhoto(name),
+      label: context.l10n.tripPhoto(name),
       button: true,
       child: GestureDetector(onTap: onTap, child: _buildPin(behind)),
     );

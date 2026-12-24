@@ -19,13 +19,12 @@ class HomeCubit extends Cubit<HomeState> {
     emit(const HomeState.loading());
     final result = await _getTrips(const NoParams());
     if (isClosed) return;
-    await result.fold(
-      (failure) async => emit(HomeState.error(failure.message)),
-      (trips) async {
-        emit(HomeState.loaded(trips: trips, covers: const {}));
-        await _loadCovers(trips);
-      },
-    );
+    await result.fold((failure) async => emit(HomeState.error(failure)), (
+      trips,
+    ) async {
+      emit(HomeState.loaded(trips: trips, covers: const {}));
+      await _loadCovers(trips);
+    });
   }
 
   /// Reloads trips without a loading spinner, keeping covers already shown.
@@ -34,13 +33,12 @@ class HomeCubit extends Cubit<HomeState> {
     if (isClosed) return;
     final current = state;
     final covers = current is HomeLoaded ? current.covers : const {};
-    await result.fold(
-      (failure) async => emit(HomeState.error(failure.message)),
-      (trips) async {
-        emit(HomeState.loaded(trips: trips, covers: {...covers}));
-        await _loadCovers(trips);
-      },
-    );
+    await result.fold((failure) async => emit(HomeState.error(failure)), (
+      trips,
+    ) async {
+      emit(HomeState.loaded(trips: trips, covers: {...covers}));
+      await _loadCovers(trips);
+    });
   }
 
   /// Loads cover thumbnails that aren't shown yet.

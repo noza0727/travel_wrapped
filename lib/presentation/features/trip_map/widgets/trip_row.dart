@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
+import 'package:travel_wrapped/core/l10n/l10n_formats.dart';
 import 'package:travel_wrapped/core/constants/map_sizes.dart';
 import 'package:travel_wrapped/domain/entities/journey.dart';
+import 'package:travel_wrapped/presentation/common/localized_names.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/widgets/journey_palette.dart';
 
 /// One trip in the "Your trips" list: color swatch, title, month and
@@ -52,9 +54,15 @@ class TripRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(journey.title, style: textTheme.bodyMedium),
                   Text(
-                    AppStrings.tripMeta(journey.startedAt, journey.placeCount),
+                    journey.titleIn(context.l10n),
+                    style: textTheme.bodyMedium,
+                  ),
+                  Text(
+                    context.l10n.tripMeta(
+                      journey.startedAt,
+                      journey.placeCount,
+                    ),
                     style: textTheme.labelMedium?.copyWith(
                       color: AppColors.textTertiary,
                     ),
@@ -64,7 +72,7 @@ class TripRow extends StatelessWidget {
             ),
             const SizedBox(width: MapSizes.rowGap),
             Text(
-              AppStrings.km(km),
+              context.l10n.km(km),
               style: textTheme.labelMedium?.copyWith(
                 color: AppColors.textTertiary,
               ),

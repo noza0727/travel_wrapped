@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/core/constants/gallery_sizes.dart';
 import 'package:travel_wrapped/core/theme/app_shadows.dart';
 import 'package:travel_wrapped/presentation/common/app_back_button.dart';
@@ -75,8 +75,8 @@ class _PinPhoto extends StatelessWidget {
     return Semantics(
       container: true,
       button: true,
-      label: AppStrings.pinPhotoOf(place),
-      hint: AppStrings.pinPhotoHint,
+      label: context.l10n.pinPhotoOf(place),
+      hint: context.l10n.pinPhotoHint,
       child: GestureDetector(
         onTap: onTap,
         child: SizedBox.square(

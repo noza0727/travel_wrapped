@@ -1,7 +1,6 @@
 import 'dart:typed_data';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
 import 'package:travel_wrapped/domain/entities/country_visit.dart';
 import 'package:travel_wrapped/domain/entities/library_scan.dart';
 import 'package:travel_wrapped/domain/entities/trip_preferences.dart';
@@ -12,6 +11,7 @@ import 'package:travel_wrapped/domain/usecases/get_photo_thumbnail.dart';
 import 'package:travel_wrapped/domain/usecases/get_trip_preferences.dart';
 import 'package:travel_wrapped/domain/usecases/save_trip_preferences.dart';
 import 'package:travel_wrapped/domain/usecases/usecase.dart';
+import 'package:travel_wrapped/presentation/common/app_notice.dart';
 import 'package:travel_wrapped/presentation/features/your_countries/bloc/your_countries_state.dart';
 
 /// Asks the user to confirm home, lists visited countries and lets the user
@@ -53,7 +53,7 @@ class YourCountriesCubit extends Cubit<YourCountriesState> {
       case _:
         final failure =
             scan.getLeft().toNullable() ?? prefs.getLeft().toNullable();
-        emit(YourCountriesState.error(failure?.message ?? ''));
+        if (failure != null) emit(YourCountriesState.error(failure));
     }
   }
 
@@ -98,7 +98,7 @@ class YourCountriesCubit extends Cubit<YourCountriesState> {
         final latest = state;
         if (latest is YourCountriesLoaded) {
           emit(
-            latest.copyWith(savingHome: false, notice: AppStrings.saveFailed),
+            latest.copyWith(savingHome: false, notice: AppNotice.saveFailed),
           );
         }
     }
@@ -139,7 +139,7 @@ class YourCountriesCubit extends Cubit<YourCountriesState> {
       emit(
         latest.copyWith(
           preferences: current.preferences,
-          notice: AppStrings.saveFailed,
+          notice: AppNotice.saveFailed,
         ),
       );
     }

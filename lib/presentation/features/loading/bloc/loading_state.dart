@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:travel_wrapped/domain/entities/country.dart';
+import 'package:travel_wrapped/core/errors/failures.dart';
 
 part 'loading_state.freezed.dart';
 
@@ -25,5 +26,5 @@ sealed class LoadingState with _$LoadingState {
     required List<FoundCountry> found,
   }) = LoadingDone;
   const factory LoadingState.empty() = LoadingEmpty;
-  const factory LoadingState.error(String message) = LoadingError;
+  const factory LoadingState.error(Failure failure) = LoadingError;
 }

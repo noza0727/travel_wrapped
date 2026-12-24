@@ -126,13 +126,13 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( CountryAlbum album,  Map<String, Uint8List> thumbnails,  Map<String, Uint8List> screenPhotos,  Set<String> failedScreenPhotos,  String? notice)?  loaded,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( CountryAlbum album,  Map<String, Uint8List> thumbnails,  Map<String, Uint8List> screenPhotos,  Set<String> failedScreenPhotos,  AppNotice? notice)?  loaded,TResult Function( Failure failure)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case EditStoryInitial() when initial != null:
 return initial();case EditStoryLoading() when loading != null:
 return loading();case EditStoryLoaded() when loaded != null:
 return loaded(_that.album,_that.thumbnails,_that.screenPhotos,_that.failedScreenPhotos,_that.notice);case EditStoryError() when error != null:
-return error(_that.message);case _:
+return error(_that.failure);case _:
   return orElse();
 
 }
@@ -150,13 +150,13 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( CountryAlbum album,  Map<String, Uint8List> thumbnails,  Map<String, Uint8List> screenPhotos,  Set<String> failedScreenPhotos,  String? notice)  loaded,required TResult Function( String message)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( CountryAlbum album,  Map<String, Uint8List> thumbnails,  Map<String, Uint8List> screenPhotos,  Set<String> failedScreenPhotos,  AppNotice? notice)  loaded,required TResult Function( Failure failure)  error,}) {final _that = this;
 switch (_that) {
 case EditStoryInitial():
 return initial();case EditStoryLoading():
 return loading();case EditStoryLoaded():
 return loaded(_that.album,_that.thumbnails,_that.screenPhotos,_that.failedScreenPhotos,_that.notice);case EditStoryError():
-return error(_that.message);}
+return error(_that.failure);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -170,13 +170,13 @@ return error(_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( CountryAlbum album,  Map<String, Uint8List> thumbnails,  Map<String, Uint8List> screenPhotos,  Set<String> failedScreenPhotos,  String? notice)?  loaded,TResult? Function( String message)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( CountryAlbum album,  Map<String, Uint8List> thumbnails,  Map<String, Uint8List> screenPhotos,  Set<String> failedScreenPhotos,  AppNotice? notice)?  loaded,TResult? Function( Failure failure)?  error,}) {final _that = this;
 switch (_that) {
 case EditStoryInitial() when initial != null:
 return initial();case EditStoryLoading() when loading != null:
 return loading();case EditStoryLoaded() when loaded != null:
 return loaded(_that.album,_that.thumbnails,_that.screenPhotos,_that.failedScreenPhotos,_that.notice);case EditStoryError() when error != null:
-return error(_that.message);case _:
+return error(_that.failure);case _:
   return null;
 
 }
@@ -284,7 +284,7 @@ class EditStoryLoaded implements EditStoryState {
 }
 
 /// One-off message for a snackbar, e.g. when saving failed.
- final  String? notice;
+ final  AppNotice? notice;
 
 /// Create a copy of EditStoryState
 /// with the given fields replaced by the non-null parameter values.
@@ -318,7 +318,7 @@ abstract mixin class $EditStoryLoadedCopyWith<$Res> implements $EditStoryStateCo
   factory $EditStoryLoadedCopyWith(EditStoryLoaded value, $Res Function(EditStoryLoaded) _then) = _$EditStoryLoadedCopyWithImpl;
 @useResult
 $Res call({
- CountryAlbum album, Map<String, Uint8List> thumbnails, Map<String, Uint8List> screenPhotos, Set<String> failedScreenPhotos, String? notice
+ CountryAlbum album, Map<String, Uint8List> thumbnails, Map<String, Uint8List> screenPhotos, Set<String> failedScreenPhotos, AppNotice? notice
 });
 
 
@@ -342,7 +342,7 @@ as CountryAlbum,thumbnails: null == thumbnails ? _self._thumbnails : thumbnails 
 as Map<String, Uint8List>,screenPhotos: null == screenPhotos ? _self._screenPhotos : screenPhotos // ignore: cast_nullable_to_non_nullable
 as Map<String, Uint8List>,failedScreenPhotos: null == failedScreenPhotos ? _self._failedScreenPhotos : failedScreenPhotos // ignore: cast_nullable_to_non_nullable
 as Set<String>,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
-as String?,
+as AppNotice?,
   ));
 }
 
@@ -353,10 +353,10 @@ as String?,
 
 
 class EditStoryError implements EditStoryState {
-  const EditStoryError(this.message);
+  const EditStoryError(this.failure);
   
 
- final  String message;
+ final  Failure failure;
 
 /// Create a copy of EditStoryState
 /// with the given fields replaced by the non-null parameter values.
@@ -368,18 +368,18 @@ $EditStoryErrorCopyWith<EditStoryError> get copyWith => _$EditStoryErrorCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is EditStoryError&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EditStoryError&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,message);
+    return Object.hash(runtimeType,failure);
 }
 
 @override
 String toString() {
-    return 'EditStoryState.error(message: $message)';
+    return 'EditStoryState.error(failure: $failure)';
 }
 
 
@@ -390,7 +390,7 @@ abstract mixin class $EditStoryErrorCopyWith<$Res> implements $EditStoryStateCop
   factory $EditStoryErrorCopyWith(EditStoryError value, $Res Function(EditStoryError) _then) = _$EditStoryErrorCopyWithImpl;
 @useResult
 $Res call({
- String message
+ Failure failure
 });
 
 
@@ -407,10 +407,10 @@ class _$EditStoryErrorCopyWithImpl<$Res>
 
 /// Create a copy of EditStoryState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? failure = null,}) {
   return _then(EditStoryError(
-null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String,
+null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as Failure,
   ));
 }
 

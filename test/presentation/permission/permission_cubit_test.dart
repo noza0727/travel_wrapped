@@ -59,6 +59,9 @@ void main() {
     final states = await _statesAfterRequest(
       _cubit(const Left(PhotoLibraryFailure('boom'))),
     );
-    expect(states.last, const PermissionState.error('boom'));
+    expect(
+      states.last,
+      const PermissionState.error(PhotoLibraryFailure('boom')),
+    );
   });
 }

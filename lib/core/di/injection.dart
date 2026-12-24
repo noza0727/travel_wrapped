@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:travel_wrapped/core/l10n/app_language.dart';
 import 'package:travel_wrapped/data/datasources/country_borders_data_source.dart';
 import 'package:travel_wrapped/data/datasources/map_details_data_source.dart';
 import 'package:travel_wrapped/data/datasources/photo_library_data_source.dart';
@@ -121,7 +122,7 @@ void _registerRepositories() {
       () => PinPhotoRepositoryImpl(getIt()),
     )
     ..registerLazySingleton<PlaceNameRepository>(
-      () => PlaceNameRepositoryImpl(getIt(), getIt()),
+      () => PlaceNameRepositoryImpl(getIt(), getIt(), AppLanguage.current),
     );
 }
 

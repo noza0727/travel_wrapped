@@ -30,7 +30,6 @@ final _trip = Journey(
   legs: const [],
   distanceKm: 0,
   countries: const [],
-  title: '',
 );
 
 List<MapPin> _pinsAt(double zoom) => overviewPins(

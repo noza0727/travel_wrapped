@@ -21,7 +21,7 @@ mixin _$PlaceGalleryState {
 /// automatically).
  bool get pinChosen;/// Grid thumbnails loaded so far, by photo ID.
  Map<String, Uint8List> get thumbnails;/// A one-off message, e.g. after the pin photo changed.
- String? get notice;
+ AppNotice? get notice;
 /// Create a copy of PlaceGalleryState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -57,7 +57,7 @@ abstract mixin class $PlaceGalleryStateCopyWith<$Res>  {
   factory $PlaceGalleryStateCopyWith(PlaceGalleryState value, $Res Function(PlaceGalleryState) _then) = _$PlaceGalleryStateCopyWithImpl;
 @useResult
 $Res call({
- List<String> photoIds, String pinPhotoId, bool pinChosen, Map<String, Uint8List> thumbnails, String? notice
+ List<String> photoIds, String pinPhotoId, bool pinChosen, Map<String, Uint8List> thumbnails, AppNotice? notice
 });
 
 
@@ -81,7 +81,7 @@ as List<String>,pinPhotoId: null == pinPhotoId ? _self.pinPhotoId : pinPhotoId /
 as String,pinChosen: null == pinChosen ? _self.pinChosen : pinChosen // ignore: cast_nullable_to_non_nullable
 as bool,thumbnails: null == thumbnails ? _self.thumbnails : thumbnails // ignore: cast_nullable_to_non_nullable
 as Map<String, Uint8List>,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
-as String?,
+as AppNotice?,
   ));
 }
 
@@ -163,7 +163,7 @@ return showing(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( List<String> photoIds,  String pinPhotoId,  bool pinChosen,  Map<String, Uint8List> thumbnails,  String? notice)?  showing,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( List<String> photoIds,  String pinPhotoId,  bool pinChosen,  Map<String, Uint8List> thumbnails,  AppNotice? notice)?  showing,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case PlaceGalleryShowing() when showing != null:
 return showing(_that.photoIds,_that.pinPhotoId,_that.pinChosen,_that.thumbnails,_that.notice);case _:
@@ -184,7 +184,7 @@ return showing(_that.photoIds,_that.pinPhotoId,_that.pinChosen,_that.thumbnails,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( List<String> photoIds,  String pinPhotoId,  bool pinChosen,  Map<String, Uint8List> thumbnails,  String? notice)  showing,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( List<String> photoIds,  String pinPhotoId,  bool pinChosen,  Map<String, Uint8List> thumbnails,  AppNotice? notice)  showing,}) {final _that = this;
 switch (_that) {
 case PlaceGalleryShowing():
 return showing(_that.photoIds,_that.pinPhotoId,_that.pinChosen,_that.thumbnails,_that.notice);}
@@ -201,7 +201,7 @@ return showing(_that.photoIds,_that.pinPhotoId,_that.pinChosen,_that.thumbnails,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( List<String> photoIds,  String pinPhotoId,  bool pinChosen,  Map<String, Uint8List> thumbnails,  String? notice)?  showing,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( List<String> photoIds,  String pinPhotoId,  bool pinChosen,  Map<String, Uint8List> thumbnails,  AppNotice? notice)?  showing,}) {final _that = this;
 switch (_that) {
 case PlaceGalleryShowing() when showing != null:
 return showing(_that.photoIds,_that.pinPhotoId,_that.pinChosen,_that.thumbnails,_that.notice);case _:
@@ -243,7 +243,7 @@ class PlaceGalleryShowing implements PlaceGalleryState {
 }
 
 /// A one-off message, e.g. after the pin photo changed.
-@override final  String? notice;
+@override final  AppNotice? notice;
 
 /// Create a copy of PlaceGalleryState
 /// with the given fields replaced by the non-null parameter values.
@@ -277,7 +277,7 @@ abstract mixin class $PlaceGalleryShowingCopyWith<$Res> implements $PlaceGallery
   factory $PlaceGalleryShowingCopyWith(PlaceGalleryShowing value, $Res Function(PlaceGalleryShowing) _then) = _$PlaceGalleryShowingCopyWithImpl;
 @override @useResult
 $Res call({
- List<String> photoIds, String pinPhotoId, bool pinChosen, Map<String, Uint8List> thumbnails, String? notice
+ List<String> photoIds, String pinPhotoId, bool pinChosen, Map<String, Uint8List> thumbnails, AppNotice? notice
 });
 
 
@@ -301,7 +301,7 @@ as List<String>,pinPhotoId: null == pinPhotoId ? _self.pinPhotoId : pinPhotoId /
 as String,pinChosen: null == pinChosen ? _self.pinChosen : pinChosen // ignore: cast_nullable_to_non_nullable
 as bool,thumbnails: null == thumbnails ? _self._thumbnails : thumbnails // ignore: cast_nullable_to_non_nullable
 as Map<String, Uint8List>,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
-as String?,
+as AppNotice?,
   ));
 }
 

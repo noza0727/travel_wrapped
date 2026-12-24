@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/core/theme/app_shadows.dart';
 import 'package:travel_wrapped/presentation/common/app_pill.dart';
+import 'package:travel_wrapped/presentation/common/localized_names.dart';
 import 'package:travel_wrapped/presentation/features/loading/bloc/loading_state.dart';
 
 class FoundCountryChips extends StatelessWidget {
@@ -27,9 +28,9 @@ class FoundCountryChips extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: AppSizes.md),
                 child: _PopIn(
                   child: AppPill(
-                    label: AppStrings.countryFound(
+                    label: context.l10n.countryFound(
                       item.country.flag,
-                      item.country.name,
+                      item.country.nameIn(context.l10n),
                     ),
                     shadows: AppShadows.chip,
                     padding: const EdgeInsets.symmetric(
