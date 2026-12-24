@@ -4,11 +4,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_icons.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
+import 'package:travel_wrapped/core/l10n/l10n_formats.dart';
 import 'package:travel_wrapped/core/theme/app_shadows.dart';
 import 'package:travel_wrapped/domain/entities/country_visit.dart';
 import 'package:travel_wrapped/presentation/common/app_pill.dart';
 import 'package:travel_wrapped/presentation/common/flag_badge.dart';
+import 'package:travel_wrapped/presentation/common/localized_names.dart';
 
 /// Big photo card for one visited country: flag, name, dates, days, photos.
 class CountryTripCard extends StatefulWidget {
@@ -112,7 +114,7 @@ class _CountryTripCardState extends State<CountryTripCard> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  trip.country.name,
+                  trip.country.nameIn(context.l10n),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: textTheme.headlineLarge?.copyWith(
@@ -122,7 +124,7 @@ class _CountryTripCardState extends State<CountryTripCard> {
                 ),
                 const SizedBox(height: AppSizes.tripCardSubtitleTop),
                 Text(
-                  AppStrings.dateRange(trip.firstTakenAt, trip.lastTakenAt),
+                  context.l10n.dateRange(trip.firstTakenAt, trip.lastTakenAt),
                   style: textTheme.titleSmall?.copyWith(
                     color: AppColors.textOnPhoto,
                   ),
@@ -154,14 +156,14 @@ class _CountryTripCardState extends State<CountryTripCard> {
               runSpacing: AppSizes.sm,
               children: [
                 AppPill(
-                  label: AppStrings.tripDays(widget.trip.dayCount),
+                  label: '☀️ ${context.l10n.days(widget.trip.dayCount)}',
                   color: AppColors.surfaceOnPhoto,
                   shadows: const [],
                   padding: pillPadding,
                   compact: true,
                 ),
                 AppPill(
-                  label: AppStrings.tripPhotos(widget.trip.photoCount),
+                  label: '📸 ${context.l10n.photos(widget.trip.photoCount)}',
                   color: AppColors.surfaceOnPhoto,
                   shadows: const [],
                   padding: pillPadding,

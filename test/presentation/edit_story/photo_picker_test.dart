@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:travel_wrapped/core/l10n/l10n_formats.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
 import 'package:travel_wrapped/domain/entities/country.dart';
 import 'package:travel_wrapped/domain/entities/geo_point.dart';
 import 'package:travel_wrapped/domain/entities/library_scan.dart';
@@ -16,6 +16,7 @@ import 'package:travel_wrapped/presentation/features/edit_story/widgets/photo_th
 
 import '../../fakes/fake_repositories.dart';
 import '../../helpers/layout_harness.dart';
+import '../../helpers/l10n.dart';
 
 const _bali = Country(code: 'ID', name: 'Indonesia');
 
@@ -75,9 +76,9 @@ void main() {
   ) async {
     final edits = await _pumpEditor(tester);
 
-    await tester.tap(find.text(AppStrings.changeCover));
+    await tester.tap(find.text(en.changeCover));
     await tester.pumpAndSettle();
-    expect(find.text(AppStrings.pickCover), findsOneWidget);
+    expect(find.text(en.pickCover), findsOneWidget);
     expect(tester.takeException(), isNull);
     expectNoClippedText(tester);
 
@@ -86,34 +87,34 @@ void main() {
     await tester.tap(inSheet.last);
     await tester.pumpAndSettle();
 
-    expect(find.text(AppStrings.pickCover), findsNothing);
+    expect(find.text(en.pickCover), findsNothing);
     expect(edits.stored['ID']?.coverPhotoId, 'd3');
     await tester.scrollUntilVisible(
-      find.text(AppStrings.resetStory),
+      find.text(en.resetStory),
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.text(AppStrings.resetStory), findsOneWidget);
+    expect(find.text(en.resetStory), findsOneWidget);
   });
 
   testWidgets('holding a photo previews it; "Use this photo" picks it', (
     tester,
   ) async {
     final edits = await _pumpEditor(tester);
-    await tester.tap(find.text(AppStrings.changeCover));
+    await tester.tap(find.text(en.changeCover));
     await tester.pumpAndSettle();
 
     await tester.longPress(_inSheet.at(1));
     await tester.pumpAndSettle();
-    expect(find.text(AppStrings.usePhoto), findsOneWidget);
-    expect(find.text(AppStrings.storyDate(DateTime(2026, 3, 2))), findsWidgets);
+    expect(find.text(en.usePhoto), findsOneWidget);
+    expect(find.text(en.dayWithWeekday(DateTime(2026, 3, 2))), findsWidgets);
     expect(tester.takeException(), isNull);
     expectNoClippedText(tester);
 
-    await tester.tap(find.text(AppStrings.usePhoto));
+    await tester.tap(find.text(en.usePhoto));
     await tester.pumpAndSettle();
-    expect(find.text(AppStrings.usePhoto), findsNothing);
-    expect(find.text(AppStrings.pickCover), findsNothing);
+    expect(find.text(en.usePhoto), findsNothing);
+    expect(find.text(en.pickCover), findsNothing);
     expect(edits.stored['ID']?.coverPhotoId, 'd2');
   });
 
@@ -121,19 +122,19 @@ void main() {
     tester,
   ) async {
     final edits = await _pumpEditor(tester);
-    await tester.tap(find.text(AppStrings.changeCover));
+    await tester.tap(find.text(en.changeCover));
     await tester.pumpAndSettle();
 
     await tester.longPress(_inSheet.first);
     await tester.pumpAndSettle();
-    expect(find.text(AppStrings.currentCover), findsOneWidget);
-    expect(find.text(AppStrings.usePhoto), findsNothing);
+    expect(find.text(en.currentCover), findsOneWidget);
+    expect(find.text(en.usePhoto), findsNothing);
 
     // Tap outside the photo to close, like in Photos.
     await tester.tapAt(const Offset(10, 10));
     await tester.pumpAndSettle();
-    expect(find.text(AppStrings.currentCover), findsNothing);
-    expect(find.text(AppStrings.pickCover), findsOneWidget);
+    expect(find.text(en.currentCover), findsNothing);
+    expect(find.text(en.pickCover), findsOneWidget);
     expect(edits.stored, isEmpty);
   });
 
@@ -141,12 +142,12 @@ void main() {
     for (final scale in textScales) {
       testWidgets('peek fits on ${phone.name}, text ×$scale', (tester) async {
         await _pumpEditor(tester, phone: phone, textScale: scale);
-        await tester.tap(find.text(AppStrings.changeCover));
+        await tester.tap(find.text(en.changeCover));
         await tester.pumpAndSettle();
         await tester.longPress(_inSheet.at(1));
         await tester.pumpAndSettle();
 
-        expect(find.text(AppStrings.usePhoto), findsOneWidget);
+        expect(find.text(en.usePhoto), findsOneWidget);
         expect(tester.takeException(), isNull);
         expectNoClippedText(tester);
       });

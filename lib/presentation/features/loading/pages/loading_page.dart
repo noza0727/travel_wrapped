@@ -4,13 +4,14 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/core/router/app_routes.dart';
 import 'package:travel_wrapped/core/theme/app_theme.dart';
 import 'package:travel_wrapped/presentation/common/app_empty_state.dart';
 import 'package:travel_wrapped/presentation/common/app_error_widget.dart';
 import 'package:travel_wrapped/presentation/common/app_primary_button.dart';
 import 'package:travel_wrapped/presentation/common/decor_circle.dart';
+import 'package:travel_wrapped/presentation/common/localized_names.dart';
 import 'package:travel_wrapped/presentation/features/loading/bloc/loading_cubit.dart';
 import 'package:travel_wrapped/presentation/features/loading/bloc/loading_state.dart';
 import 'package:travel_wrapped/presentation/features/loading/widgets/found_country_chips.dart';
@@ -48,9 +49,9 @@ class LoadingPage extends StatelessWidget {
                   done: (count, found) =>
                       _LoadingBody(photoCount: count, found: found, done: true),
                   empty: () =>
-                      const AppEmptyState(message: AppStrings.loadingEmpty),
-                  error: (message) => AppErrorWidget(
-                    message: message,
+                      AppEmptyState(message: context.l10n.loadingEmpty),
+                  error: (failure) => AppErrorWidget(
+                    message: failure.text(context.l10n),
                     onRetry: context.read<LoadingCubit>().start,
                   ),
                 ),
@@ -94,13 +95,13 @@ class _LoadingBody extends StatelessWidget {
         ),
         const SizedBox(height: AppSizes.xl),
         Text(
-          done ? AppStrings.loadingDoneTitle : AppStrings.loadingTitle,
+          done ? context.l10n.loadingDoneTitle : context.l10n.loadingTitle,
           textAlign: TextAlign.center,
           style: textTheme.headlineLarge,
         ),
         const SizedBox(height: AppSizes.xs),
         Text(
-          AppStrings.photoCount(photoCount),
+          '📸 ${context.l10n.photos(photoCount)}',
           textAlign: TextAlign.center,
           style: textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
         ),
@@ -129,7 +130,7 @@ class _LoadingBody extends StatelessWidget {
         child: IgnorePointer(
           ignoring: !done,
           child: AppPrimaryButton(
-            label: AppStrings.seeMyTrips,
+            label: context.l10n.seeMyTrips,
             onPressed: () => context.go(AppRoutes.yourCountries),
           ),
         ),

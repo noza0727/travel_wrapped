@@ -4,7 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
+import 'package:travel_wrapped/core/l10n/l10n_formats.dart';
 import 'package:travel_wrapped/core/router/app_routes.dart';
 import 'package:travel_wrapped/core/theme/app_theme.dart';
 import 'package:travel_wrapped/domain/entities/country_outline.dart';
@@ -14,6 +15,7 @@ import 'package:travel_wrapped/domain/entities/trip_preferences.dart';
 import 'package:travel_wrapped/presentation/common/app_error_widget.dart';
 import 'package:travel_wrapped/presentation/common/app_loading_indicator.dart';
 import 'package:travel_wrapped/presentation/common/app_primary_button.dart';
+import 'package:travel_wrapped/presentation/common/localized_names.dart';
 import 'package:travel_wrapped/presentation/features/your_countries/bloc/your_countries_cubit.dart';
 import 'package:travel_wrapped/presentation/features/your_countries/bloc/your_countries_state.dart';
 import 'package:travel_wrapped/presentation/features/your_countries/widgets/home_confirm_card.dart';
@@ -36,7 +38,9 @@ class YourCountriesPage extends StatelessWidget {
               final notice = (state as YourCountriesLoaded).notice!;
               ScaffoldMessenger.of(context)
                 ..hideCurrentSnackBar()
-                ..showSnackBar(SnackBar(content: Text(notice)));
+                ..showSnackBar(
+                  SnackBar(content: Text(notice.text(context.l10n))),
+                );
             },
             builder: (context, state) => state.when(
               initial: () => const SizedBox.shrink(),
@@ -51,8 +55,8 @@ class YourCountriesPage extends StatelessWidget {
                         outlines: outlines,
                         savingHome: busy,
                       ),
-              error: (message) => AppErrorWidget(
-                message: message,
+              error: (failure) => AppErrorWidget(
+                message: failure.text(context.l10n),
                 onRetry: () => context.go(AppRoutes.loading),
               ),
             ),
@@ -109,7 +113,7 @@ class _ChoicesBody extends StatelessWidget {
             AppSizes.lg,
           ),
           child: AppPrimaryButton(
-            label: AppStrings.looksGood,
+            label: context.l10n.looksGood,
             onPressed: () => context.go(AppRoutes.home),
           ),
         ),
@@ -120,10 +124,10 @@ class _ChoicesBody extends StatelessWidget {
   List<Widget> _buildHeader(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     return [
-      Text(AppStrings.yourCountriesTitle, style: textTheme.displaySmall),
+      Text(context.l10n.yourCountriesTitle, style: textTheme.displaySmall),
       const SizedBox(height: AppSizes.sm),
       Text(
-        AppStrings.yourCountriesSubtitle,
+        context.l10n.yourCountriesSubtitle,
         style: textTheme.bodyLarge?.copyWith(color: AppColors.textSecondary),
       ),
       const SizedBox(height: AppSizes.xl),
@@ -156,10 +160,10 @@ class _ChoicesBody extends StatelessWidget {
       if (home != null)
         PlaceChoiceRow(
           key: const ValueKey('home'),
-          title: AppStrings.aroundHome,
-          meta: AppStrings.homeMeta(
+          title: context.l10n.aroundHome,
+          meta: context.l10n.homeMeta(
             home.country.flag,
-            home.country.name,
+            home.country.nameIn(context.l10n),
             home.photoCount,
           ),
           included: preferences.includeHome,
@@ -172,13 +176,13 @@ class _ChoicesBody extends StatelessWidget {
       for (final visit in visits)
         PlaceChoiceRow(
           key: ValueKey(visit.country.code),
-          title: '${visit.country.name} ${visit.country.flag}',
-          meta: AppStrings.visitMeta(
+          title: '${visit.country.nameIn(context.l10n)} ${visit.country.flag}',
+          meta: context.l10n.visitMeta(
             visit.dayCount,
             visit.photoCount,
             domestic: visit.country == home?.country,
           ),
-          hint: visit.looksLikeLayover ? AppStrings.layoverHint : null,
+          hint: visit.looksLikeLayover ? context.l10n.layoverHint : null,
           included: preferences.includes(visit),
           thumbnail: thumbnails[visit.coverPhotoId],
           onTap: () => cubit.toggleCountry(visit),

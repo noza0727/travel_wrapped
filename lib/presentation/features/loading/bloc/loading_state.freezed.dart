@@ -396,14 +396,14 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function( int photoCount,  List<FoundCountry> found)?  scanning,TResult Function( int photoCount,  List<FoundCountry> found)?  done,TResult Function()?  empty,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function( int photoCount,  List<FoundCountry> found)?  scanning,TResult Function( int photoCount,  List<FoundCountry> found)?  done,TResult Function()?  empty,TResult Function( Failure failure)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case LoadingInitial() when initial != null:
 return initial();case LoadingScanning() when scanning != null:
 return scanning(_that.photoCount,_that.found);case LoadingDone() when done != null:
 return done(_that.photoCount,_that.found);case LoadingEmpty() when empty != null:
 return empty();case LoadingError() when error != null:
-return error(_that.message);case _:
+return error(_that.failure);case _:
   return orElse();
 
 }
@@ -421,14 +421,14 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function( int photoCount,  List<FoundCountry> found)  scanning,required TResult Function( int photoCount,  List<FoundCountry> found)  done,required TResult Function()  empty,required TResult Function( String message)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function( int photoCount,  List<FoundCountry> found)  scanning,required TResult Function( int photoCount,  List<FoundCountry> found)  done,required TResult Function()  empty,required TResult Function( Failure failure)  error,}) {final _that = this;
 switch (_that) {
 case LoadingInitial():
 return initial();case LoadingScanning():
 return scanning(_that.photoCount,_that.found);case LoadingDone():
 return done(_that.photoCount,_that.found);case LoadingEmpty():
 return empty();case LoadingError():
-return error(_that.message);}
+return error(_that.failure);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -442,14 +442,14 @@ return error(_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function( int photoCount,  List<FoundCountry> found)?  scanning,TResult? Function( int photoCount,  List<FoundCountry> found)?  done,TResult? Function()?  empty,TResult? Function( String message)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function( int photoCount,  List<FoundCountry> found)?  scanning,TResult? Function( int photoCount,  List<FoundCountry> found)?  done,TResult? Function()?  empty,TResult? Function( Failure failure)?  error,}) {final _that = this;
 switch (_that) {
 case LoadingInitial() when initial != null:
 return initial();case LoadingScanning() when scanning != null:
 return scanning(_that.photoCount,_that.found);case LoadingDone() when done != null:
 return done(_that.photoCount,_that.found);case LoadingEmpty() when empty != null:
 return empty();case LoadingError() when error != null:
-return error(_that.message);case _:
+return error(_that.failure);case _:
   return null;
 
 }
@@ -677,10 +677,10 @@ String toString() {
 
 
 class LoadingError implements LoadingState {
-  const LoadingError(this.message);
+  const LoadingError(this.failure);
   
 
- final  String message;
+ final  Failure failure;
 
 /// Create a copy of LoadingState
 /// with the given fields replaced by the non-null parameter values.
@@ -692,18 +692,18 @@ $LoadingErrorCopyWith<LoadingError> get copyWith => _$LoadingErrorCopyWithImpl<L
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is LoadingError&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is LoadingError&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,message);
+    return Object.hash(runtimeType,failure);
 }
 
 @override
 String toString() {
-    return 'LoadingState.error(message: $message)';
+    return 'LoadingState.error(failure: $failure)';
 }
 
 
@@ -714,7 +714,7 @@ abstract mixin class $LoadingErrorCopyWith<$Res> implements $LoadingStateCopyWit
   factory $LoadingErrorCopyWith(LoadingError value, $Res Function(LoadingError) _then) = _$LoadingErrorCopyWithImpl;
 @useResult
 $Res call({
- String message
+ Failure failure
 });
 
 
@@ -731,10 +731,10 @@ class _$LoadingErrorCopyWithImpl<$Res>
 
 /// Create a copy of LoadingState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? failure = null,}) {
   return _then(LoadingError(
-null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String,
+null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as Failure,
   ));
 }
 

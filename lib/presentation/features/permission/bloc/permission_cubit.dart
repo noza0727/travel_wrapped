@@ -19,7 +19,7 @@ class PermissionCubit extends Cubit<PermissionState> {
     final result = await _requestAccess(const NoParams());
     if (isClosed) return;
     result.fold(
-      (failure) => emit(PermissionState.error(failure.message)),
+      (failure) => emit(PermissionState.error(failure)),
       (access) => emit(
         access.canRead
             ? const PermissionState.granted()
@@ -33,7 +33,7 @@ class PermissionCubit extends Cubit<PermissionState> {
     final result = await _openSettings(const NoParams());
     if (isClosed) return;
     result.fold(
-      (failure) => emit(PermissionState.error(failure.message)),
+      (failure) => emit(PermissionState.error(failure)),
       (_) => emit(const PermissionState.initial()),
     );
   }

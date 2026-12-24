@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/core/router/app_routes.dart';
 import 'package:travel_wrapped/core/theme/app_theme.dart';
 import 'package:travel_wrapped/domain/entities/country_visit.dart';
@@ -16,6 +16,7 @@ import 'package:travel_wrapped/presentation/common/app_loading_indicator.dart';
 import 'package:travel_wrapped/presentation/common/app_primary_button.dart';
 import 'package:travel_wrapped/presentation/common/app_secondary_button.dart';
 import 'package:travel_wrapped/presentation/common/app_tab_bar.dart';
+import 'package:travel_wrapped/presentation/common/localized_names.dart';
 import 'package:travel_wrapped/presentation/features/home/bloc/home_cubit.dart';
 import 'package:travel_wrapped/presentation/features/home/bloc/home_state.dart';
 import 'package:travel_wrapped/presentation/features/home/widgets/country_trip_card.dart';
@@ -36,9 +37,9 @@ class HomePage extends StatelessWidget {
             loaded: (trips, covers) => trips.isEmpty
                 ? const _NoTrips()
                 : _TripsBody(trips: trips, covers: covers),
-            error: (message) => SafeArea(
+            error: (failure) => SafeArea(
               child: AppErrorWidget(
-                message: message,
+                message: failure.text(context.l10n),
                 onRetry: () => context.read<HomeCubit>().load(),
               ),
             ),
@@ -75,8 +76,8 @@ class _TripsBody extends StatelessWidget {
           right: AppSizes.xl,
           bottom:
               tabBarBottom - AppSizes.tabBarBottom + AppSizes.recapButtonBottom,
-          child: const AppPrimaryButton(
-            label: AppStrings.watchRecap,
+          child: AppPrimaryButton(
+            label: context.l10n.watchRecap,
             onPressed: null,
           ),
         ),
@@ -99,11 +100,11 @@ class _TripsBody extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     return [
       Text(
-        AppStrings.homeGreeting,
+        context.l10n.homeGreeting,
         style: textTheme.bodyLarge?.copyWith(color: AppColors.textSecondary),
       ),
       const SizedBox(height: AppSizes.homeTitleTop),
-      Text(AppStrings.homeTitle(trips.length), style: textTheme.displaySmall),
+      Text(context.l10n.homeTitle(trips.length), style: textTheme.displaySmall),
       const SizedBox(height: AppSizes.xl),
     ];
   }
@@ -140,7 +141,7 @@ class _NoTrips extends StatelessWidget {
     return SafeArea(
       child: Column(
         children: [
-          const Expanded(child: AppEmptyState(message: AppStrings.homeEmpty)),
+          Expanded(child: AppEmptyState(message: context.l10n.homeEmpty)),
           Padding(
             padding: const EdgeInsets.fromLTRB(
               AppSizes.screenGutter,
@@ -149,7 +150,7 @@ class _NoTrips extends StatelessWidget {
               AppSizes.lg,
             ),
             child: AppSecondaryButton(
-              label: AppStrings.chooseCountries,
+              label: context.l10n.chooseCountries,
               onPressed: () => context.go(AppRoutes.yourCountries),
             ),
           ),

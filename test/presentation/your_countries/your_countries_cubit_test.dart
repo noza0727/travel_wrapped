@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/presentation/common/app_notice.dart';
 import 'package:travel_wrapped/domain/entities/country.dart';
 import 'package:travel_wrapped/domain/entities/country_visit.dart';
 import 'package:travel_wrapped/domain/entities/geo_point.dart';
@@ -99,7 +99,7 @@ void main() {
 
     final state = cubit.state as YourCountriesLoaded;
     expect(state.preferences.includeHome, isFalse);
-    expect(state.notice, AppStrings.saveFailed);
+    expect(state.notice, AppNotice.saveFailed);
     await cubit.close();
   });
 

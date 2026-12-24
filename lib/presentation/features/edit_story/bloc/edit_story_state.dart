@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:travel_wrapped/domain/entities/country_album.dart';
+import 'package:travel_wrapped/core/errors/failures.dart';
+import 'package:travel_wrapped/presentation/common/app_notice.dart';
 
 part 'edit_story_state.freezed.dart';
 
@@ -23,7 +25,7 @@ sealed class EditStoryState with _$EditStoryState {
     @Default(<String>{}) Set<String> failedScreenPhotos,
 
     /// One-off message for a snackbar, e.g. when saving failed.
-    String? notice,
+    AppNotice? notice,
   }) = EditStoryLoaded;
-  const factory EditStoryState.error(String message) = EditStoryError;
+  const factory EditStoryState.error(Failure failure) = EditStoryError;
 }

@@ -3,10 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/core/router/app_routes.dart';
 import 'package:travel_wrapped/core/theme/app_theme.dart';
 import 'package:travel_wrapped/presentation/common/app_error_widget.dart';
 import 'package:travel_wrapped/presentation/common/app_loading_indicator.dart';
+import 'package:travel_wrapped/presentation/common/localized_names.dart';
 import 'package:travel_wrapped/presentation/features/country_story/bloc/country_story_cubit.dart';
 import 'package:travel_wrapped/presentation/features/country_story/bloc/country_story_state.dart';
 import 'package:travel_wrapped/presentation/features/country_story/widgets/story_player.dart';
@@ -41,10 +43,10 @@ class CountryStoryPage extends StatelessWidget {
               onEdit: () => _edit(context),
             ),
             finished: () => const _Backdrop(),
-            error: (message) => _Backdrop(
+            error: (failure) => _Backdrop(
               child: SafeArea(
                 child: AppErrorWidget(
-                  message: message,
+                  message: failure.text(context.l10n),
                   onRetry: () => context.read<CountryStoryCubit>().load(code),
                 ),
               ),

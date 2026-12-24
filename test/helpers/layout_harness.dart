@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:travel_wrapped/core/l10n/app_localizations.dart';
 import 'package:travel_wrapped/core/theme/app_theme.dart';
 
 /// A phone screen to lay pages out on: logical size plus system insets.
@@ -28,12 +29,14 @@ Future<void> loadAppFonts() async {
   await loader.load();
 }
 
-/// Shows [page] full-screen on [phone] with text scaled by [textScale].
+/// Shows [page] full-screen on [phone] in [locale], with text scaled by
+/// [textScale].
 Future<void> pumpPage(
   WidgetTester tester,
   Widget page, {
   required Phone phone,
   required double textScale,
+  Locale locale = const Locale('en'),
 }) async {
   const ratio = 3.0;
   tester.view
@@ -54,6 +57,12 @@ Future<void> pumpPage(
   await tester.pumpWidget(
     MaterialApp.router(
       theme: AppTheme.light(),
+      locale: locale,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: GoRouter(
         routes: [GoRoute(path: '/', builder: (_, _) => page)],
       ),

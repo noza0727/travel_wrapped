@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/core/theme/app_theme.dart';
 import 'package:travel_wrapped/domain/entities/country_album.dart';
 import 'package:travel_wrapped/domain/usecases/get_country_album.dart';
@@ -12,6 +12,7 @@ import 'package:travel_wrapped/presentation/common/app_error_widget.dart';
 import 'package:travel_wrapped/presentation/common/app_loading_indicator.dart';
 import 'package:travel_wrapped/presentation/common/app_secondary_button.dart';
 import 'package:travel_wrapped/presentation/common/app_text_button.dart';
+import 'package:travel_wrapped/presentation/common/localized_names.dart';
 import 'package:travel_wrapped/presentation/features/edit_story/bloc/edit_story_cubit.dart';
 import 'package:travel_wrapped/presentation/features/edit_story/bloc/edit_story_state.dart';
 import 'package:travel_wrapped/presentation/features/edit_story/widgets/photo_picker_sheet.dart';
@@ -38,7 +39,9 @@ class EditStoryPage extends StatelessWidget {
               final notice = (state as EditStoryLoaded).notice!;
               ScaffoldMessenger.of(context)
                 ..hideCurrentSnackBar()
-                ..showSnackBar(SnackBar(content: Text(notice)));
+                ..showSnackBar(
+                  SnackBar(content: Text(notice.text(context.l10n))),
+                );
             },
             buildWhen: (prev, next) =>
                 prev.runtimeType != next.runtimeType ||
@@ -49,8 +52,8 @@ class EditStoryPage extends StatelessWidget {
               initial: () => const SizedBox.shrink(),
               loading: () => const AppLoadingIndicator(),
               loaded: (album, _, _, _, _) => _EditBody(album: album),
-              error: (message) => AppErrorWidget(
-                message: message,
+              error: (failure) => AppErrorWidget(
+                message: failure.text(context.l10n),
                 onRetry: () => context.read<EditStoryCubit>().load(code),
               ),
             ),
@@ -79,7 +82,7 @@ class _EditBody extends StatelessWidget {
       children: [
         _buildTopBar(context),
         const SizedBox(height: AppSizes.xl),
-        Text(AppStrings.coverTitle, style: textTheme.titleLarge),
+        Text(context.l10n.coverTitle, style: textTheme.titleLarge),
         const SizedBox(height: AppSizes.md),
         SizedBox(
           height: AppSizes.editCoverHeight,
@@ -91,7 +94,7 @@ class _EditBody extends StatelessWidget {
         ),
         const SizedBox(height: AppSizes.md),
         AppSecondaryButton(
-          label: AppStrings.changeCover,
+          label: context.l10n.changeCover,
           onPressed: () => _pickCover(context),
         ),
         const SizedBox(height: AppSizes.huge),
@@ -109,12 +112,12 @@ class _EditBody extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              AppStrings.storyPhotosTitle,
+              context.l10n.storyPhotosTitle,
               style: textTheme.titleLarge,
             ),
           ),
           Text(
-            AppStrings.storyPhotoCount(
+            context.l10n.storyPhotoCount(
               story.length,
               GetCountryAlbumUseCase.maxMoments,
             ),
@@ -126,7 +129,7 @@ class _EditBody extends StatelessWidget {
       ),
       const SizedBox(height: AppSizes.xs),
       Text(
-        AppStrings.editStoryHint,
+        context.l10n.editStoryHint,
         style: textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
       ),
       const SizedBox(height: AppSizes.md),
@@ -140,7 +143,7 @@ class _EditBody extends StatelessWidget {
       ),
       if (!album.edits.isEmpty) ...[
         const SizedBox(height: AppSizes.xl),
-        AppTextButton(label: AppStrings.resetStory, onPressed: cubit.reset),
+        AppTextButton(label: context.l10n.resetStory, onPressed: cubit.reset),
       ],
     ];
   }
@@ -155,9 +158,9 @@ class _EditBody extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(AppStrings.editStory, style: textTheme.headlineSmall),
+              Text(context.l10n.editStory, style: textTheme.headlineSmall),
               Text(
-                '${album.country.flag} ${album.country.name}',
+                '${album.country.flag} ${album.country.nameIn(context.l10n)}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: textTheme.bodyMedium?.copyWith(
@@ -177,7 +180,7 @@ class _EditBody extends StatelessWidget {
     final cubit = context.read<EditStoryCubit>();
     final id = await showPhotoPicker(
       context,
-      title: AppStrings.pickCover,
+      title: context.l10n.pickCover,
       photos: album.photos,
       selectedId: album.coverPhotoId,
     );
@@ -188,7 +191,7 @@ class _EditBody extends StatelessWidget {
     final cubit = context.read<EditStoryCubit>();
     final id = await showPhotoPicker(
       context,
-      title: AppStrings.pickPhoto,
+      title: context.l10n.pickPhoto,
       photos: album.photos,
       takenIds: _storyIds,
     );
@@ -199,7 +202,7 @@ class _EditBody extends StatelessWidget {
     final cubit = context.read<EditStoryCubit>();
     final id = await showPhotoPicker(
       context,
-      title: AppStrings.pickPhoto,
+      title: context.l10n.pickPhoto,
       photos: album.photos,
       takenIds: _storyIds,
     );

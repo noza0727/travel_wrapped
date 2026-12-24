@@ -46,7 +46,7 @@ class GetCountryAlbumUseCase
   ) {
     final photos = _awayPhotos(scan, code);
     if (photos.isEmpty) {
-      return const Left(CacheFailure('No photos for this country.'));
+      return const Left(NoCountryPhotosFailure());
     }
     final byId = {for (final p in photos) p.photoId: p};
     final chosen = [

@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/core/theme/app_shadows.dart';
 import 'package:travel_wrapped/domain/entities/country.dart';
 import 'package:travel_wrapped/presentation/common/app_primary_button.dart';
+import 'package:travel_wrapped/presentation/common/localized_names.dart';
 
 /// Bottom card on the pick-home map: what was tapped and the save button.
 class PickHomePanel extends StatelessWidget {
@@ -26,9 +27,12 @@ class PickHomePanel extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final country = this.country;
     final message = switch ((country, onWater)) {
-      (final Country c, _) => AppStrings.pickHomeAt(c.flag, c.name),
-      (null, true) => AppStrings.pickHomeOnWater,
-      (null, false) => AppStrings.pickHomeHint,
+      (final Country c, _) => context.l10n.pickHomeAt(
+        c.flag,
+        c.nameIn(context.l10n),
+      ),
+      (null, true) => context.l10n.pickHomeOnWater,
+      (null, false) => context.l10n.pickHomeHint,
     };
     return Container(
       padding: const EdgeInsets.all(AppSizes.pickHomePanelPadding),
@@ -45,7 +49,7 @@ class PickHomePanel extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(AppStrings.pickHomeTitle, style: textTheme.titleLarge),
+            Text(context.l10n.pickHomeTitle, style: textTheme.titleLarge),
             const SizedBox(height: AppSizes.xs),
             Text(
               message,
@@ -55,7 +59,7 @@ class PickHomePanel extends StatelessWidget {
             ),
             const SizedBox(height: AppSizes.lg),
             AppPrimaryButton(
-              label: AppStrings.pickHomeSave,
+              label: context.l10n.pickHomeSave,
               onPressed: country == null || saving ? null : onSave,
             ),
           ],

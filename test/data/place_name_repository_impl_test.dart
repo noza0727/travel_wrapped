@@ -11,13 +11,15 @@ class _Geocoder implements PlaceNameDataSource {
   final Map<double, String?> table;
   final int? failAfter;
   final asked = <double>[];
+  final languages = <String>[];
 
   @override
-  Future<String?> lookup(double lat, double lon) async {
+  Future<String?> lookup(double lat, double lon, String language) async {
     if (failAfter != null && asked.length >= failAfter!) {
       throw const PlaceNameException();
     }
     asked.add(lat);
+    languages.add(language);
     return table[lat];
   }
 }
@@ -45,11 +47,13 @@ void main() {
     final first = await PlaceNameRepositoryImpl(
       geocoder,
       cache,
+      () => 'en',
     ).names([_bangkok]);
     // A new repository (e.g. next launch) reads the saved names.
     final again = await PlaceNameRepositoryImpl(
       geocoder,
       cache,
+      () => 'en',
     ).names([_bangkok, _bangkokNearby]);
 
     expect(first.getOrElse((_) => {}), {_bangkok: 'Bangkok'});
@@ -67,6 +71,7 @@ void main() {
     final result = await PlaceNameRepositoryImpl(
       offline,
       cache,
+      () => 'en',
     ).names([_bangkok, _krabi]);
 
     expect(result.getOrElse((_) => {}), {_bangkok: 'Bangkok'});
@@ -75,10 +80,26 @@ void main() {
 
   test('a place with no name is remembered and left out', () async {
     final geocoder = _Geocoder({0.5: null});
-    final repo = PlaceNameRepositoryImpl(geocoder, _Cache());
+    final repo = PlaceNameRepositoryImpl(geocoder, _Cache(), () => 'en');
 
     expect((await repo.names([_sea])).getOrElse((_) => {}), isEmpty);
     await repo.names([_sea]);
     expect(geocoder.asked, [0.5]);
+  });
+
+  test('names are kept apart by language', () async {
+    final cache = _Cache()..stored = {'13.75,100.50': 'Bangkok'};
+    final geocoder = _Geocoder({13.75: 'Бангкок'});
+    var language = 'ru';
+    final repo = PlaceNameRepositoryImpl(geocoder, cache, () => language);
+
+    final russian = await repo.names([_bangkok]);
+    language = 'en';
+    final english = await repo.names([_bangkok]);
+
+    expect(russian.getOrElse((_) => {}), {_bangkok: 'Бангкок'});
+    // Names saved before the app had languages still count as English.
+    expect(english.getOrElse((_) => {}), {_bangkok: 'Bangkok'});
+    expect(geocoder.languages, ['ru']);
   });
 }

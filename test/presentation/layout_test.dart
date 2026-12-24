@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:travel_wrapped/core/errors/failures.dart';
+import 'package:travel_wrapped/core/l10n/app_localizations.dart';
 import 'package:travel_wrapped/domain/entities/country.dart';
 import 'package:travel_wrapped/domain/entities/country_visit.dart';
 import 'package:travel_wrapped/domain/entities/geo_point.dart';
@@ -201,7 +203,7 @@ final Map<String, Widget Function()> _screens = {
   ),
   'Loading – error': () => BlocProvider<LoadingCubit>(
     create: (_) => SeededLoadingCubit(
-      const LoadingState.error('The photo library could not be read.'),
+      const LoadingState.error(PhotoLibraryFailure('no access')),
     ),
     child: const LoadingPage(),
   ),
@@ -273,19 +275,26 @@ final Map<String, Widget Function()> _screens = {
 
 void main() {
   setUpAll(loadAppFonts);
-
   for (final phone in phones) {
     for (final scale in textScales) {
-      group('${phone.name}, text ×$scale', () {
-        for (final MapEntry(key: name, value: build) in _screens.entries) {
-          testWidgets('$name fits without overflow', (tester) async {
-            await pumpPage(tester, build(), phone: phone, textScale: scale);
+      for (final locale in AppLocalizations.supportedLocales) {
+        group('${phone.name}, text ×$scale, $locale', () {
+          for (final MapEntry(key: name, value: build) in _screens.entries) {
+            testWidgets('$name fits without overflow', (tester) async {
+              await pumpPage(
+                tester,
+                build(),
+                phone: phone,
+                textScale: scale,
+                locale: locale,
+              );
 
-            expect(tester.takeException(), isNull);
-            expectNoClippedText(tester);
-          });
-        }
-      });
+              expect(tester.takeException(), isNull);
+              expectNoClippedText(tester);
+            });
+          }
+        });
+      }
     }
   }
 }

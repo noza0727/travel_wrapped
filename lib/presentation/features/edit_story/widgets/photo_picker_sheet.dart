@@ -2,7 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
+import 'package:travel_wrapped/core/l10n/l10n_formats.dart';
 import 'package:travel_wrapped/domain/entities/story_moment.dart';
 import 'package:travel_wrapped/domain/usecases/get_country_album.dart';
 import 'package:travel_wrapped/presentation/features/edit_story/bloc/edit_story_cubit.dart';
@@ -77,7 +78,7 @@ class _PhotoPickerSheet extends StatelessWidget {
         Text(title, style: textTheme.headlineSmall),
         const SizedBox(height: AppSizes.xs),
         Text(
-          AppStrings.pickerHint,
+          context.l10n.pickerHint,
           style: textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
         ),
         const SizedBox(height: AppSizes.sm),
@@ -103,7 +104,7 @@ class _PhotoPickerSheet extends StatelessWidget {
       ),
       sliver: SliverToBoxAdapter(
         child: Text(
-          AppStrings.storyDate(day.first.takenAt),
+          context.l10n.dayWithWeekday(day.first.takenAt),
           style: Theme.of(context).textTheme.titleMedium,
         ),
       ),
@@ -121,9 +122,9 @@ class _PhotoPickerSheet extends StatelessWidget {
           final photo = day[i];
           final id = photo.photoId;
           final unavailable = id == selectedId
-              ? AppStrings.currentCover
+              ? context.l10n.currentCover
               : takenIds.contains(id)
-              ? AppStrings.alreadyInStory
+              ? context.l10n.alreadyInStory
               : null;
           return PhotoThumb(
             key: ValueKey(id),

@@ -22,7 +22,14 @@ class MapDetailsModel {
     final json = jsonDecode(source) as Map<String, dynamic>;
     final labels = [
       for (final row in _rows(json['countries']))
-        _label(row[1], row[2], row[3], row[4], MapLabelKind.country, row[0]),
+        _label(
+          row[1],
+          row[2],
+          row[3],
+          row[4],
+          MapLabelKind.country,
+          code: row[0],
+        ),
       for (final row in _rows(json['cities']))
         _label(
           row[0],
@@ -30,13 +37,14 @@ class MapDetailsModel {
           row[2],
           row[3],
           row[4] == 1 ? MapLabelKind.capital : MapLabelKind.city,
+          nameRu: row.elementAtOrNull(5),
         ),
       for (final row in _rows(json['waters']))
         _label(row[0], row[1], row[2], row[3], switch (row[4]) {
           'o' => MapLabelKind.ocean,
           'l' => MapLabelKind.lake,
           _ => MapLabelKind.sea,
-        }),
+        }, nameRu: row.elementAtOrNull(5)),
     ]..sort(_byImportance);
     return MapDetailsModel(
       labels: labels,
@@ -77,14 +85,16 @@ class MapDetailsModel {
     Object? lon,
     Object? lat,
     Object? minZoom,
-    MapLabelKind kind, [
+    MapLabelKind kind, {
     Object? code,
-  ]) => MapLabel(
+    Object? nameRu,
+  }) => MapLabel(
     name: name! as String,
     point: GeoPoint(_num(lat), _num(lon)),
     minZoom: _num(minZoom),
     kind: kind,
     countryCode: code as String?,
+    nameRu: nameRu as String?,
   );
 }
 

@@ -126,13 +126,13 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( HomeArea? home,  List<CountryVisit> visits,  TripPreferences preferences,  Map<String, Uint8List> thumbnails,  List<CountryOutline> outlines,  bool savingHome,  String? notice)?  loaded,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( HomeArea? home,  List<CountryVisit> visits,  TripPreferences preferences,  Map<String, Uint8List> thumbnails,  List<CountryOutline> outlines,  bool savingHome,  AppNotice? notice)?  loaded,TResult Function( Failure failure)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case YourCountriesInitial() when initial != null:
 return initial();case YourCountriesLoading() when loading != null:
 return loading();case YourCountriesLoaded() when loaded != null:
 return loaded(_that.home,_that.visits,_that.preferences,_that.thumbnails,_that.outlines,_that.savingHome,_that.notice);case YourCountriesError() when error != null:
-return error(_that.message);case _:
+return error(_that.failure);case _:
   return orElse();
 
 }
@@ -150,13 +150,13 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( HomeArea? home,  List<CountryVisit> visits,  TripPreferences preferences,  Map<String, Uint8List> thumbnails,  List<CountryOutline> outlines,  bool savingHome,  String? notice)  loaded,required TResult Function( String message)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( HomeArea? home,  List<CountryVisit> visits,  TripPreferences preferences,  Map<String, Uint8List> thumbnails,  List<CountryOutline> outlines,  bool savingHome,  AppNotice? notice)  loaded,required TResult Function( Failure failure)  error,}) {final _that = this;
 switch (_that) {
 case YourCountriesInitial():
 return initial();case YourCountriesLoading():
 return loading();case YourCountriesLoaded():
 return loaded(_that.home,_that.visits,_that.preferences,_that.thumbnails,_that.outlines,_that.savingHome,_that.notice);case YourCountriesError():
-return error(_that.message);}
+return error(_that.failure);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -170,13 +170,13 @@ return error(_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( HomeArea? home,  List<CountryVisit> visits,  TripPreferences preferences,  Map<String, Uint8List> thumbnails,  List<CountryOutline> outlines,  bool savingHome,  String? notice)?  loaded,TResult? Function( String message)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( HomeArea? home,  List<CountryVisit> visits,  TripPreferences preferences,  Map<String, Uint8List> thumbnails,  List<CountryOutline> outlines,  bool savingHome,  AppNotice? notice)?  loaded,TResult? Function( Failure failure)?  error,}) {final _that = this;
 switch (_that) {
 case YourCountriesInitial() when initial != null:
 return initial();case YourCountriesLoading() when loading != null:
 return loading();case YourCountriesLoaded() when loaded != null:
 return loaded(_that.home,_that.visits,_that.preferences,_that.thumbnails,_that.outlines,_that.savingHome,_that.notice);case YourCountriesError() when error != null:
-return error(_that.message);case _:
+return error(_that.failure);case _:
   return null;
 
 }
@@ -285,7 +285,7 @@ class YourCountriesLoaded implements YourCountriesState {
 /// Whether a home choice is being saved.
 @JsonKey() final  bool savingHome;
 /// One-off message for a snackbar, e.g. when saving failed.
- final  String? notice;
+ final  AppNotice? notice;
 
 /// Create a copy of YourCountriesState
 /// with the given fields replaced by the non-null parameter values.
@@ -319,7 +319,7 @@ abstract mixin class $YourCountriesLoadedCopyWith<$Res> implements $YourCountrie
   factory $YourCountriesLoadedCopyWith(YourCountriesLoaded value, $Res Function(YourCountriesLoaded) _then) = _$YourCountriesLoadedCopyWithImpl;
 @useResult
 $Res call({
- HomeArea? home, List<CountryVisit> visits, TripPreferences preferences, Map<String, Uint8List> thumbnails, List<CountryOutline> outlines, bool savingHome, String? notice
+ HomeArea? home, List<CountryVisit> visits, TripPreferences preferences, Map<String, Uint8List> thumbnails, List<CountryOutline> outlines, bool savingHome, AppNotice? notice
 });
 
 
@@ -345,7 +345,7 @@ as TripPreferences,thumbnails: null == thumbnails ? _self._thumbnails : thumbnai
 as Map<String, Uint8List>,outlines: null == outlines ? _self._outlines : outlines // ignore: cast_nullable_to_non_nullable
 as List<CountryOutline>,savingHome: null == savingHome ? _self.savingHome : savingHome // ignore: cast_nullable_to_non_nullable
 as bool,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
-as String?,
+as AppNotice?,
   ));
 }
 
@@ -356,10 +356,10 @@ as String?,
 
 
 class YourCountriesError implements YourCountriesState {
-  const YourCountriesError(this.message);
+  const YourCountriesError(this.failure);
   
 
- final  String message;
+ final  Failure failure;
 
 /// Create a copy of YourCountriesState
 /// with the given fields replaced by the non-null parameter values.
@@ -371,18 +371,18 @@ $YourCountriesErrorCopyWith<YourCountriesError> get copyWith => _$YourCountriesE
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is YourCountriesError&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is YourCountriesError&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,message);
+    return Object.hash(runtimeType,failure);
 }
 
 @override
 String toString() {
-    return 'YourCountriesState.error(message: $message)';
+    return 'YourCountriesState.error(failure: $failure)';
 }
 
 
@@ -393,7 +393,7 @@ abstract mixin class $YourCountriesErrorCopyWith<$Res> implements $YourCountries
   factory $YourCountriesErrorCopyWith(YourCountriesError value, $Res Function(YourCountriesError) _then) = _$YourCountriesErrorCopyWithImpl;
 @useResult
 $Res call({
- String message
+ Failure failure
 });
 
 
@@ -410,10 +410,10 @@ class _$YourCountriesErrorCopyWithImpl<$Res>
 
 /// Create a copy of YourCountriesState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? failure = null,}) {
   return _then(YourCountriesError(
-null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String,
+null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as Failure,
   ));
 }
 

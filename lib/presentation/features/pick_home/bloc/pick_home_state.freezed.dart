@@ -129,14 +129,14 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<CountryOutline> outlines,  GeoPoint? start,  GeoPoint? picked,  Country? pickedCountry,  bool onWater,  bool saving,  String? notice)?  ready,TResult Function()?  saved,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<CountryOutline> outlines,  GeoPoint? start,  GeoPoint? picked,  Country? pickedCountry,  bool onWater,  bool saving,  AppNotice? notice)?  ready,TResult Function()?  saved,TResult Function( Failure failure)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case PickHomeInitial() when initial != null:
 return initial();case PickHomeLoading() when loading != null:
 return loading();case PickHomeReady() when ready != null:
 return ready(_that.outlines,_that.start,_that.picked,_that.pickedCountry,_that.onWater,_that.saving,_that.notice);case PickHomeSaved() when saved != null:
 return saved();case PickHomeError() when error != null:
-return error(_that.message);case _:
+return error(_that.failure);case _:
   return orElse();
 
 }
@@ -154,14 +154,14 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<CountryOutline> outlines,  GeoPoint? start,  GeoPoint? picked,  Country? pickedCountry,  bool onWater,  bool saving,  String? notice)  ready,required TResult Function()  saved,required TResult Function( String message)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<CountryOutline> outlines,  GeoPoint? start,  GeoPoint? picked,  Country? pickedCountry,  bool onWater,  bool saving,  AppNotice? notice)  ready,required TResult Function()  saved,required TResult Function( Failure failure)  error,}) {final _that = this;
 switch (_that) {
 case PickHomeInitial():
 return initial();case PickHomeLoading():
 return loading();case PickHomeReady():
 return ready(_that.outlines,_that.start,_that.picked,_that.pickedCountry,_that.onWater,_that.saving,_that.notice);case PickHomeSaved():
 return saved();case PickHomeError():
-return error(_that.message);}
+return error(_that.failure);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -175,14 +175,14 @@ return error(_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<CountryOutline> outlines,  GeoPoint? start,  GeoPoint? picked,  Country? pickedCountry,  bool onWater,  bool saving,  String? notice)?  ready,TResult? Function()?  saved,TResult? Function( String message)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<CountryOutline> outlines,  GeoPoint? start,  GeoPoint? picked,  Country? pickedCountry,  bool onWater,  bool saving,  AppNotice? notice)?  ready,TResult? Function()?  saved,TResult? Function( Failure failure)?  error,}) {final _that = this;
 switch (_that) {
 case PickHomeInitial() when initial != null:
 return initial();case PickHomeLoading() when loading != null:
 return loading();case PickHomeReady() when ready != null:
 return ready(_that.outlines,_that.start,_that.picked,_that.pickedCountry,_that.onWater,_that.saving,_that.notice);case PickHomeSaved() when saved != null:
 return saved();case PickHomeError() when error != null:
-return error(_that.message);case _:
+return error(_that.failure);case _:
   return null;
 
 }
@@ -278,7 +278,7 @@ class PickHomeReady implements PickHomeState {
 @JsonKey() final  bool onWater;
 @JsonKey() final  bool saving;
 /// One-off message for a snackbar, e.g. when saving failed.
- final  String? notice;
+ final  AppNotice? notice;
 
 /// Create a copy of PickHomeState
 /// with the given fields replaced by the non-null parameter values.
@@ -312,7 +312,7 @@ abstract mixin class $PickHomeReadyCopyWith<$Res> implements $PickHomeStateCopyW
   factory $PickHomeReadyCopyWith(PickHomeReady value, $Res Function(PickHomeReady) _then) = _$PickHomeReadyCopyWithImpl;
 @useResult
 $Res call({
- List<CountryOutline> outlines, GeoPoint? start, GeoPoint? picked, Country? pickedCountry, bool onWater, bool saving, String? notice
+ List<CountryOutline> outlines, GeoPoint? start, GeoPoint? picked, Country? pickedCountry, bool onWater, bool saving, AppNotice? notice
 });
 
 
@@ -338,7 +338,7 @@ as GeoPoint?,pickedCountry: freezed == pickedCountry ? _self.pickedCountry : pic
 as Country?,onWater: null == onWater ? _self.onWater : onWater // ignore: cast_nullable_to_non_nullable
 as bool,saving: null == saving ? _self.saving : saving // ignore: cast_nullable_to_non_nullable
 as bool,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
-as String?,
+as AppNotice?,
   ));
 }
 
@@ -381,10 +381,10 @@ String toString() {
 
 
 class PickHomeError implements PickHomeState {
-  const PickHomeError(this.message);
+  const PickHomeError(this.failure);
   
 
- final  String message;
+ final  Failure failure;
 
 /// Create a copy of PickHomeState
 /// with the given fields replaced by the non-null parameter values.
@@ -396,18 +396,18 @@ $PickHomeErrorCopyWith<PickHomeError> get copyWith => _$PickHomeErrorCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is PickHomeError&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is PickHomeError&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,message);
+    return Object.hash(runtimeType,failure);
 }
 
 @override
 String toString() {
-    return 'PickHomeState.error(message: $message)';
+    return 'PickHomeState.error(failure: $failure)';
 }
 
 
@@ -418,7 +418,7 @@ abstract mixin class $PickHomeErrorCopyWith<$Res> implements $PickHomeStateCopyW
   factory $PickHomeErrorCopyWith(PickHomeError value, $Res Function(PickHomeError) _then) = _$PickHomeErrorCopyWithImpl;
 @useResult
 $Res call({
- String message
+ Failure failure
 });
 
 
@@ -435,10 +435,10 @@ class _$PickHomeErrorCopyWithImpl<$Res>
 
 /// Create a copy of PickHomeState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? failure = null,}) {
   return _then(PickHomeError(
-null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String,
+null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as Failure,
   ));
 }
 

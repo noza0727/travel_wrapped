@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_icons.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 
 /// What the user picked in the pin photo menu.
 enum PinPhotoAction { use, automatic }
@@ -39,7 +39,7 @@ Future<PinPhotoAction?> showPinPhotoMenu(
                 AppSizes.sm,
               ),
               child: Text(
-                AppStrings.pinPhotoMenuTitle,
+                context.l10n.pinPhotoMenuTitle,
                 style: textTheme.titleMedium,
               ),
             ),
@@ -47,14 +47,14 @@ Future<PinPhotoAction?> showPinPhotoMenu(
               _item(
                 context,
                 AppIcons.pin,
-                AppStrings.usePinPhoto,
+                context.l10n.usePinPhoto,
                 PinPhotoAction.use,
               ),
             if (pinChosen)
               _item(
                 context,
                 AppIcons.automatic,
-                AppStrings.useAutomaticPin,
+                context.l10n.useAutomaticPin,
                 PinPhotoAction.automatic,
               ),
           ],

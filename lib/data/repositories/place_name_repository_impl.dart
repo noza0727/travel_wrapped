@@ -10,10 +10,13 @@ import 'package:travel_wrapped/domain/repositories/place_name_repository.dart';
 /// geocoder one place at a time (it is rate limited), saving what it learns.
 /// Temporary until the backend names places; see docs/backend-migration.md.
 class PlaceNameRepositoryImpl implements PlaceNameRepository {
-  PlaceNameRepositoryImpl(this._geocoder, this._cache);
+  PlaceNameRepositoryImpl(this._geocoder, this._cache, this._language);
 
   final PlaceNameDataSource _geocoder;
   final PlaceNameCacheDataSource _cache;
+
+  /// The app's language code now; places are named in it.
+  final String Function() _language;
 
   /// Cache keys round to 0.01° (~1 km): nearby stops share one lookup.
   static const _keyDigits = 2;
@@ -24,14 +27,16 @@ class PlaceNameRepositoryImpl implements PlaceNameRepository {
   Future<Either<Failure, Map<GeoPoint, String>>> names(
     List<GeoPoint> points,
   ) async {
+    final language = _language();
     final known = _known ??= await _readCache();
     var learned = false;
     for (final point in points) {
-      final key = _key(point);
+      final key = _key(point, language);
       if (known.containsKey(key)) continue;
       try {
         known[key] =
-            await _geocoder.lookup(point.latitude, point.longitude) ?? '';
+            await _geocoder.lookup(point.latitude, point.longitude, language) ??
+            '';
         learned = true;
       } on PlaceNameException {
         // Offline or rate limited: stop here and try the rest next time.
@@ -42,7 +47,8 @@ class PlaceNameRepositoryImpl implements PlaceNameRepository {
     return Right({
       for (final point in points)
         // Shortened on the way out, so names saved before get it too.
-        if (known[_key(point)] case final String name when name.isNotEmpty)
+        if (known[_key(point, language)] case final String name
+            when name.isNotEmpty)
           point: shortPlaceName(name),
     });
   }
@@ -63,7 +69,9 @@ class PlaceNameRepositoryImpl implements PlaceNameRepository {
     }
   }
 
-  static String _key(GeoPoint p) =>
+  /// English names have no prefix, as saved before there were languages.
+  static String _key(GeoPoint p, String language) =>
+      '${language == 'en' ? '' : '$language:'}'
       '${p.latitude.toStringAsFixed(_keyDigits)},'
       '${p.longitude.toStringAsFixed(_keyDigits)}';
 }

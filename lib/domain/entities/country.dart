@@ -8,7 +8,7 @@ class Country extends Equatable {
   /// Two-letter code, e.g. `ID`.
   final String code;
 
-  /// English name, e.g. `Indonesia`.
+  /// English name, e.g. `Indonesia`. Screens show it translated.
   final String name;
 
   static const _regionalIndicatorA = 0x1F1E6;

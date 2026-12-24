@@ -10,9 +10,10 @@ import 'package:travel_wrapped/core/errors/exceptions.dart';
 /// sends the coordinates to them. Moves to the backend later; see
 /// docs/backend-migration.md.
 abstract class PlaceNameDataSource {
-  /// City or area at (`lat`, `lon`), or `null` if there is none (open sea).
+  /// City or area at (`lat`, `lon`), named in [language] (a code like
+  /// `ru`), or `null` if there is none (open sea).
   /// Throws [PlaceNameException] when offline or rate limited.
-  Future<String?> lookup(double lat, double lon);
+  Future<String?> lookup(double lat, double lon, String language);
 }
 
 /// [PlaceNameDataSource] using the `geocoding` package.
@@ -21,16 +22,13 @@ class GeocodingPlaceNameDataSource implements PlaceNameDataSource {
 
   final Geocoding _geocoding;
 
-  /// Names match the app's English text.
-  static const _locale = Locale('en');
-
   @override
-  Future<String?> lookup(double lat, double lon) async {
+  Future<String?> lookup(double lat, double lon, String language) async {
     try {
       final marks = await _geocoding.placemarkFromCoordinates(
         lat,
         lon,
-        locale: _locale,
+        locale: Locale(language),
       );
       final mark = marks.firstOrNull;
       if (mark == null) return null;

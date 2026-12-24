@@ -2,7 +2,8 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
+import 'package:travel_wrapped/core/l10n/l10n_formats.dart';
 import 'package:travel_wrapped/core/constants/map_sizes.dart';
 import 'package:travel_wrapped/domain/entities/journey_stop.dart';
 
@@ -80,7 +81,7 @@ class _PlaceRowState extends State<PlaceRow> {
                     children: [
                       Text(widget.name, style: textTheme.bodyMedium),
                       Text(
-                        AppStrings.visitMeta(stop.dayCount, stop.photoCount),
+                        context.l10n.visitMeta(stop.dayCount, stop.photoCount),
                         style: quiet,
                       ),
                     ],
@@ -88,7 +89,7 @@ class _PlaceRowState extends State<PlaceRow> {
                 ),
                 const SizedBox(width: MapSizes.rowGap),
                 Text(
-                  AppStrings.shortDateRange(
+                  context.l10n.shortDateRange(
                     stop.firstTakenAt,
                     stop.lastTakenAt,
                   ),

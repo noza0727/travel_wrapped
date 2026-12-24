@@ -1,0 +1,2 @@
+/* Why the app asks for photo access; shown in the iOS permission prompt. */
+"NSPhotoLibraryUsageDescription" = "Travel Wrapped смотрит, где и когда сделаны ваши фото, чтобы собрать карту путешествий. Сами фото остаются на телефоне.";

@@ -5,6 +5,8 @@ import 'package:travel_wrapped/domain/entities/country_outline.dart';
 import 'package:travel_wrapped/domain/entities/country_visit.dart';
 import 'package:travel_wrapped/domain/entities/home_area.dart';
 import 'package:travel_wrapped/domain/entities/trip_preferences.dart';
+import 'package:travel_wrapped/core/errors/failures.dart';
+import 'package:travel_wrapped/presentation/common/app_notice.dart';
 
 part 'your_countries_state.freezed.dart';
 
@@ -29,7 +31,7 @@ sealed class YourCountriesState with _$YourCountriesState {
     @Default(false) bool savingHome,
 
     /// One-off message for a snackbar, e.g. when saving failed.
-    String? notice,
+    AppNotice? notice,
   }) = YourCountriesLoaded;
-  const factory YourCountriesState.error(String message) = YourCountriesError;
+  const factory YourCountriesState.error(Failure failure) = YourCountriesError;
 }

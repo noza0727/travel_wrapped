@@ -7,7 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_icons.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
+import 'package:travel_wrapped/core/l10n/l10n_formats.dart';
 import 'package:travel_wrapped/core/constants/map_sizes.dart';
 import 'package:travel_wrapped/core/router/app_routes.dart';
 import 'package:travel_wrapped/core/theme/app_theme.dart';
@@ -15,6 +16,7 @@ import 'package:travel_wrapped/presentation/common/app_error_widget.dart';
 import 'package:travel_wrapped/presentation/common/app_loading_indicator.dart';
 import 'package:travel_wrapped/presentation/common/app_pill.dart';
 import 'package:travel_wrapped/presentation/common/app_tab_bar.dart';
+import 'package:travel_wrapped/presentation/common/localized_names.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/bloc/trip_map_cubit.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/bloc/trip_map_state.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/widgets/journey_palette.dart';
@@ -39,9 +41,9 @@ class TripMapPage extends StatelessWidget {
             TripMapInitial() => const SizedBox.shrink(),
             TripMapLoading() => const AppLoadingIndicator(),
             TripMapLoaded() => _MapBody(state: state),
-            TripMapError(:final message) => SafeArea(
+            TripMapError(:final failure) => SafeArea(
               child: AppErrorWidget(
-                message: message,
+                message: failure.text(context.l10n),
                 onRetry: () => context.read<TripMapCubit>().load(),
               ),
             ),
@@ -191,7 +193,7 @@ class _TopBar extends StatelessWidget {
           if (selected != null) ...[
             MapRoundButton(
               icon: AppIcons.back,
-              label: AppStrings.allTrips,
+              label: context.l10n.allTrips,
               onTap: () => context.read<TripMapCubit>().select(null),
             ),
             const SizedBox(width: MapSizes.backGap),
@@ -199,11 +201,14 @@ class _TopBar extends StatelessWidget {
           Flexible(
             child: AppPill(
               label: selected == null
-                  ? AppStrings.mapSummary(
+                  ? context.l10n.mapSummary(
                       state.visitedCodes.length,
                       state.placeCount,
                     )
-                  : AppStrings.tripPill(selected.title, selected.startedAt),
+                  : context.l10n.tripPill(
+                      selected.titleIn(context.l10n),
+                      selected.startedAt,
+                    ),
               // The sheet shows the full title; the pill stays off the pins.
               maxLines: selected == null ? null : 1,
             ),

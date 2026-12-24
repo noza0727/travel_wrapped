@@ -3,7 +3,8 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
+import 'package:travel_wrapped/core/l10n/l10n_formats.dart';
 import 'package:travel_wrapped/core/theme/app_shadows.dart';
 import 'package:travel_wrapped/domain/entities/country_outline.dart';
 import 'package:travel_wrapped/domain/entities/home_area.dart';
@@ -11,6 +12,7 @@ import 'package:travel_wrapped/domain/entities/trip_preferences.dart';
 import 'package:travel_wrapped/presentation/common/app_primary_button.dart';
 import 'package:travel_wrapped/presentation/common/app_secondary_button.dart';
 import 'package:travel_wrapped/presentation/common/app_text_button.dart';
+import 'package:travel_wrapped/presentation/common/localized_names.dart';
 import 'package:travel_wrapped/presentation/features/your_countries/widgets/home_area_map.dart';
 
 /// Top card of Your countries: "Is this your home?" with the cover photo,
@@ -74,9 +76,9 @@ class _HomeConfirmCardState extends State<HomeConfirmCard> {
             _buildMedia(home),
             const SizedBox(height: AppSizes.md),
             Text(
-              AppStrings.homeMeta(
+              context.l10n.homeMeta(
                 home.country.flag,
-                home.country.name,
+                home.country.nameIn(context.l10n),
                 home.photoCount,
               ),
               style: textTheme.bodyMedium?.copyWith(
@@ -94,7 +96,7 @@ class _HomeConfirmCardState extends State<HomeConfirmCard> {
           ..._buildActions(),
           const SizedBox(height: AppSizes.sm),
           Text(
-            AppStrings.homePrivacy,
+            context.l10n.homePrivacy,
             textAlign: TextAlign.center,
             style: textTheme.bodySmall?.copyWith(
               color: AppColors.textSecondary,
@@ -108,18 +110,18 @@ class _HomeConfirmCardState extends State<HomeConfirmCard> {
   bool get _confirmed => widget.preferences.confirmedHome != null;
 
   String get _title => switch ((widget.home, _showOptions)) {
-    (_, true) => AppStrings.homeNo,
-    (_?, false) when _confirmed => AppStrings.homeConfirmedTitle,
-    (_?, false) => AppStrings.homeQuestion,
+    (_, true) => context.l10n.homeNo,
+    (_?, false) when _confirmed => context.l10n.homeConfirmedTitle,
+    (_?, false) => context.l10n.homeQuestion,
     (null, false) when widget.preferences.homeRejected =>
-      AppStrings.homeNoneTitle,
-    (null, false) => AppStrings.homeNotFoundTitle,
+      context.l10n.homeNoneTitle,
+    (null, false) => context.l10n.homeNotFoundTitle,
   };
 
   String get _body => switch ((_showOptions, widget.preferences.homeRejected)) {
-    (true, _) => AppStrings.homeOptionsBody,
-    (false, true) => AppStrings.homeNoneBody,
-    (false, false) => AppStrings.homeNotFoundBody,
+    (true, _) => context.l10n.homeOptionsBody,
+    (false, true) => context.l10n.homeNoneBody,
+    (false, false) => context.l10n.homeNotFoundBody,
   };
 
   Widget _buildMedia(HomeArea home) {
@@ -165,16 +167,18 @@ class _HomeConfirmCardState extends State<HomeConfirmCard> {
     if (_showOptions || (!hasHome && !widget.preferences.homeDecided)) {
       return [
         AppSecondaryButton(
-          label: AppStrings.homePickOnMap,
+          label: context.l10n.homePickOnMap,
           onPressed: when(widget.onPickOnMap),
         ),
         AppTextButton(
-          label: _showOptions ? AppStrings.homeNoneOption : AppStrings.homeSkip,
+          label: _showOptions
+              ? context.l10n.homeNoneOption
+              : context.l10n.homeSkip,
           onPressed: when(widget.onNoHome),
         ),
         if (_showOptions && hasHome)
           AppTextButton(
-            label: AppStrings.back,
+            label: context.l10n.back,
             onPressed: when(() => setState(() => _showOptions = false)),
           ),
       ];
@@ -182,7 +186,7 @@ class _HomeConfirmCardState extends State<HomeConfirmCard> {
     if (!hasHome) {
       return [
         AppSecondaryButton(
-          label: AppStrings.homePickOnMap,
+          label: context.l10n.homePickOnMap,
           onPressed: when(widget.onPickOnMap),
         ),
       ];
@@ -190,19 +194,19 @@ class _HomeConfirmCardState extends State<HomeConfirmCard> {
     if (_confirmed) {
       return [
         AppTextButton(
-          label: AppStrings.homeChange,
+          label: context.l10n.homeChange,
           onPressed: when(() => setState(() => _showOptions = true)),
         ),
       ];
     }
     return [
       AppPrimaryButton(
-        label: AppStrings.homeYes,
+        label: context.l10n.homeYes,
         onPressed: when(widget.onConfirm),
       ),
       const SizedBox(height: AppSizes.md),
       AppSecondaryButton(
-        label: AppStrings.homeNo,
+        label: context.l10n.homeNo,
         onPressed: when(() => setState(() => _showOptions = true)),
       ),
     ];

@@ -68,7 +68,7 @@ class TripMapCubit extends Cubit<TripMapState> {
       journeys.getLeft().toNullable(),
       trips.getLeft().toNullable(),
     ].nonNulls.firstOrNull;
-    if (failure != null) return emit(TripMapState.error(failure.message));
+    if (failure != null) return emit(TripMapState.error(failure));
     _built = journeys.getOrElse((_) => const []);
     emit(
       TripMapState.loaded(

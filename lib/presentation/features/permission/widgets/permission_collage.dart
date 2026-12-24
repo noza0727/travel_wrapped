@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:travel_wrapped/core/constants/app_images.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/core/theme/app_shadows.dart';
 import 'package:travel_wrapped/presentation/common/app_pill.dart';
 import 'package:travel_wrapped/presentation/common/photo_card.dart';
@@ -44,7 +44,7 @@ class PermissionCollage extends StatelessWidget {
             left: AppSizes.permissionPlaceLeft,
             child: _tilted(
               AppSizes.permissionPlaceAngle,
-              const AppPill(label: AppStrings.permissionPlace),
+              AppPill(label: context.l10n.permissionPlace),
             ),
           ),
           Positioned(
@@ -52,7 +52,7 @@ class PermissionCollage extends StatelessWidget {
             right: AppSizes.permissionDateRight,
             child: _tilted(
               AppSizes.permissionDateAngle,
-              const AppPill(label: AppStrings.permissionDate),
+              AppPill(label: context.l10n.permissionDate),
             ),
           ),
         ],

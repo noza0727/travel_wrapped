@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/core/constants/gallery_sizes.dart';
 import 'package:travel_wrapped/presentation/features/place_gallery/bloc/place_gallery_cubit.dart';
 import 'package:travel_wrapped/presentation/features/place_gallery/bloc/place_gallery_state.dart';
@@ -61,11 +61,11 @@ class _GalleryThumbState extends State<GalleryThumb> {
     final isPin = context.select<PlaceGalleryCubit, bool>(
       (c) => c.state.pinPhotoId == widget.photoId,
     );
-    final label = AppStrings.placePhoto(widget.place, widget.number);
+    final label = context.l10n.placePhoto(widget.number, widget.place);
     return Semantics(
       container: true,
       button: true,
-      label: isPin ? '$label, ${AppStrings.pinPhotoBadge}' : label,
+      label: isPin ? '$label, ${context.l10n.pinPhotoBadge}' : label,
       child: GestureDetector(
         onTap: widget.onTap,
         onLongPress: widget.onLongPress,

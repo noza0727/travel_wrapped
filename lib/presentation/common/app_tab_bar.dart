@@ -2,18 +2,26 @@ import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
 import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
+import 'package:travel_wrapped/core/l10n/app_localizations.dart';
 import 'package:travel_wrapped/core/theme/app_shadows.dart';
 
 /// The app's main sections, shown in [AppTabBar].
 enum AppTab {
-  trips(AppStrings.tabTripsEmoji, AppStrings.tabTrips),
-  map(AppStrings.tabMapEmoji, AppStrings.tabMap),
-  days(AppStrings.tabDaysEmoji, AppStrings.tabDays);
+  trips(AppStrings.tabTripsEmoji),
+  map(AppStrings.tabMapEmoji),
+  days(AppStrings.tabDaysEmoji);
 
-  const AppTab(this.emoji, this.label);
+  const AppTab(this.emoji);
 
   final String emoji;
-  final String label;
+
+  /// The tab's name in the app's language.
+  String label(AppLocalizations l10n) => switch (this) {
+    trips => l10n.tabTrips,
+    map => l10n.tabMap,
+    days => l10n.tabDays,
+  };
 }
 
 /// Floating white pill with one emoji tab per [AppTab].
@@ -122,7 +130,7 @@ class _TabButton extends StatelessWidget {
                   ),
                 ),
               Text(
-                tab.label,
+                tab.label(context.l10n),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: textTheme.labelSmall?.copyWith(

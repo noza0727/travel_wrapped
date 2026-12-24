@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
 import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
+import 'package:travel_wrapped/core/l10n/l10n_formats.dart';
 import 'package:travel_wrapped/domain/entities/story_moment.dart';
 import 'package:travel_wrapped/presentation/common/app_loading_indicator.dart';
 import 'package:travel_wrapped/presentation/common/app_pill.dart';
@@ -188,7 +190,8 @@ class _Caption extends StatelessWidget {
     return Align(
       alignment: Alignment.bottomLeft,
       child: AppPill(
-        label: AppStrings.storyPlace(AppStrings.storyDate(moment.takenAt)),
+        label:
+            '${AppStrings.pinEmoji} ${context.l10n.dayWithWeekday(moment.takenAt)}',
       ),
     );
   }

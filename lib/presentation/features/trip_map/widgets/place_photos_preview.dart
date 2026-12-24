@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_icons.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/core/constants/map_sizes.dart';
 
 /// A peek at a place's first photos with an arrow on the right; tapping
@@ -52,7 +52,7 @@ class _PlacePhotosPreviewState extends State<PlacePhotosPreview> {
     return Semantics(
       container: true,
       button: true,
-      label: AppStrings.seeAllPhotos(widget.place),
+      label: context.l10n.seeAllPhotos(widget.place),
       child: GestureDetector(
         onTap: widget.onOpen,
         behavior: HitTestBehavior.opaque,

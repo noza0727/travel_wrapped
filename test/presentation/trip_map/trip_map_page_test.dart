@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
 import 'package:travel_wrapped/domain/entities/geo_point.dart';
 import 'package:travel_wrapped/domain/entities/journey.dart';
 import 'package:travel_wrapped/domain/usecases/build_journeys.dart';
@@ -11,6 +10,7 @@ import 'package:travel_wrapped/domain/usecases/get_photo_thumbnail.dart';
 import 'package:travel_wrapped/domain/usecases/get_pin_photos.dart';
 import 'package:travel_wrapped/domain/usecases/get_place_names.dart';
 import 'package:travel_wrapped/domain/usecases/get_trips.dart';
+import 'package:travel_wrapped/presentation/common/localized_names.dart';
 import 'package:travel_wrapped/presentation/common/country_polygons.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/bloc/trip_map_cubit.dart';
 import 'package:travel_wrapped/presentation/features/trip_map/bloc/trip_map_state.dart';
@@ -23,6 +23,7 @@ import 'package:travel_wrapped/presentation/features/trip_map/widgets/trip_pins_
 import '../../fakes/fake_repositories.dart';
 import '../../helpers/journey_fixtures.dart';
 import '../../helpers/layout_harness.dart';
+import '../../helpers/l10n.dart';
 
 /// Penang → Kuala Lumpur → Krabi in June; a day trip near Ipoh in March,
 /// whose dot shows (grey) while the June trip is open.
@@ -74,7 +75,7 @@ void main() {
     final march = state().journeys.last;
 
     // A trip row opens the trip.
-    await tester.tap(find.text(june.title));
+    await tester.tap(find.text(june.titleIn(en)));
     await settle(tester);
     expect(state().selected, june);
     expect(find.byType(PlaceRow), findsWidgets);
@@ -101,7 +102,7 @@ void main() {
 
     // Tapping empty map clears the pick but keeps the trip open, and
     // shrinks the sheet so more of the map shows.
-    double sheetTop() => tester.getTopLeft(find.text(AppStrings.yourPlaces)).dy;
+    double sheetTop() => tester.getTopLeft(find.text(en.yourPlaces)).dy;
     final openTop = sheetTop();
     await tester.tapAt(const Offset(370, 120));
     await settle(tester);
@@ -124,14 +125,14 @@ void main() {
     expect(state().selected, isNull);
 
     // The back button does the same.
-    await tester.tap(find.text(june.title));
+    await tester.tap(find.text(june.titleIn(en)));
     await settle(tester);
     await tester.tap(find.bySemanticsLabel('All trips'));
     await settle(tester);
     expect(state().selected, isNull);
 
     // So does the close button on the sheet.
-    await tester.tap(find.text(june.title));
+    await tester.tap(find.text(june.titleIn(en)));
     await settle(tester);
     await tester.tap(find.bySemanticsLabel('Close trip'));
     await settle(tester);

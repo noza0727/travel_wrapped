@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:travel_wrapped/domain/entities/story_moment.dart';
+import 'package:travel_wrapped/core/errors/failures.dart';
 
 part 'country_story_state.freezed.dart';
 
@@ -30,7 +31,7 @@ sealed class CountryStoryState with _$CountryStoryState {
 
   /// The last photo ran out: the story should close.
   const factory CountryStoryState.finished() = CountryStoryFinished;
-  const factory CountryStoryState.error(String message) = CountryStoryError;
+  const factory CountryStoryState.error(Failure failure) = CountryStoryError;
 }
 
 /// What to show for the current photo of a playing story.

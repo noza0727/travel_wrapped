@@ -6,17 +6,20 @@ the country shapes: country, city, sea and lake names, rivers and lakes.
 Usage (Python 3, no extra packages):
 
     B=https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson
-    for f in ne_10m_populated_places_simple ne_50m_rivers_lake_centerlines \
+    for f in ne_10m_populated_places_simple ne_10m_populated_places \
+             ne_50m_rivers_lake_centerlines \
              ne_50m_lakes ne_50m_geography_marine_polys ne_50m_admin_0_countries; do
       curl -sfLO "$B/$f.geojson"
     done
     python3 tool/geo/build_map_details.py <folder with those files> \
         assets/geo/map_details.json
 
-Output (compact JSON, coordinates as lon, lat):
+Output (compact JSON, coordinates as lon, lat; the Russian name is left out
+when unknown, and countries are translated in lib/core/l10n instead):
     countries: [code, name, lon, lat, minZoom]
-    cities:    [name, lon, lat, minZoom, capital (0/1)]
-    waters:    [name, lon, lat, minZoom, kind ("o" ocean, "s" sea, "l" lake)]
+    cities:    [name, lon, lat, minZoom, capital (0/1), Russian name]
+    waters:    [name, lon, lat, minZoom, kind ("o" ocean, "s" sea, "l" lake),
+                Russian name]
     rivers:    [minZoom, [lon, lat, ...]]
     lakes:     [minZoom, [[outer ring], [hole], ...]]
 """
@@ -120,6 +123,10 @@ def label_point(geometry):
     return best[1], best[2]
 
 
+def russian(name):
+    return [name] if name else []
+
+
 def countries(folder):
     out = []
     for f in load(folder, "ne_50m_admin_0_countries"):
@@ -133,6 +140,9 @@ def countries(folder):
 
 
 def cities(folder):
+    # The simple file has no translations; the full one does.
+    names_ru = {f["properties"]["NE_ID"]: f["properties"]["NAME_RU"]
+                for f in load(folder, "ne_10m_populated_places")}
     out = []
     for f in load(folder, "ne_10m_populated_places_simple"):
         p = f["properties"]
@@ -140,7 +150,8 @@ def cities(folder):
             continue
         capital = 1 if p["featurecla"] == "Admin-0 capital" else 0
         out.append([p["name"], r(p["longitude"]), r(p["latitude"]),
-                    p["min_zoom"], capital])
+                    p["min_zoom"], capital,
+                    *russian(names_ru.get(p["ne_id"]))])
     # Bigger cities first, so they win when labels collide.
     out.sort(key=lambda c: (c[3], -c[4]))
     return out
@@ -154,13 +165,15 @@ def waters(folder):
             continue
         x, y = label_point(f["geometry"])
         kind = "o" if p["featurecla"] == "ocean" else "s"
-        out.append([p["name_en"], r(x), r(y), p["min_label"], kind])
+        out.append([p["name_en"], r(x), r(y), p["min_label"], kind,
+                    *russian(p["name_ru"])])
     for f in load(folder, "ne_50m_lakes"):
         p = f["properties"]
         if not p.get("label") or p.get("min_label") is None:
             continue
         x, y = label_point(f["geometry"])
-        out.append([p["label"], r(x), r(y), p["min_label"], "l"])
+        out.append([p["label"], r(x), r(y), p["min_label"], "l",
+                    *russian(p["name_ru"])])
     out.sort(key=lambda w: w[3])
     return out
 

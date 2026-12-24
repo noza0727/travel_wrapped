@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travel_wrapped/core/constants/app_colors.dart';
 import 'package:travel_wrapped/core/constants/app_sizes.dart';
-import 'package:travel_wrapped/core/constants/app_strings.dart';
+import 'package:travel_wrapped/core/extensions/l10n_extension.dart';
 import 'package:travel_wrapped/core/router/app_routes.dart';
 import 'package:travel_wrapped/core/theme/app_theme.dart';
 import 'package:travel_wrapped/presentation/features/photo_viewer/pages/photo_viewer_page.dart';
@@ -47,7 +47,8 @@ class PlaceGalleryPage extends StatelessWidget {
           bottom: false,
           child: BlocListener<PlaceGalleryCubit, PlaceGalleryState>(
             listenWhen: (_, next) => next.notice != null,
-            listener: (context, state) => _notify(context, state.notice!),
+            listener: (context, state) =>
+                _notify(context, state.notice!.text(context.l10n)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -136,7 +137,7 @@ class PlaceGalleryPage extends StatelessWidget {
     final isPin = cubit.state.pinPhotoId == photoId;
     if (isPin && !cubit.state.pinChosen) {
       // Already the automatic pick: nothing to change.
-      return _notify(context, AppStrings.onTheMap);
+      return _notify(context, context.l10n.onTheMap);
     }
     final action = await showPinPhotoMenu(
       context,

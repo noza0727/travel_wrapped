@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:travel_wrapped/presentation/common/app_notice.dart';
 
 part 'place_gallery_state.freezed.dart';
 
@@ -22,6 +23,6 @@ sealed class PlaceGalleryState with _$PlaceGalleryState {
     @Default({}) Map<String, Uint8List> thumbnails,
 
     /// A one-off message, e.g. after the pin photo changed.
-    String? notice,
+    AppNotice? notice,
   }) = PlaceGalleryShowing;
 }
