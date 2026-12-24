@@ -10,6 +10,11 @@ class PhotoLibraryException extends AppException {
   const PhotoLibraryException([super.message = 'Photo library error']);
 }
 
+/// The photo is only in iCloud and could not be downloaded, e.g. offline.
+class PhotoInCloudException extends PhotoLibraryException {
+  const PhotoInCloudException([super.message = 'Photo is only in iCloud']);
+}
+
 /// The bundled country borders could not be loaded.
 class GeoDataException extends AppException {
   const GeoDataException([super.message = 'Could not load country borders']);

@@ -12,6 +12,7 @@ import 'package:travel_wrapped/presentation/common/photo_round_button.dart';
 import 'package:travel_wrapped/presentation/common/swipe_down_to_dismiss.dart';
 import 'package:travel_wrapped/presentation/features/photo_viewer/bloc/photo_viewer_cubit.dart';
 import 'package:travel_wrapped/presentation/features/photo_viewer/bloc/photo_viewer_state.dart';
+import 'package:travel_wrapped/presentation/features/photo_viewer/widgets/photo_in_cloud_message.dart';
 import 'package:travel_wrapped/presentation/features/photo_viewer/widgets/viewer_pin_button.dart';
 
 /// What the photo viewer opens with: one place's photos, the first one
@@ -71,7 +72,8 @@ class _PhotoViewerPageState extends State<PhotoViewerPage> {
                   buildWhen: (prev, next) =>
                       prev.photoIds != next.photoIds ||
                       prev.images != next.images ||
-                      prev.failed != next.failed,
+                      prev.failed != next.failed ||
+                      prev.inCloud != next.inCloud,
                   builder: (context, state) => switch (state) {
                     PhotoViewerShowing() => PageView.builder(
                       controller: _pages,
@@ -136,6 +138,7 @@ class _PhotoViewerPageState extends State<PhotoViewerPage> {
         ),
       );
     }
+    if (state.inCloud.contains(id)) return const PhotoInCloudMessage();
     if (state.failed.contains(id)) {
       return Center(
         child: Text(

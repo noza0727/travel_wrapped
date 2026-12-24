@@ -55,6 +55,8 @@ class PhotoRepositoryImpl implements PhotoRepository {
   static Future<Either<Failure, T>> _guard<T>(Future<T> Function() run) async {
     try {
       return Right(await run());
+    } on PhotoInCloudException catch (e) {
+      return Left(PhotoInCloudFailure(e.message));
     } on PhotoLibraryException catch (e) {
       return Left(PhotoLibraryFailure(e.message));
     }
